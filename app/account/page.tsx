@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import AccountActions from "@/components/AccountActions";
+import DeleteAccount from "@/components/DeleteAccount";
 import { listRoutes } from "@/lib/catalog";
-import { adminEmails, PRICE_INR } from "@/lib/config";
+import { adminEmails } from "@/lib/config";
 import { currentUser } from "@/lib/session";
 import { isMember } from "@/lib/users";
 
@@ -22,16 +23,14 @@ export default async function AccountPage() {
       </p>
 
       <section className="card">
-        <h2>Membership</h2>
+        <h2>Season pass</h2>
         {member ? (
           <p>
             <span className="tag">Member</span> Road books, GPS, GPX and offline maps are unlocked.
           </p>
         ) : (
           <>
-            <p>
-              Free account. Membership at Rs {PRICE_INR}/month unlocks offline road books, GPS and GPX. Payments open soon.
-            </p>
+            <p>Free account. Season pass, coming soon: it unlocks offline road books, GPS and GPX.</p>
             <AccountActions waitlisted={Boolean(user.waitlist)} bike={user.waitlist?.bike} />
           </>
         )}
@@ -64,6 +63,15 @@ export default async function AccountPage() {
           You can always log in with an email code{user.passwordHash ? "" : ", and set a password there"}.
         </p>
         <AccountActions logoutOnly />
+      </section>
+
+      <section className="card">
+        <h2>Delete account</h2>
+        <p className="dim">
+          Removes your account, ride logs, stamps and reports still waiting for review. Hazard reports already published stay up, without your
+          name.
+        </p>
+        <DeleteAccount />
       </section>
     </main>
   );

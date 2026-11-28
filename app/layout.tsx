@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3200"),
   openGraph: { siteName: SITE_NAME, type: "website" },
   title: { default: `${SITE_NAME}: ride routes that work offline`, template: `%s · ${SITE_NAME}` },
-  description: "Animated riding routes across India, with offline road books and GPS that work when the network drops.",
+  description: "Animated riding routes around Pune, with offline road books and GPS that work when the network drops.",
   manifest: "/manifest.webmanifest",
   icons: { icon: "/icon.svg" },
 };

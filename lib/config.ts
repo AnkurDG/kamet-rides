@@ -2,13 +2,6 @@
 
 export const isProd = process.env.NODE_ENV === "production";
 
-function intEnv(name: string, fallback: number, min: number, max: number): number {
-  const n = Number.parseInt(process.env[name] ?? "", 10);
-  return Number.isFinite(n) && n >= min && n <= max ? n : fallback;
-}
-
-export const PRICE_INR = intEnv("PRICE_INR", 99, 1, 5000);
-
 export function tokenSecret(): string {
   const s = process.env.TOKEN_SECRET;
   if (s && s.length >= 32) return s;

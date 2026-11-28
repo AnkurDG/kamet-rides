@@ -2,7 +2,7 @@
 // Server-only. Reports start as pending, go public only after a moderator approves them,
 // and expire unless other riders confirm they are still there.
 import { getRoute, listRoutes } from "./catalog";
-import { hmac } from "./crypto";
+import { hmac, randomId } from "./crypto";
 import { cumulativeKm, pointAtKm, snapToLine, type LonLat } from "./geo";
 import { REPORT_KINDS, reportLabel, type ReportKind } from "./reportKinds";
 import { store } from "./store";
@@ -157,6 +157,27 @@ export async function moderateReport(route: string, id: string, action: "approve
   if (action === "approve") next.expiresAt = new Date(Math.max(Date.parse(r.expiresAt), Date.now() + LIFE_DAYS * DAY)).toISOString();
   await store().hset(key(route), id, next);
   return true;
+}
+
+/** Account deletion: pending and rejected reports go, published ones stay without the rider's id. */
+export async function forgetRider(userId: string): Promise<void> {
+  for (const { slug } of listRoutes()) {
+    for (const r of await allReports(slug)) {
+      for (const u of r.confirms) {
+        if (u !== userId) continue;
+        // The confirmation still counts; only the link to the rider goes.
+        const at = await store().hget<string>(confirmKey(slug), `${r.id}:${u}`);
+        if (at) await store().hset(confirmKey(slug), `${r.id}:gone-${randomId(6)}`, at);
+        await store().hdel(confirmKey(slug), `${r.id}:${u}`);
+      }
+      if (r.userId !== userId) continue;
+      if (r.status !== "approved") await store().hdel(key(slug), r.id);
+      else {
+        const stored = await store().hget<StoredReport>(key(slug), r.id);
+        if (stored) await store().hset(key(slug), r.id, { ...stored, userId: "", cid: "" });
+      }
+    }
+  }
 }
 
 /** Everything for the moderator: pending first, then what is live. */

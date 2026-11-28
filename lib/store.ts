@@ -11,6 +11,8 @@ export interface Store {
   incr(key: string, ttlSec: number): Promise<number>;
   push(listKey: string, value: unknown): Promise<void>;
   list<T>(listKey: string, limit: number): Promise<T[]>;
+  /** Removes every item equal to this value. */
+  listRemove(listKey: string, value: unknown): Promise<void>;
   hget<T>(key: string, field: string): Promise<T | null>;
   hgetall<T>(key: string): Promise<Record<string, T>>;
   hset(key: string, field: string, value: unknown): Promise<void>;
@@ -51,6 +53,9 @@ function upstashStore(url: string, token: string): Store {
     },
     async list<T>(listKey: string, limit: number) {
       return redis.lrange<T>(listKey, 0, limit - 1);
+    },
+    async listRemove(listKey, value) {
+      await redis.lrem(listKey, 0, value);
     },
     async hget<T>(key: string, field: string) {
       return (await redis.hget<T>(key, field)) ?? null;
@@ -130,6 +135,12 @@ function fileStore(): Store {
     },
     async list<T>(listKey: string, limit: number) {
       return (read().lists[listKey] ?? []).slice(0, limit) as T[];
+    },
+    async listRemove(listKey, value) {
+      const d = read();
+      const gone = JSON.stringify(value);
+      if (d.lists[listKey]) d.lists[listKey] = d.lists[listKey].filter((v) => JSON.stringify(v) !== gone);
+      write(d);
     },
     // Each of these reads and writes without awaiting in between, so one process cannot lose an update.
     async hget<T>(key: string, field: string) {

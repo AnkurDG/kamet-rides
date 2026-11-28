@@ -9,7 +9,7 @@ import ShareRoute from "@/components/ShareRoute";
 import SaveOffline from "@/components/SaveOffline";
 import { getRoute, listRoutes } from "@/lib/catalog";
 import { routeSummary } from "@/lib/checkins";
-import { PRICE_INR, siteUrl } from "@/lib/config";
+import { siteUrl } from "@/lib/config";
 import { liveReports } from "@/lib/reports";
 import { currentUser } from "@/lib/session";
 import { isMember } from "@/lib/users";
@@ -168,11 +168,11 @@ export default async function RoutePage({ params }: Params) {
         <section className="card lock">
           <h2>Offline road book · members</h2>
           <p className="dim">
-            {rb.villages.length} villages in order with km, {rb.turns.length} turns, fuel and emergency stops, GPS that works with no network, GPX
-            and a printable PDF.
+            {rb.villages.length} villages in order with km, {rb.turns.length} turns, emergency numbers, GPS that works with no network, GPX and a
+            printable PDF.
           </p>
-          <p className="price" style={{ marginTop: 12 }}>
-            Rs {PRICE_INR} <small>/ month</small>
+          <p style={{ marginTop: 12 }}>
+            <b>Season pass, coming soon.</b>
           </p>
           <p style={{ marginTop: 12 }}>
             <Link className="btn main" href={user ? "/account" : `/login?next=/routes/${route.slug}`}>

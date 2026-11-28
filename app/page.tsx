@@ -2,7 +2,6 @@ import Link from "next/link";
 import RouteCard from "@/components/RouteCard";
 import RouteMap from "@/components/RouteMap";
 import { getRoute, listRoutes } from "@/lib/catalog";
-import { PRICE_INR } from "@/lib/config";
 import { currentUser } from "@/lib/session";
 import { SITE_NAME } from "@/lib/site";
 
@@ -23,8 +22,8 @@ export default async function Home() {
               <em>a best stretch.</em>
             </h1>
             <p className="lead">
-              Routes picked by riders, played as a 3D ride before you go. Save one to your phone and get village-by-village directions and GPS
-              with no signal. Every route marks its best 10–15 km, so your camera is rolling when it counts.
+              Pune routes ridden by the founder, played as a 3D ride before you go. Save one to your phone and get village-by-village
+              directions and GPS with no signal. Every route marks its best 10–15 km, so your camera is rolling when it counts.
             </p>
             <div className="cta">
               <Link className="btn main big" href={`/routes/${featured.slug}`}>
@@ -67,7 +66,8 @@ export default async function Home() {
           <div className="card">
             <h3>Village-by-village road book</h3>
             <p className="dim">
-              Villages in order with km between them, the turns that matter, fuel, food and emergency stops. Read it like a rally road book.
+              Villages in order with km between them, the turns that matter and emergency numbers. Read it like a rally road book. Fuel and
+              food stops are still being added.
             </p>
           </div>
           <div className="card">
@@ -96,7 +96,7 @@ export default async function Home() {
         <ol className="card" style={{ paddingLeft: 36 }}>
           <li>Pick a route and watch it play.</li>
           <li>At home on Wi-Fi, tap “Save for offline”.</li>
-          <li>On the ride, open it with no signal and tap “Start GPS”. It tells you the next village, the next fuel pump, and when the best stretch is coming up.</li>
+          <li>On the ride, open it with no signal and tap “Start GPS”. It tells you the next village and when the best stretch is coming up.</li>
         </ol>
       </section>
 
@@ -126,17 +126,13 @@ export default async function Home() {
             </Link>
           </div>
           <div className="card" style={{ borderColor: "var(--go)" }}>
-            <h3>Member</h3>
-            <p className="price">
-              Rs {PRICE_INR} <small>/ month</small>
-            </p>
+            <h3>Season pass</h3>
+            <p className="price">Coming soon</p>
             <ul className="feat">
               <li>Everything in Free</li>
               <li>Offline road book with village chain, turns and stops</li>
               <li>GPS “next village” with no network</li>
               <li>GPX for OsmAnd and Organic Maps, printable PDF</li>
-              <li>Road updates and new routes every month</li>
-              <li>Rider community</li>
             </ul>
             <Link className="btn main block" href={joinHref}>
               Join the waitlist

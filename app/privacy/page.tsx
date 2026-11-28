@@ -12,17 +12,28 @@ export default function Privacy() {
       <section className="card">
         <p>
           {SITE_NAME} stores your email address, your name if you sign in with Google, a hashed password if you set one, and the bike you
-          enter for the waitlist. We use them to run your account and to email you about membership.
+          enter for the waitlist. We use them to run your account and to email you about the season pass. Your IP address is kept for a
+          short time to limit abuse.
         </p>
         <p>
-          GPS location is used only inside your browser to show where you are on a route. It is not sent to us. Routes you save for
-          offline stay on your phone and are removed when you log out.
+          The GPS that shows where you are on a route runs inside your browser and is not sent to us. Your location is sent to us only
+          when you report a hazard from where you are, or tap “Check in here”. It is then stored with that report or check-in.
         </p>
         <p>
           If you report a hazard or log a ride, we store what you sent and your account. Others see the report, the road condition counts
           and your tip, not who you are.
         </p>
-        <p>We do not sell your data. To delete your account, email {CONTACT_EMAIL || "us"}.</p>
+        <p>Routes you save for offline stay on your phone and are removed when you log out.</p>
+        <p>“Ride it in Google Maps” opens Google Maps, which has its own privacy policy.</p>
+        <p>
+          We do not sell your data. You can delete your account on your account page. That removes your account, ride logs, stamps,
+          check-in locations and reports waiting for review. Published hazard reports stay up, without your account.
+        </p>
+        {CONTACT_EMAIL && (
+          <p>
+            Questions: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          </p>
+        )}
       </section>
     </main>
   );

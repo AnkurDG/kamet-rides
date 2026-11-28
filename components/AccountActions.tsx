@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-async function clearOffline() {
+export async function clearOffline() {
   try {
     const reg = await navigator.serviceWorker?.getRegistration();
     if (!reg?.active) return;
@@ -42,7 +42,7 @@ export default function AccountActions(props: { waitlisted?: boolean; bike?: str
     setBusy(false);
     if (res?.ok) {
       setWaitlisted(true);
-      setMsg("You are on the list. We will email you when membership opens.");
+      setMsg("You are on the list. We will email you when the season pass opens.");
     } else setMsg("Could not join right now. Try again.");
   }
 
@@ -74,7 +74,7 @@ export default function AccountActions(props: { waitlisted?: boolean; bike?: str
   return (
     <div style={{ marginTop: 12 }}>
       {waitlisted ? (
-        <p className="ok">You are on the membership waitlist.</p>
+        <p className="ok">You are on the season pass waitlist.</p>
       ) : (
         <>
           <label className="field" style={{ marginTop: 0 }}>
