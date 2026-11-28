@@ -46,6 +46,7 @@ export default function SavedRoutes({ titles }: { titles: Record<string, string>
       </section>
       <p style={{ marginTop: 16, display: "flex", gap: 10, flexWrap: "wrap" }}>
         <a className="btn main" href="/routes">All routes</a>
+        <a className="btn" href="/passport">Passport</a>
         <a className="btn" href="/account">Account</a>
       </p>
     </>

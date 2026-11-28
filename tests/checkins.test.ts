@@ -74,6 +74,7 @@ describe("saving", () => {
     const list = await allCheckins(ROUTE);
     expect(list).toHaveLength(1);
     expect(list[0].road).toBe("patchy");
+    expect(list[0].days).toEqual([earlier, today]);
     expect((await routeSummary(ROUTE)).tips).toHaveLength(1);
 
     // A changed tip goes back to review.

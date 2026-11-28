@@ -26,6 +26,8 @@ export interface Checkin {
   /** Day the tip was ridden, kept when a later check-in has no new tip. */
   tipOn?: string;
   updatedAt: string;
+  /** Every day the rider has logged, oldest first. */
+  days?: string[];
 }
 
 export interface CheckinSummary {
@@ -54,6 +56,10 @@ export function validRideDate(raw: unknown, now = Date.now()): raw is string {
   return d >= 0 && d <= BACKDATE_DAYS;
 }
 
+export async function getCheckin(route: string, userId: string): Promise<Checkin | null> {
+  return store().hget<Checkin>(key(route), userId);
+}
+
 export async function saveCheckin(input: {
   route: string;
   userId: string;
@@ -63,8 +69,13 @@ export async function saveCheckin(input: {
   tip?: string;
 }): Promise<Checkin> {
   const old = (await store().hget<Checkin>(key(input.route), input.userId)) ?? undefined;
-  // An older ride arriving late (for example from the offline queue) does not overwrite a newer one.
-  if (old && old.rodeOn > input.rodeOn) return old;
+  const days = [...new Set([...(old ? (old.days ?? [old.rodeOn]) : []), input.rodeOn])].sort().slice(-200);
+  // An older ride arriving late (for example from the offline queue) only adds its day.
+  if (old && old.rodeOn > input.rodeOn) {
+    const kept = { ...old, days };
+    await store().hset(key(input.route), input.userId, kept);
+    return kept;
+  }
 
   const next: Checkin = {
     id: old?.id ?? randomId(9),
@@ -74,6 +85,7 @@ export async function saveCheckin(input: {
     road: input.road,
     again: input.again,
     updatedAt: new Date().toISOString(),
+    days,
   };
   if (input.tip && input.tip !== old?.tip) {
     next.tip = input.tip;

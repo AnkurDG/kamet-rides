@@ -34,7 +34,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <span>.</span>
             </Link>
             <Link href="/routes">Routes</Link>
-            <Link href="/#pricing">Pricing</Link>
+            <Link href="/#pricing" className={user ? "wide-only" : undefined}>
+              Pricing
+            </Link>
+            {user && <Link href="/passport">Passport</Link>}
             {user ? <Link href="/account">Account</Link> : <Link href="/login">Log in</Link>}
           </nav>
         </header>

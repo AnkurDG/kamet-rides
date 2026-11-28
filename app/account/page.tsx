@@ -23,6 +23,14 @@ export default async function AccountPage() {
       </p>
 
       <section className="card">
+        <h2>Passport</h2>
+        <p className="dim">Your stamps and the season challenge.</p>
+        <Link className="btn main" href="/passport" style={{ marginTop: 10 }}>
+          Open passport
+        </Link>
+      </section>
+
+      <section className="card">
         <h2>Season pass</h2>
         {member ? (
           <p>

@@ -119,6 +119,7 @@ export default async function Home() {
             <ul className="feat">
               <li>All animated route maps</li>
               <li>Ride it in Google Maps</li>
+              <li>Check in on the road and fill your passport</li>
               <li>Distance, elevation, difficulty and season</li>
               <li className="no">Offline road book and GPS</li>
               <li className="no">GPX and PDF</li>
