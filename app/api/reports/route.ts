@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { LIMITS } from "@/lib/config";
 import { fail, overLimit, readJson, sameOrigin } from "@/lib/http";
-import { cleanNote, createReport, placeOnRoute, REPORT_KINDS, type ReportKind } from "@/lib/reports";
+import { isReportKind } from "@/lib/reportKinds";
+import { cleanNote, createReport, placeOnRoute } from "@/lib/reports";
 import { currentUser } from "@/lib/session";
 
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : undefined);
@@ -15,7 +16,7 @@ export async function POST(req: Request) {
 
   const route = typeof body.route === "string" ? body.route : "";
   const kind = body.kind;
-  if (typeof kind !== "string" || !(kind in REPORT_KINDS)) return fail("Pick what you saw.");
+  if (!isReportKind(kind)) return fail("Pick what you saw.");
   const cid = typeof body.cid === "string" && /^[A-Za-z0-9_-]{8,40}$/.test(body.cid) ? body.cid : "";
   if (!cid) return fail("Bad request");
 
@@ -26,6 +27,6 @@ export async function POST(req: Request) {
   if ("error" in placed) return fail(placed.error);
 
   if (await overLimit(`report:${user.id}`, LIMITS.reportsPerUserDay, 86400)) return fail("That's a lot of reports for one day. Try again tomorrow.", 429);
-  const r = await createReport({ route, userId: user.id, kind: kind as ReportKind, note: cleanNote(body.note), km: placed.km, at: placed.at, cid });
+  const r = await createReport({ route, userId: user.id, kind, note: cleanNote(body.note), km: placed.km, at: placed.at, cid });
   return NextResponse.json({ ok: true, km: r.km, status: r.status });
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { cumulativeKm, pointAtKm, snapToLine, type LonLat } from "@/lib/geo";
 import { createRide3D } from "@/lib/ride3d";
 import type { RoadBook, RouteGeo } from "@/lib/routes";
@@ -23,14 +23,32 @@ const DURATION = 40000;
 /** Playback speed on the best stretch, so it plays like a slow-motion reveal. */
 const SLOWMO = 0.35;
 
-export default function RouteMap({ geo, kmOneWay, highlight, variant = "full", gps, hazards = [] }: Props) {
+/** Same content gives the same object, so a server refresh does not rebuild the map. */
+function useStable<T>(value: T): T {
+  const key = JSON.stringify(value) ?? "";
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  return useMemo(() => value, [key]);
+}
+
+export default function RouteMap(props: Props) {
+  const { kmOneWay, variant = "full" } = props;
+  const geo = useStable(props.geo);
+  const highlight = useStable(props.highlight);
+  const gps = useStable(props.gps);
+  const hazards = useStable(props.hazards ?? []);
+  // GPS lives outside the drawing effect: redrawing the map must never switch it off.
+  const [gpsOn, setGpsOn] = useState(false);
+  const [awake, setAwake] = useState(true);
+  const watchRef = useRef<number | null>(null);
+  const fixRef = useRef<GeolocationPosition | null>(null);
+  const lockRef = useRef<{ release(): Promise<void> } | null>(null);
+  const viewApi = useRef<{ fix(p: GeolocationPosition): void; started(): void; stopped(): void } | null>(null);
   const mapRef = useRef<SVGSVGElement>(null);
   const elevRef = useRef<SVGSVGElement>(null);
   const playRef = useRef<HTMLButtonElement>(null);
   const viewRef = useRef<HTMLButtonElement>(null);
   const seekRef = useRef<HTMLInputElement>(null);
   const statusRef = useRef<HTMLSpanElement>(null);
-  const gpsBtnRef = useRef<HTMLButtonElement>(null);
   const dirRef = useRef<HTMLSelectElement>(null);
   const gpsOutRef = useRef<HTMLDivElement>(null);
   const rideRef = useRef<SVGSVGElement>(null);
@@ -249,7 +267,6 @@ export default function RouteMap({ geo, kmOneWay, highlight, variant = "full", g
     };
 
     // GPS: works without mobile data, as long as the phone can see the sky.
-    let watch: number | null = null;
     const gpsOut = gpsOutRef.current;
     const say = (html: string) => {
       if (gpsOut) gpsOut.innerHTML = html;
@@ -285,39 +302,31 @@ export default function RouteMap({ geo, kmOneWay, highlight, variant = "full", g
         else lines.push(outbound ? "No more villages listed ahead. Turn-back point is near." : "Almost back at the start.");
         const f = gps ? ahead(gps.pois.filter((x) => x.kind === "fuel")) : undefined;
         if (f) lines.push(`Next fuel: ${esc(f.name)} in ${kmText(Math.abs(f.km - snap.alongKm))}`);
-        else lines.push("No fuel pump listed ahead in this direction.");
+        else lines.push(gps?.pois.some((x) => x.kind === "fuel") ? "No fuel pump listed ahead in this direction." : "Fuel stops not listed yet.");
       }
       lines.push(`<span class="dim">GPS accuracy about ${Math.round(pos.coords.accuracy)} m</span>`);
       say(lines.join("<br>"));
       draw();
     }
-    function onGpsError(err: GeolocationPositionError) {
-      say(
-        err.code === err.PERMISSION_DENIED
-          ? "Location permission is off. Allow it for this site in your phone settings."
-          : "Waiting for a GPS fix. Move to open sky if it takes long.",
-      );
-    }
-    function stopGps() {
-      if (watch !== null) navigator.geolocation.clearWatch(watch);
-      watch = null;
-      youAt = null;
-      you.setAttribute("visibility", "hidden");
-      if (gpsBtnRef.current) gpsBtnRef.current.textContent = "Start GPS";
-      follow = innerWidth < 600;
-      say("GPS is off.");
-      draw();
-    }
-    if (gpsBtnRef.current) gpsBtnRef.current.onclick = () => {
-      if (watch !== null) return stopGps();
-      if (!("geolocation" in navigator)) return say("This phone or browser has no GPS access.");
-      say("Finding you…");
-      watch = navigator.geolocation.watchPosition(onFix, onGpsError, { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 });
-      if (gpsBtnRef.current) gpsBtnRef.current.textContent = "Stop GPS";
+    // GPS uses the flat map: it is clearer for finding yourself.
+    function showGpsView() {
       setPlaying(false);
-      // GPS uses the flat map: it is clearer for finding yourself.
       mode = "2d";
       follow = true;
+    }
+    viewApi.current = {
+      fix: onFix,
+      started() {
+        say("Finding you…");
+        showGpsView();
+        draw();
+      },
+      stopped() {
+        youAt = null;
+        you.setAttribute("visibility", "hidden");
+        follow = innerWidth < 600;
+        draw();
+      },
     };
 
     const ro = new ResizeObserver(() => draw());
@@ -329,12 +338,84 @@ export default function RouteMap({ geo, kmOneWay, highlight, variant = "full", g
       t = 0.5;
       draw();
     }
+    // The map was redrawn while GPS was running: put the rider back on it.
+    if (watchRef.current !== null) {
+      showGpsView();
+      if (fixRef.current) onFix(fixRef.current);
+      else draw();
+    }
     return () => {
+      viewApi.current = null;
       cancelAnimationFrame(raf);
       ro.disconnect();
-      if (watch !== null) navigator.geolocation.clearWatch(watch);
     };
   }, [geo, kmOneWay, highlight, hero, gps, hazards]);
+
+  const say = (text: string) => {
+    if (gpsOutRef.current) gpsOutRef.current.textContent = text;
+  };
+
+  /** Keeps the screen on while GPS runs. Browsers drop the lock when the page is hidden, so it is asked again. */
+  async function keepAwake() {
+    try {
+      const lock = await (navigator as Navigator & { wakeLock?: { request(t: "screen"): Promise<{ release(): Promise<void> }> } }).wakeLock?.request("screen");
+      if (!lock) return setAwake(false);
+      // GPS may have been stopped while the request was in flight.
+      if (watchRef.current === null) return void lock.release().catch(() => {});
+      lockRef.current?.release().catch(() => {});
+      lockRef.current = lock;
+      setAwake(true);
+    } catch {
+      setAwake(false);
+    }
+  }
+
+  function endWatch() {
+    if (watchRef.current !== null) navigator.geolocation.clearWatch(watchRef.current);
+    watchRef.current = null;
+    fixRef.current = null;
+    lockRef.current?.release().catch(() => {});
+    lockRef.current = null;
+  }
+
+  function stopGps(message = "GPS is off.") {
+    endWatch();
+    setGpsOn(false);
+    viewApi.current?.stopped();
+    say(message);
+  }
+
+  function toggleGps() {
+    if (watchRef.current !== null) return stopGps();
+    if (!("geolocation" in navigator)) return say("This phone or browser has no GPS access.");
+    watchRef.current = navigator.geolocation.watchPosition(
+      (pos) => {
+        fixRef.current = pos;
+        viewApi.current?.fix(pos);
+      },
+      (err) => {
+        if (err.code === err.PERMISSION_DENIED) stopGps("Location permission is off. Allow it for this site in your phone settings.");
+        else say("Waiting for a GPS fix. Move to open sky if it takes long.");
+      },
+      { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 },
+    );
+    setGpsOn(true);
+    viewApi.current?.started();
+    keepAwake();
+  }
+
+  useEffect(() => {
+    const visible = () => {
+      if (document.visibilityState === "visible" && watchRef.current !== null) keepAwake();
+    };
+    document.addEventListener("visibilitychange", visible);
+    return () => {
+      document.removeEventListener("visibilitychange", visible);
+      endWatch();
+    };
+    // keepAwake and endWatch only touch refs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className={hero ? "map-hero" : "card map"}>
@@ -374,7 +455,9 @@ export default function RouteMap({ geo, kmOneWay, highlight, variant = "full", g
           {gps && (
             <div className="gps">
               <div className="bar">
-                <button ref={gpsBtnRef} className="btn main">Start GPS</button>
+                <button className="btn main" onClick={toggleGps}>
+                  {gpsOn ? "Stop GPS" : "Start GPS"}
+                </button>
                 <label className="dim">
                   Heading{" "}
                   <select ref={dirRef} defaultValue="out">
@@ -386,6 +469,9 @@ export default function RouteMap({ geo, kmOneWay, highlight, variant = "full", g
               <div ref={gpsOutRef} className="gps-out" role="status">
                 GPS works without mobile data. Start it when you ride.
               </div>
+              <p className="dim small" style={{ padding: "0 14px 12px" }}>
+                {gpsOn && !awake ? "GPS needs the screen on. This phone will not hold it awake, so keep it from locking." : "GPS needs the screen on. It stays awake while GPS runs."}
+              </p>
             </div>
           )}
           <div className="elev-wrap">

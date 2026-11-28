@@ -7,6 +7,9 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   // GPS is a core feature, so geolocation is allowed for this site only.
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self)" },
+  // Only directives that cannot break Next's inline styles and scripts. Google sign-in is a plain redirect.
+  { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'" },
+  ...(process.env.NODE_ENV === "production" ? [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" }] : []),
 ];
 
 const nextConfig: NextConfig = {

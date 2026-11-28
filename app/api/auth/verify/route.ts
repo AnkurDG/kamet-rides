@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { checkCode } from "@/lib/codes";
 import { hashPassword } from "@/lib/crypto";
-import { fail, readJson, sameOrigin } from "@/lib/http";
+import { clientIp, fail, readJson, sameOrigin } from "@/lib/http";
 import { startSession } from "@/lib/session";
 import { findOrCreateUser, normalizeEmail, saveUser } from "@/lib/users";
 
@@ -19,7 +19,7 @@ export async function POST(req: Request) {
     return fail("Password must be at least 8 characters.");
   }
 
-  const result = await checkCode(email, body.code);
+  const result = await checkCode(email, body.code, clientIp(req));
   if (result === "locked") return fail("Too many tries. Ask for a new code in 10 minutes.", 429);
   if (result === "expired") return fail("That code has expired. Ask for a new one.");
   if (result === "wrong") return fail("That code is not right.");
@@ -27,8 +27,10 @@ export async function POST(req: Request) {
   const user = await findOrCreateUser(email);
   if (typeof password === "string") {
     user.passwordHash = hashPassword(password);
+    // A new password signs out every other device.
+    user.sessionVersion = (user.sessionVersion ?? 0) + 1;
     await saveUser(user);
   }
-  await startSession(user.id);
+  await startSession(user);
   return NextResponse.json({ ok: true });
 }

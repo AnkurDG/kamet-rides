@@ -8,6 +8,8 @@ export interface User {
   name?: string;
   passwordHash?: string;
   googleSub?: string;
+  /** Sessions carrying an older number are signed out. */
+  sessionVersion?: number;
   /** Set by payments later. */
   member?: boolean;
   waitlist?: { at: string; bike?: string };

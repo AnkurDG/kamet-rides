@@ -11,6 +11,12 @@ export interface Store {
   incr(key: string, ttlSec: number): Promise<number>;
   push(listKey: string, value: unknown): Promise<void>;
   list<T>(listKey: string, limit: number): Promise<T[]>;
+  hget<T>(key: string, field: string): Promise<T | null>;
+  hgetall<T>(key: string): Promise<Record<string, T>>;
+  hset(key: string, field: string, value: unknown): Promise<void>;
+  /** Sets the field only when it does not exist. Returns true when it was set. */
+  hsetnx(key: string, field: string, value: unknown): Promise<boolean>;
+  hdel(key: string, ...fields: string[]): Promise<void>;
 }
 
 function upstashEnv(): { url: string; token: string } | null {
@@ -36,9 +42,9 @@ function upstashStore(url: string, token: string): Store {
       await redis.del(key);
     },
     async incr(key, ttlSec) {
-      const n = await redis.incr(key);
-      if (n === 1) await redis.expire(key, ttlSec);
-      return n;
+      // One transaction, so a counter can never be left without an expiry.
+      const [, n] = await redis.multi().set(key, 0, { nx: true, ex: ttlSec }).incr(key).exec();
+      return Number(n);
     },
     async push(listKey, value) {
       await redis.lpush(listKey, value);
@@ -46,12 +52,28 @@ function upstashStore(url: string, token: string): Store {
     async list<T>(listKey: string, limit: number) {
       return redis.lrange<T>(listKey, 0, limit - 1);
     },
+    async hget<T>(key: string, field: string) {
+      return (await redis.hget<T>(key, field)) ?? null;
+    },
+    async hgetall<T>(key: string) {
+      return ((await redis.hgetall(key)) ?? {}) as Record<string, T>;
+    },
+    async hset(key, field, value) {
+      await redis.hset(key, { [field]: value });
+    },
+    async hsetnx(key, field, value) {
+      return (await redis.hsetnx(key, field, value)) === 1;
+    },
+    async hdel(key, ...fields) {
+      await redis.hdel(key, ...fields);
+    },
   };
 }
 
 interface FileShape {
   kv: Record<string, { v: unknown; exp: number | null }>;
   lists: Record<string, unknown[]>;
+  hashes?: Record<string, Record<string, unknown>>;
 }
 
 /** JSON file store for local development. Not for serverless hosts, where the disk is read-only. */
@@ -89,6 +111,8 @@ function fileStore(): Store {
     async del(key) {
       const d = read();
       delete d.kv[key];
+      delete d.lists[key];
+      delete d.hashes?.[key];
       write(d);
     },
     async incr(key, ttlSec) {
@@ -106,6 +130,34 @@ function fileStore(): Store {
     },
     async list<T>(listKey: string, limit: number) {
       return (read().lists[listKey] ?? []).slice(0, limit) as T[];
+    },
+    // Each of these reads and writes without awaiting in between, so one process cannot lose an update.
+    async hget<T>(key: string, field: string) {
+      const h = read().hashes?.[key];
+      return h && Object.hasOwn(h, field) ? (h[field] as T) : null;
+    },
+    async hgetall<T>(key: string) {
+      return (read().hashes?.[key] ?? {}) as Record<string, T>;
+    },
+    async hset(key, field, value) {
+      const d = read();
+      ((d.hashes ??= {})[key] ??= {})[field] = value;
+      write(d);
+    },
+    async hsetnx(key, field, value) {
+      const d = read();
+      const h = ((d.hashes ??= {})[key] ??= {});
+      if (Object.hasOwn(h, field)) return false;
+      h[field] = value;
+      write(d);
+      return true;
+    },
+    async hdel(key, ...fields) {
+      const d = read();
+      const h = d.hashes?.[key];
+      if (!h) return;
+      for (const f of fields) delete h[f];
+      write(d);
     },
   };
 }

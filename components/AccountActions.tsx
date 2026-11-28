@@ -46,11 +46,29 @@ export default function AccountActions(props: { waitlisted?: boolean; bike?: str
     } else setMsg("Could not join right now. Try again.");
   }
 
+  async function logoutAll() {
+    setBusy(true);
+    setMsg("");
+    const res = await fetch("/api/auth/logout-all", { method: "POST" }).catch(() => null);
+    if (!res?.ok) {
+      setBusy(false);
+      return setMsg("Could not log out everywhere. Try again.");
+    }
+    await clearOffline();
+    location.href = "/";
+  }
+
   if (props.logoutOnly)
     return (
-      <button className="btn" style={{ marginTop: 12 }} onClick={logout} disabled={busy}>
-        Log out
-      </button>
+      <div style={{ marginTop: 12, display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <button className="btn" onClick={logout} disabled={busy}>
+          Log out
+        </button>
+        <button className="btn" onClick={logoutAll} disabled={busy}>
+          Log out everywhere
+        </button>
+        {msg && <p className="error" role="alert">{msg}</p>}
+      </div>
     );
 
   return (

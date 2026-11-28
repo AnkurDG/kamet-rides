@@ -2,9 +2,9 @@
 // Server-only. Reports start as pending, go public only after a moderator approves them,
 // and expire unless other riders confirm they are still there.
 import { getRoute, listRoutes } from "./catalog";
-import { randomId } from "./crypto";
+import { hmac } from "./crypto";
 import { cumulativeKm, pointAtKm, snapToLine, type LonLat } from "./geo";
-import { REPORT_KINDS, type ReportKind } from "./reportKinds";
+import { REPORT_KINDS, reportLabel, type ReportKind } from "./reportKinds";
 import { store } from "./store";
 
 export { REPORT_KINDS, type ReportKind };
@@ -43,19 +43,35 @@ export interface PublicReport {
   confirms: number;
 }
 
+/** One hash per route: field = report id. Confirmations sit in their own hash, so no write replaces another rider's. */
 const key = (route: string) => `reports:${route}`;
+const confirmKey = (route: string) => `report-confirms:${route}`;
+
+export type StoredReport = Omit<Report, "confirms">;
+
+/** The same rider and client id always give the same id, so offline retries are stored once. */
+export const reportId = (userId: string, cid: string) => hmac(`report:${userId}:${cid}`).slice(0, 16);
 
 export async function allReports(route: string): Promise<Report[]> {
-  return (await store().get<Report[]>(key(route))) ?? [];
+  const [stored, confirms] = await Promise.all([store().hgetall<StoredReport>(key(route)), store().hgetall<string>(confirmKey(route))]);
+  return Object.values(stored)
+    .map((r) => {
+      const mine = Object.entries(confirms).filter(([f]) => f.startsWith(`${r.id}:`));
+      // Each confirmation keeps the report up for LIFE_DAYS from when it was made.
+      const expires = Math.max(Date.parse(r.expiresAt), ...mine.map(([, at]) => Date.parse(at) + LIFE_DAYS * DAY));
+      return { ...r, confirms: mine.map(([f]) => f.slice(r.id.length + 1)), expiresAt: new Date(expires).toISOString() };
+    })
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
 }
 
-async function save(route: string, list: Report[]): Promise<void> {
-  // Keep the list small: drop rejected and long-expired reports after 60 days.
+/** Keep the hash small: drop rejected and expired reports 60 days after they expire. */
+async function prune(route: string): Promise<void> {
   const cutoff = Date.now() - 60 * DAY;
-  await store().set(
-    key(route),
-    list.filter((r) => r.status === "pending" || Date.parse(r.expiresAt) > cutoff),
-  );
+  for (const r of await allReports(route)) {
+    if (r.status === "pending" || Date.parse(r.expiresAt) > cutoff) continue;
+    await store().hdel(key(route), r.id);
+    if (r.confirms.length) await store().hdel(confirmKey(route), ...r.confirms.map((u) => `${r.id}:${u}`));
+  }
 }
 
 export function isLive(r: Report, now = Date.now()): boolean {
@@ -63,7 +79,7 @@ export function isLive(r: Report, now = Date.now()): boolean {
 }
 
 export function toPublic(r: Report): PublicReport {
-  return { id: r.id, km: r.km, kind: r.kind, label: REPORT_KINDS[r.kind], note: r.note, createdAt: r.createdAt, confirms: r.confirms.length };
+  return { id: r.id, km: r.km, kind: r.kind, label: reportLabel(r.kind), note: r.note, createdAt: r.createdAt, confirms: r.confirms.length };
 }
 
 export async function liveReports(route: string): Promise<PublicReport[]> {
@@ -103,12 +119,9 @@ export async function createReport(input: {
   at: LonLat;
   cid: string;
 }): Promise<Report> {
-  const list = await allReports(input.route);
-  const dup = list.find((r) => r.cid === input.cid && r.userId === input.userId);
-  if (dup) return dup;
   const now = Date.now();
-  const r: Report = {
-    id: randomId(9),
+  const r: StoredReport = {
+    id: reportId(input.userId, input.cid),
     cid: input.cid,
     route: input.route,
     km: input.km,
@@ -119,33 +132,30 @@ export async function createReport(input: {
     createdAt: new Date(now).toISOString(),
     expiresAt: new Date(now + LIFE_DAYS * DAY).toISOString(),
     status: "pending",
-    confirms: [],
   };
-  list.push(r);
-  await save(input.route, list);
-  return r;
+  if (!(await store().hsetnx(key(input.route), r.id, r))) {
+    const old = await store().hget<StoredReport>(key(input.route), r.id);
+    if (old) return { ...old, confirms: [] };
+  }
+  await prune(input.route);
+  return { ...r, confirms: [] };
 }
 
 /** A rider says the hazard is still there: it stays up for another LIFE_DAYS from now. */
 export async function confirmReport(route: string, id: string, userId: string): Promise<"ok" | "missing" | "own" | "already"> {
-  const list = await allReports(route);
-  const r = list.find((x) => x.id === id);
+  const r = (await allReports(route)).find((x) => x.id === id);
   if (!r || !isLive(r)) return "missing";
   if (r.userId === userId) return "own";
-  if (r.confirms.includes(userId)) return "already";
-  r.confirms.push(userId);
-  r.expiresAt = new Date(Math.max(Date.parse(r.expiresAt), Date.now() + LIFE_DAYS * DAY)).toISOString();
-  await save(route, list);
-  return "ok";
+  return (await store().hsetnx(confirmKey(route), `${id}:${userId}`, new Date().toISOString())) ? "ok" : "already";
 }
 
 export async function moderateReport(route: string, id: string, action: "approve" | "reject"): Promise<boolean> {
-  const list = await allReports(route);
-  const r = list.find((x) => x.id === id);
+  const r = (await allReports(route)).find((x) => x.id === id);
   if (!r) return false;
-  r.status = action === "approve" ? "approved" : "rejected";
-  if (action === "approve") r.expiresAt = new Date(Math.max(Date.parse(r.expiresAt), Date.now() + LIFE_DAYS * DAY)).toISOString();
-  await save(route, list);
+  const { confirms: _confirms, ...rest } = r;
+  const next: StoredReport = { ...rest, status: action === "approve" ? "approved" : "rejected" };
+  if (action === "approve") next.expiresAt = new Date(Math.max(Date.parse(r.expiresAt), Date.now() + LIFE_DAYS * DAY)).toISOString();
+  await store().hset(key(route), id, next);
   return true;
 }
 

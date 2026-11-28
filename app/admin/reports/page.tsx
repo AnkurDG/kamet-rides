@@ -5,7 +5,8 @@ import ModerateButtons from "@/components/ModerateButtons";
 import { listRoutes } from "@/lib/catalog";
 import { tipsForModeration, type Checkin } from "@/lib/checkins";
 import { adminEmails } from "@/lib/config";
-import { reportsForModeration, REPORT_KINDS, type Report } from "@/lib/reports";
+import { reportLabel } from "@/lib/reportKinds";
+import { reportsForModeration, type Report } from "@/lib/reports";
 import { currentUser } from "@/lib/session";
 
 export const metadata: Metadata = { title: "Review reports", robots: { index: false } };
@@ -21,7 +22,7 @@ export default async function AdminReports() {
   const item = (r: Report, buttons: React.ReactNode) => (
     <section className="card" key={r.id}>
       <h3>
-        {REPORT_KINDS[r.kind]} · km {r.km.toFixed(1)}
+        {reportLabel(r.kind)} · km {r.km.toFixed(1)}
       </h3>
       <p className="dim">
         <Link href={`/routes/${r.route}`}>{titles[r.route] ?? r.route}</Link> · {new Date(r.createdAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}

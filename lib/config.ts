@@ -54,10 +54,15 @@ export const LIMITS = {
   reportsPerUserDay: 10,
   confirmsPerUserHour: 30,
   checkinsPerUserDay: 15,
-  codeRequestsPerEmailHour: 5,
+  // Tight limits are per email and IP, so a stranger cannot lock a rider out.
+  // The per-email caps are a looser backstop against many IPs.
+  codeRequestsPerEmailIpHour: 5,
+  codeRequestsPerEmailHour: 20,
   codeRequestsPerIpHour: 20,
-  codeChecksPerEmail10Min: 8,
-  passwordTriesPerEmail15Min: 8,
+  codeChecksPerEmailIp10Min: 8,
+  codeChecksPerEmail10Min: 40,
+  passwordTriesPerEmailIp15Min: 8,
+  passwordTriesPerEmail15Min: 40,
   passwordTriesPerIp15Min: 30,
   waitlistPerIpHour: 10,
 };

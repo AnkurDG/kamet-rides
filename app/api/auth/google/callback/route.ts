@@ -48,7 +48,7 @@ export async function GET(req: Request) {
       user.name ??= info.name?.slice(0, 80);
       await saveUser(user);
     }
-    await startSession(user.id);
+    await startSession(user);
     return NextResponse.redirect(`${siteUrl()}/account`);
   } catch {
     return back("google-failed");

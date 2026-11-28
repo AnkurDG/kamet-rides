@@ -40,8 +40,9 @@ export interface CheckinSummary {
 
 const key = (route: string) => `checkins:${route}`;
 
+/** One hash per route: field = rider id. */
 export async function allCheckins(route: string): Promise<Checkin[]> {
-  return (await store().get<Checkin[]>(key(route))) ?? [];
+  return Object.values(await store().hgetall<Checkin>(key(route)));
 }
 
 /** A ride date must be a real day, not in the future and not older than the backdate limit. */
@@ -61,9 +62,7 @@ export async function saveCheckin(input: {
   again: boolean;
   tip?: string;
 }): Promise<Checkin> {
-  const list = await allCheckins(input.route);
-  const i = list.findIndex((c) => c.userId === input.userId);
-  const old = i >= 0 ? list[i] : undefined;
+  const old = (await store().hget<Checkin>(key(input.route), input.userId)) ?? undefined;
   // An older ride arriving late (for example from the offline queue) does not overwrite a newer one.
   if (old && old.rodeOn > input.rodeOn) return old;
 
@@ -85,9 +84,7 @@ export async function saveCheckin(input: {
     next.tipStatus = old.tipStatus;
     next.tipOn = input.tip ? input.rodeOn : old.tipOn;
   }
-  if (old) list[i] = next;
-  else list.push(next);
-  await store().set(key(input.route), list);
+  await store().hset(key(input.route), input.userId, next);
   return next;
 }
 
@@ -126,11 +123,9 @@ export function summaryLine(s: CheckinSummary, ago: (d: string) => string): stri
 }
 
 export async function moderateTip(route: string, id: string, action: "approve" | "reject"): Promise<boolean> {
-  const list = await allCheckins(route);
-  const c = list.find((x) => x.id === id);
+  const c = (await allCheckins(route)).find((x) => x.id === id);
   if (!c?.tip) return false;
-  c.tipStatus = action === "approve" ? "approved" : "rejected";
-  await store().set(key(route), list);
+  await store().hset(key(route), c.userId, { ...c, tipStatus: action === "approve" ? "approved" : "rejected" });
   return true;
 }
 

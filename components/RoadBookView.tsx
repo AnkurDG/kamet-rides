@@ -33,7 +33,8 @@ export default function RoadBookView({ route, reports = [] }: { route: Route; re
       <section className="card">
         <h2>Road book, outbound</h2>
         <p className="dim">
-          Km from {route.geo.places[0]?.name}. Coming back, read it bottom to top. Draft from OpenStreetMap; check on the ride.
+          Km from {route.geo.places[0]?.name}. Turns are for the way out. On the way back, follow the village names in reverse. Draft from
+          OpenStreetMap; check on the ride.
         </p>
         <ol className="chain">
           {groups.map(({ v, turns, stops, marks: ms, warnings: ws }) => (

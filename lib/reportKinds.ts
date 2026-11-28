@@ -9,3 +9,12 @@ export const REPORT_KINDS = {
   other: "Other hazard",
 } as const;
 export type ReportKind = keyof typeof REPORT_KINDS;
+
+/** Own keys only: "toString" and friends are not kinds. */
+export function isReportKind(v: unknown): v is ReportKind {
+  return typeof v === "string" && Object.hasOwn(REPORT_KINDS, v);
+}
+
+export function reportLabel(kind: unknown): string {
+  return isReportKind(kind) ? REPORT_KINDS[kind] : REPORT_KINDS.other;
+}
