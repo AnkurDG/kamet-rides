@@ -1,0 +1,10 @@
+{
+  "name": "Kamet Rides",
+  "short_name": "Kamet Rides",
+  "description": "Riding routes with offline road books and GPS.",
+  "start_url": "/account",
+  "display": "standalone",
+  "background_color": "#10141a",
+  "theme_color": "#10141a",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

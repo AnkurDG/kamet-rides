@@ -1,0 +1,424 @@
+{
+  "research": "docs/research/pune_routes.json",
+  "start": {
+    "name": "Shaniwar Wada",
+    "at": [
+      73.85536,
+      18.51938
+    ]
+  },
+  "lakes": [
+    "Mulshi Lake",
+    "Varasgaon",
+    "Panshet Dam",
+    "Khadakwasla Dam",
+    "Bhatghar Dam",
+    "Pimpalgaon Joge Dam",
+    "Dimbhe Dam",
+    "Manikdoh Dam",
+    "Chaskaman Dam",
+    "Temghar Dam",
+    "Koyna Dam",
+    "Shivsagar Lake",
+    "Kanher Dam",
+    "Dhom Dam",
+    "Bhatsa Dam",
+    "Tansa Lake",
+    "Vaitarna Dam"
+  ],
+  "routes": [
+    {
+      "out": "tamhini",
+      "rank": 1,
+      "via": [],
+      "end": [
+        73.371042,
+        18.402106
+      ],
+      "endName": "Foot of the ghat, near Vile",
+      "highlightRange": [
+        [
+          73.43125,
+          18.44959
+        ],
+        null
+      ],
+      "pois": [],
+      "deadZones": [
+        {
+          "at": [
+            73.40039,
+            18.43342
+          ],
+          "note": "Around Adharwadi, Dongarwadi and Kondethar: no network in a 2022 report. A Jio tower was started that year; current coverage unconfirmed."
+        }
+      ]
+    },
+    {
+      "out": "lavasa",
+      "rank": 2,
+      "via": [
+        [
+          73.67901,
+          18.51128
+        ],
+        [
+          73.54057,
+          18.45299
+        ]
+      ],
+      "end": [
+        73.50417,
+        18.4046
+      ],
+      "endName": "Lavasa",
+      "highlightRange": [
+        [
+          73.67901,
+          18.51128
+        ],
+        null
+      ],
+      "pois": [],
+      "deadZones": []
+    },
+    {
+      "out": "varandha",
+      "rank": 3,
+      "via": [
+        [
+          73.84306,
+          18.15081
+        ]
+      ],
+      "end": [
+        73.5976,
+        18.12805
+      ],
+      "endName": "Varandha ghat, Mahad side",
+      "highlightRange": [
+        [
+          73.7311,
+          18.10705
+        ],
+        null
+      ],
+      "pois": [],
+      "deadZones": []
+    },
+    {
+      "out": "malshej",
+      "rank": 4,
+      "via": [
+        [
+          73.97329,
+          19.12029
+        ],
+        [
+          73.87719,
+          19.20945
+        ]
+      ],
+      "end": [
+        73.79089,
+        19.34171
+      ],
+      "endName": "Malshej Ghat, MTDC area",
+      "highlightRange": [
+        [
+          73.87719,
+          19.20945
+        ],
+        null
+      ],
+      "pois": [],
+      "deadZones": []
+    },
+    {
+      "out": "mahabaleshwar",
+      "rank": 5,
+      "via": [
+        [
+          73.97665,
+          18.14791
+        ],
+        [
+          73.8913,
+          17.95199
+        ],
+        [
+          73.79927,
+          17.92395
+        ]
+      ],
+      "end": [
+        73.65758,
+        17.92428
+      ],
+      "endName": "Mahabaleshwar",
+      "highlightRange": [
+        [
+          73.8913,
+          17.95199
+        ],
+        [
+          73.79927,
+          17.92395
+        ]
+      ],
+      "pois": [
+        {
+          "kind": "fuel",
+          "name": "Petrol pump in Wai (last reliable fuel before the ghat, per Boongg; exact pump unconfirmed)",
+          "at": [
+            73.8913,
+            17.95199
+          ]
+        },
+        {
+          "kind": "food",
+          "name": "Shirwal highway dhabas (chai and poha, per Boongg)",
+          "at": [
+            73.97665,
+            18.14791
+          ]
+        }
+      ],
+      "deadZones": []
+    },
+    {
+      "out": "ratnagiri-ganpatipule",
+      "rank": 1,
+      "research": "docs/research/next-5.json",
+      "start": {
+        "name": "Ratnagiri",
+        "at": [
+          73.3008,
+          16.9944
+        ]
+      },
+      "via": [
+        [
+          73.2879,
+          17.0513
+        ],
+        [
+          73.288,
+          17.0575
+        ]
+      ],
+      "end": [
+        73.2698,
+        17.1467
+      ],
+      "endName": "Ganpatipule",
+      "highlightRange": [
+        [
+          73.288,
+          17.0575
+        ],
+        null
+      ],
+      "pois": [],
+      "deadZones": [],
+      "named": [
+        {
+          "name": "Aare Ware beach",
+          "at": [
+            73.288,
+            17.0575
+          ]
+        }
+      ]
+    },
+    {
+      "out": "thane-trimbakeshwar",
+      "rank": 2,
+      "research": "docs/research/next-5.json",
+      "start": {
+        "name": "Thane",
+        "at": [
+          72.9781,
+          19.2183
+        ]
+      },
+      "via": [
+        [
+          73.33,
+          19.45
+        ],
+        [
+          73.4736,
+          19.6482
+        ],
+        [
+          73.5651,
+          19.6953
+        ]
+      ],
+      "end": [
+        73.5308,
+        19.9321
+      ],
+      "endName": "Trimbakeshwar",
+      "highlightRange": [
+        [
+          73.4736,
+          19.6482
+        ],
+        [
+          73.5651,
+          19.6953
+        ]
+      ],
+      "pois": [],
+      "deadZones": [],
+      "named": [
+        {
+          "name": "Igatpuri",
+          "at": [
+            73.5651,
+            19.6953
+          ]
+        }
+      ]
+    },
+    {
+      "out": "kolhapur-amba",
+      "rank": 3,
+      "research": "docs/research/next-5.json",
+      "start": {
+        "name": "Kolhapur",
+        "at": [
+          74.2433,
+          16.705
+        ]
+      },
+      "via": [
+        [
+          73.9332,
+          16.9181
+        ]
+      ],
+      "end": [
+        73.7772,
+        17.0007
+      ],
+      "endName": "Amba Ghat",
+      "highlightRange": [
+        [
+          73.83,
+          16.975
+        ],
+        null
+      ],
+      "pois": [],
+      "deadZones": [],
+      "named": [
+        {
+          "name": "Malkapur",
+          "at": [
+            73.9332,
+            16.9181
+          ]
+        }
+      ]
+    },
+    {
+      "out": "satara-kaas",
+      "rank": 4,
+      "research": "docs/research/next-5.json",
+      "start": {
+        "name": "Satara",
+        "at": [
+          74.0183,
+          17.68
+        ]
+      },
+      "via": [
+        [
+          73.818,
+          17.721
+        ]
+      ],
+      "end": [
+        73.7593,
+        17.7331
+      ],
+      "endName": "Bamnoli, Koyna backwater",
+      "highlightRange": [
+        [
+          73.94,
+          17.695
+        ],
+        [
+          73.818,
+          17.721
+        ]
+      ],
+      "pois": [],
+      "deadZones": [],
+      "named": [
+        {
+          "name": "Kaas Lake",
+          "at": [
+            73.818,
+            17.721
+          ]
+        }
+      ]
+    },
+    {
+      "out": "alibaug-murud",
+      "rank": 5,
+      "research": "docs/research/next-5.json",
+      "start": {
+        "name": "Alibaug",
+        "at": [
+          72.8722,
+          18.6411
+        ]
+      },
+      "via": [
+        [
+          72.9273,
+          18.5471
+        ],
+        [
+          72.904,
+          18.4446
+        ]
+      ],
+      "end": [
+        72.968,
+        18.3305
+      ],
+      "endName": "Murud",
+      "highlightRange": [
+        [
+          72.904,
+          18.4446
+        ],
+        null
+      ],
+      "pois": [],
+      "deadZones": [],
+      "named": [
+        {
+          "name": "Revdanda fort",
+          "at": [
+            72.9273,
+            18.5471
+          ]
+        },
+        {
+          "name": "Kashid beach",
+          "at": [
+            72.904,
+            18.4446
+          ]
+        }
+      ]
+    }
+  ]
+}

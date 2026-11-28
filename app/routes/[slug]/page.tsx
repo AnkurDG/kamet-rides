@@ -1,0 +1,216 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import RoadBookView from "@/components/RoadBookView";
+import RouteCheckins from "@/components/RouteCheckins";
+import RouteMap from "@/components/RouteMap";
+import RouteReports from "@/components/RouteReports";
+import ShareRoute from "@/components/ShareRoute";
+import SaveOffline from "@/components/SaveOffline";
+import { getRoute, listRoutes } from "@/lib/catalog";
+import { routeSummary } from "@/lib/checkins";
+import { PRICE_INR, siteUrl } from "@/lib/config";
+import { liveReports } from "@/lib/reports";
+import { currentUser } from "@/lib/session";
+import { isMember } from "@/lib/users";
+
+type Params = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return listRoutes().map((r) => ({ slug: r.slug }));
+}
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const r = getRoute((await params).slug);
+  if (!r) return {};
+  const description = `Best ${Math.round(r.highlight.toKm - r.highlight.fromKm)} km: ${r.highlight.name}. ${r.summary}`;
+  // Link previews in WhatsApp and Instagram.
+  return {
+    title: r.title,
+    description,
+    alternates: { canonical: `/routes/${r.slug}` },
+    openGraph: { title: `${r.title} · ride route from Pune`, description, url: `/routes/${r.slug}`, type: "article" },
+    twitter: { card: "summary", title: r.title, description },
+  };
+}
+
+export default async function RoutePage({ params }: Params) {
+  const route = getRoute((await params).slug);
+  if (!route) notFound();
+  const user = await currentUser();
+  const member = isMember(user);
+  const rb = route.roadbook;
+  const lo = Math.min(...route.geo.elev.map((e) => e[1]));
+  const hi = Math.max(...route.geo.elev.map((e) => e[1]));
+  const reports = await liveReports(route.slug);
+  const hazards = reports.map((r) => ({ km: r.km, label: r.label }));
+  const checkins = await routeSummary(route.slug);
+
+  return (
+    <main>
+      <div className="route-head">
+      <p className="eyebrow">{route.region}</p>
+      <h1 style={{ marginTop: 6 }}>{route.title}</h1>
+      <p className="dim">
+        From {route.startName} and back · about {Math.round(route.kmOneWay * 2)} km
+      </p>
+      <p style={{ marginTop: 8, display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <span className="tag">{route.difficulty}</span>
+        {!route.verified && <span className="tag warn">Draft: not ground-checked yet</span>}
+      </p>
+      <p className="dim" style={{ marginTop: 8, fontSize: 16 }}>{route.summary}</p>
+      <div style={{ marginTop: 12 }} className="no-print">
+        <ShareRoute title={route.title} text={`${route.title}: best ${Math.round(route.highlight.toKm - route.highlight.fromKm)} km is ${route.highlight.name}. Animated route, offline road book and GPS on`} url={`${siteUrl()}/routes/${route.slug}`} />
+      </div>
+      </div>
+
+      {/* Members get the GPS panel; the road book data is only sent to members. */}
+      <RouteMap geo={route.geo} kmOneWay={route.kmOneWay} highlight={route.highlight} gps={member ? { villages: rb.villages, pois: rb.pois } : undefined} hazards={hazards} />
+
+      <div className="stats">
+        <div>
+          <span className="dim">Round trip</span>
+          <b>about {Math.round(route.kmOneWay * 2)} km</b>
+        </div>
+        <div>
+          <span className="dim">Saddle time (estimate)</span>
+          <b>{route.rideTime}</b>
+        </div>
+        <div>
+          <span className="dim">Elevation</span>
+          <b>
+            {Math.round(lo)}–{Math.round(hi)} m
+          </b>
+        </div>
+        <div>
+          <span className="dim">Best season</span>
+          <b style={{ fontSize: 14, fontWeight: 500 }}>{route.season}</b>
+        </div>
+      </div>
+
+      <RouteCheckins route={route.slug} summary={checkins} owner={user?.id ?? null} />
+
+      <section className="card best">
+        <h2>
+          <span className="hl">Best stretch:</span> {route.highlight.name}
+        </h2>
+        <p>
+          <b>{Math.round(route.highlight.toKm - route.highlight.fromKm)} km</b>, from km {route.highlight.fromKm.toFixed(1)} to{" "}
+          {route.highlight.toKm.toFixed(1)} after {route.startName}. {route.highlight.why}
+        </p>
+        {route.facts.filming.length > 0 && (
+          <>
+            <h3 style={{ marginTop: 12 }}>Filming</h3>
+            <ul>
+              {route.facts.filming.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+          </>
+        )}
+        <p className="dim" style={{ marginTop: 8 }}>
+          {member
+            ? "GPS warns you 5 km before it starts, so you can stop safely and start recording."
+            : "Members get a GPS alert 5 km before it starts, so they can stop safely and start recording."}{" "}
+          Riders recommend: {route.facts.highlightResearched}. Exact km {route.facts.highlightMethod} from map data; confirm on your ride.
+        </p>
+      </section>
+
+      <section className="card">
+        <h2>Before you go</h2>
+        <p>
+          <b>Avoid:</b> {route.facts.avoid}
+        </p>
+        <p>
+          <b>Why {route.difficulty.toLowerCase()}:</b> {route.facts.difficultyWhy}
+        </p>
+        {route.facts.hazards.length > 0 && (
+          <>
+            <h3 style={{ marginTop: 12 }}>Hazards reported</h3>
+            <ul>
+              {route.facts.hazards.map((h) => (
+                <li key={h}>{h}</li>
+              ))}
+            </ul>
+          </>
+        )}
+        {route.facts.rules.length > 0 && (
+          <>
+            <h3 style={{ marginTop: 12 }}>Rules and fees</h3>
+            <ul>
+              {route.facts.rules.map((h) => (
+                <li key={h}>{h}</li>
+              ))}
+            </ul>
+          </>
+        )}
+        <p className="dim" style={{ marginTop: 8 }}>
+          Closures change often. Check local news the day before you ride.
+        </p>
+      </section>
+
+      {member ? (
+        <>
+          <section className="card no-print">
+            <h2>Offline pack</h2>
+            <SaveOffline path={`/routes/${route.slug}`} />
+            <p style={{ marginTop: 12, display: "flex", gap: 10, flexWrap: "wrap" }}>
+              <a className="btn" href={`/api/gpx/${route.slug}`}>Download GPX</a>
+              <Link className="btn" href={`/routes/${route.slug}/print`}>PDF road book</Link>
+            </p>
+            <p className="dim" style={{ marginTop: 8 }}>
+              GPX opens in OsmAnd or Organic Maps. Download their offline map of Maharashtra too.
+            </p>
+          </section>
+          <RoadBookView route={route} reports={reports} />
+        </>
+      ) : (
+        <section className="card lock">
+          <h2>Offline road book · members</h2>
+          <p className="dim">
+            {rb.villages.length} villages in order with km, {rb.turns.length} turns, fuel and emergency stops, GPS that works with no network, GPX
+            and a printable PDF.
+          </p>
+          <p className="price" style={{ marginTop: 12 }}>
+            Rs {PRICE_INR} <small>/ month</small>
+          </p>
+          <p style={{ marginTop: 12 }}>
+            <Link className="btn main" href={user ? "/account" : `/login?next=/routes/${route.slug}`}>
+              {user ? "Join the waitlist" : "Log in to join the waitlist"}
+            </Link>
+          </p>
+        </section>
+      )}
+
+      <RouteReports route={route.slug} kmOneWay={route.kmOneWay} startName={route.startName} reports={reports} owner={user?.id ?? null} />
+
+      <section className="card">
+        <h3>Sources</h3>
+        <ul className="small">
+          {route.facts.sources.map((s) => (
+            <li key={s.url}>
+              <a href={s.url} target="_blank" rel="noopener noreferrer nofollow">
+                {s.title}
+              </a>
+              {s.date ? <span className="dim"> · {s.date}</span> : null}
+            </li>
+          ))}
+        </ul>
+        {route.facts.gaps.length > 0 && (
+          <>
+            <h3 style={{ marginTop: 12 }}>Not confirmed yet</h3>
+            <ul className="small dim">
+              {route.facts.gaps.map((g) => (
+                <li key={g}>{g}</li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
+
+      <p className="dim small" style={{ marginTop: 16 }}>
+        Routing: OSRM. Elevation: Open-Meteo. Places: OpenStreetMap. Not a replacement for road signs or local advice.
+      </p>
+    </main>
+  );
+}

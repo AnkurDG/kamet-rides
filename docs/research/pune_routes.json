@@ -1,0 +1,519 @@
+[
+  {
+    "name": "Pune to Tamhini Ghat (Mulshi, Tamhini, Mangaon)",
+    "rank": 1,
+    "start": { "name": "Shaniwar Wada, Pune", "lat": 18.51953, "lon": 73.85535 },
+    "via": [
+      { "name": "Paud", "lat": 18.52427, "lon": 73.61551 },
+      { "name": "Mulshi (dam and lake)", "lat": 18.5167, "lon": 73.5167 },
+      { "name": "Tamhini", "lat": 18.45, "lon": 73.4333 },
+      { "name": "Mangaon", "lat": 18.2333, "lon": 73.2833 }
+    ],
+    "turnBack": { "name": "Tamhini / Vile (foot of the ghat)", "lat": null, "lon": null, "why": "Most day riders stop around Tamhini and return; some continue to Mangaon and the Konkan coast (Diveagar, Alibaug, Kolad)." },
+    "kmOneWay": 60,
+    "rideTime": "1.5-2 hours to Tamhini; about 4.5 hours to Shrivardhan including a break",
+    "difficulty": "Intermediate",
+    "difficultyWhy": "Smooth tarmac, but about 7 hairpins on the Mulshi-Tamhini stretch, moss after the first heavy rain, and crashed vehicles reported at hairpins. Heavy weekend tourist traffic in monsoon.",
+    "bestMonths": "October to February for clear, dry riding; July to September for waterfalls, but only when the road is open.",
+    "avoid": "Peak monsoon. In July 2026 NH 753F was closed after a stretch washed out near Nive/Dongarwadi, and it was still shut on 4 Aug 2026. Also avoid weekends in monsoon (crowds, section 163 orders).",
+    "highlight": {
+      "from": { "name": "Plus Valley / Dongarwadi (top of the Tamhini ghat section)", "lat": null, "lon": null },
+      "to": { "name": "Vile (foot of the ghat)", "lat": null, "lon": null },
+      "km": null,
+      "why": "Team-BHP calls Tamhini arguably the best of the mountain roads within 100 km of Pune: winding, pristine tarmac, views. The forested canopy section was singled out by Evo India.",
+      "alternative": { "name": "Mulshi Dam to Bhira pipeline lakeside section", "note": "Lakeside lay-bys above the Mulshi backwaters; less technical." }
+    },
+    "filming": [
+      "Plus Valley viewpoint on the Mulshi-Tamhini road has a railing and room to park close to the edge (StayVista).",
+      "Multiple lay-bys directly above the Mulshi dam backwaters.",
+      "Do not stop on hairpins; a rider crash on a Tamhini curve (25 Oct 2026) and reports of two more crashes after it show this is a real risk.",
+      "Waterfall pull-offs are crowded in monsoon and covered by orders banning selfies and reels at listed spots."
+    ],
+    "fuel": [
+      { "name": "No specific pump confirmed", "village": "Pune side (before Paud)", "lat": null, "lon": null, "note": "Riders advise filling up before leaving the city because pumps thin out fast once the ghat roads begin." }
+    ],
+    "food": [
+      { "name": "Orchard Cafe", "village": "after Tamhini, towards Mangaon", "lat": null, "lon": null, "note": "xBhp riders had breakfast here; good road from there to Mangaon." }
+    ],
+    "deadZones": [
+      { "from": "Adharwadi", "to": "Kondethar (Tamhini Ghat)", "networks": "all, historically", "note": "No mobile network in this area in 2022; a Jio tower at Adharwadi was started that year to cover Adharwadi, Dongarwadi, Parate Wadi and Kondethar. Current coverage is unconfirmed." }
+    ],
+    "hazards": [
+      "Moss and oil patches on corners (Team-BHP).",
+      "Hairpins littered with crashed cars after the road was newly relaid (Team-BHP).",
+      "Falling rocks and thick fog (NativePlanet, July 2026).",
+      "Section 163 prohibitory orders near Mulshi Dam, the Tamhini forest area and Milkybar waterfall in past monsoons; Tamhini sanctuary spots closed to tourists in past monsoons.",
+      "Road washed out near Nive/Dongarwadi on 5 Jul 2026."
+    ],
+    "emergency": [],
+    "puncture": [],
+    "rules": [
+      "Tamhini Wildlife Sanctuary spots and waterfalls are closed to tourists in peak monsoon in some years.",
+      "No gathering of 5 or more, no deep-water entry, no selfies or reels at listed spots when section 163 is in force."
+    ],
+    "sources": [
+      { "title": "Team-BHP: Riding in the ghats", "url": "https://www.team-bhp.com/news/riding-ghats-how-enjoy-twisties-without-risking-it-all", "date": null },
+      { "title": "Team-BHP: Pune - Diveagar route queries", "url": "https://www.team-bhp.com/forum/route-travel-queries/55893-pune-diveagar-route-queries-post5741291.html", "date": null },
+      { "title": "xBhp: Pre-Monsoon Ride around Pune", "url": "https://www.xbhp.com/talkies/tourer/28510-pre-monsoon-ride-around-pune?p=1498305", "date": null },
+      { "title": "Boongg: Monsoon Bike Rides from Pune", "url": "https://www.boongg.com/blogs/monsoon-bike-rides-from-pune-2026-10-waterfall-routes-and-safety-guide", "date": "2026-10" },
+      { "title": "StayVista: Best monsoon bike trips (June 2026 update)", "url": "https://www.stayvista.com/blog/best-monsoon-bike-trips-india/", "date": "2026-06" },
+      { "title": "Punekar News: Tamhini Ghat closed for all traffic", "url": "https://www.punekarnews.in/?p=239163", "date": "2026-07" },
+      { "title": "Free Press Journal: Is Tamhini Ghat open?", "url": "https://freepressjournal.in/pune/is-tamhini-ghat-open-route-remains-closed-as-heavy-rain-continues-across-the-western-ghats", "date": "2026-08" },
+      { "title": "Punekar News: Jio tower for Tamhini Ghat", "url": "https://www.punekarnews.in/?p=108024", "date": "2022-03" },
+      { "title": "Instagram reel: Tamhini Ghat biker crash on 25 Oct", "url": "https://www.instagram.com/p/DgEe7a3STR8/", "date": "2026-11" }
+    ],
+    "gaps": [
+      "Whether NH 753F fully reopened after the July 2026 washout is not confirmed; check before riding.",
+      "Highlight stretch endpoints, coordinates and length not confirmed. The 10-15 km figure needs a GPX check.",
+      "Fuel pumps, hospital, police station, puncture shops and current dead zones not confirmed.",
+      "Coordinates for Mulshi, Tamhini and Mangaon are approximate village-centre values, not snapped to the road."
+    ]
+  },
+  {
+    "name": "Pune to Lavasa via Pirangut and Temghar",
+    "rank": 2,
+    "start": { "name": "Shaniwar Wada, Pune", "lat": 18.51953, "lon": 73.85535 },
+    "via": [
+      { "name": "Paud", "lat": 18.52427, "lon": 73.61551 },
+      { "name": "Temghar Dam", "lat": 18.425, "lon": 73.537 },
+      { "name": "Lavasa", "lat": 18.4072, "lon": 73.5058 }
+    ],
+    "turnBack": { "name": "Lavasa entry gate / town", "lat": 18.4072, "lon": 73.5058, "why": "Natural destination; vehicles are not allowed near the lakes and an entry fee applies." },
+    "kmOneWay": 60,
+    "rideTime": "About 2 hours via the ghats (55-65 km)",
+    "difficulty": "Beginner",
+    "difficultyWhy": "Good ghat road with sweeping curves, but light traffic and a few rough stretches near the Pune exit. Fog early in the morning.",
+    "bestMonths": "Early morning rides year-round; monsoon for greenery; post-monsoon for clear views.",
+    "avoid": "Weekend mid-mornings (queue at the entry gate) and heavy-fog mornings.",
+    "highlight": {
+      "from": { "name": "Mulshi road turn-off after Pirangut", "lat": null, "lon": null },
+      "to": { "name": "Lavasa entry gate", "lat": null, "lon": null },
+      "km": null,
+      "why": "The Temghar-Lavasa road (about 30 km from the Mulshi road turn) is described as a wonderful hill road; Porsche ROADS lists it as one of the best roads to drive in India and a Sunday morning favourite with Pune bikers.",
+      "alternative": null
+    },
+    "filming": [
+      "Temghar Dam is an accepted pause point for photos.",
+      "The Farmstead resort area near Kharawade was used as a ride start by riders.",
+      "Vehicles are not allowed near the Lavasa lakes."
+    ],
+    "fuel": [
+      { "name": "No specific pump confirmed", "village": "Pune / Paud side", "lat": null, "lon": null, "note": "Fill up in Pune or Paud before the ghat." }
+    ],
+    "food": [],
+    "deadZones": [],
+    "hazards": [
+      "Fog and sparse early-morning traffic.",
+      "Entry gate queue builds on weekends.",
+      "Older reports describe the Mulshi-to-Lonavala link past Amby Valley as badly broken; avoid it as a loop."
+    ],
+    "emergency": [],
+    "puncture": [],
+    "rules": [
+      "Lavasa is private property. Entry fee for bikes reported as Rs 200 (2025-26 reports); one rental-company blog says Rs 500 per vehicle, so confirm at the gate.",
+      "Prohibitory orders apply around Mulshi, Khadakwasla and Warasgaon dams in some monsoons."
+    ],
+    "sources": [
+      { "title": "Pune Pulse: Pune biker's foggy ride to Lavasa (fees)", "url": "https://www.mypunepulse.com/?p=183949", "date": "2025-11" },
+      { "title": "Onn Bikes: Pune to Lavasa bike trip guide", "url": "https://www.onnbikes.com/blog/pune-to-lavasa-bike-trip-best-bikes-to-rent-travel-guide", "date": "2026-10" },
+      { "title": "Porsche ROADS: Lavasa", "url": "https://roads.porsche.com/content/en/routes/lavasa", "date": null },
+      { "title": "Places Near Pune: Drive to Lavasa", "url": "https://placesnearpune.com/2010/08/drive-to-lavasa-the-hill-city/", "date": "2010-08" },
+      { "title": "Ather forum: Trip to Lavasa on Ather 450X", "url": "https://forum.atherenergy.com/t/electrifying-trip-to-lavasa-with-our-ather-450x/15434", "date": null },
+      { "title": "Tripoto: A day at Lavasa bike ride", "url": "https://www.tripoto.com/maharashtra/trips/a-day-at-lavasa-bikeride-weekendgateway-5e203e8b43f9e", "date": null }
+    ],
+    "gaps": [
+      "Highlight endpoints, coordinates and length not confirmed.",
+      "Entry fee is conflicting across sources.",
+      "Fuel, food, dead zones, hospital, police and puncture shops not confirmed.",
+      "Temghar and Lavasa coordinates are approximate."
+    ]
+  },
+  {
+    "name": "Pune to Varandha Ghat (Bhor to Mahad)",
+    "rank": 3,
+    "start": { "name": "Shaniwar Wada, Pune", "lat": 18.51953, "lon": 73.85535 },
+    "via": [
+      { "name": "Bhor", "lat": 18.15, "lon": 73.84 },
+      { "name": "Varandha Ghat", "lat": 18.0833, "lon": 73.5667 },
+      { "name": "Mahad", "lat": 18.0833, "lon": 73.4167 }
+    ],
+    "turnBack": { "name": "Varandha Ghat viewpoint (or Mahad for the Konkan)", "lat": 18.0833, "lon": 73.5667, "why": "Many riders turn back at the ghat; others continue to Mahad and the Mumbai-Goa highway." },
+    "kmOneWay": 108,
+    "rideTime": "About 3 hours (estimate)",
+    "difficulty": "Intermediate",
+    "difficultyWhy": "Steep slopes, hairpins and dense forest on a ghat of about 10 km at 545 m. Landslide-prone; surface was moderate to poor on earlier trips.",
+    "bestMonths": "Post-monsoon (October onwards) after repairs; avoid until the ghat is confirmed open.",
+    "avoid": "June to September. The Rajewadi-Varandha stretch of NH 965DD was closed to all traffic until 31 Aug 2026, and a landslide stopped traffic on 3 Jul 2026.",
+    "highlight": {
+      "from": { "name": "Top of Varandha Ghat (Bhor side)", "lat": null, "lon": null },
+      "to": { "name": "Rajewadi Phata (Mahad side)", "lat": null, "lon": null },
+      "km": 10,
+      "why": "The ghat section is about 10 km long, fully paved with many twists, hairpins and steep sections (Dangerous Roads). Concreting and widening work in 2026 may have improved the surface.",
+      "alternative": null
+    },
+    "filming": [
+      "Varandha Ghat Valley View is a known viewpoint (Dangerous Roads).",
+      "Stopping on the ghat during landslide season is unsafe."
+    ],
+    "fuel": [],
+    "food": [],
+    "deadZones": [],
+    "hazards": [
+      "Landslides, subsidence, low visibility in monsoon.",
+      "Closed every year to heavy vehicles in monsoon; full closure in 2026.",
+      "The stretch from Bhor to Varandha feels endless, with a rough patch before the ghat (Tripoto, 2020).",
+      "Mumbai-Goa highway near Mahad had diversions and joints (2020 report)."
+    ],
+    "emergency": [],
+    "puncture": [],
+    "rules": [
+      "Closure orders by the Pune District Collector: Hirdoshi-Varandha closed 25 Mar to 30 Apr 2026 for widening; Rajewadi-Varandha closed until 31 Aug 2026 for landslide risk."
+    ],
+    "sources": [
+      { "title": "Wikipedia: Varandha Ghat", "url": "https://en.wikipedia.org/wiki/Varandha_Ghat", "date": null },
+      { "title": "Dangerous Roads: Varandha Ghat", "url": "https://www.dangerousroads.org/asia/india/varandha-ghat-valley-view", "date": null },
+      { "title": "Lokmat Times: Hirdoshi-Varandha closed till April 30", "url": "https://www.lokmattimes.com/pune/pune-hirdoshi-varandha-ghat-road-to-remain-closed-till-april-30-amid-major-widening-work-a525", "date": "2026-03" },
+      { "title": "Punekar News: Varandha closed until August 31", "url": "https://www.punekarnews.in/?p=239273", "date": "2026-07" },
+      { "title": "Punekar News: Varandha landslide halts traffic", "url": "https://www.punekarnews.in/?p=238883", "date": "2026-07" },
+      { "title": "Tripoto: Pune - Varandha Ghat - Tamhini roadtrip", "url": "https://tripoto.com/maharashtra/trips/pune-varandha-ghat-tamhini-roadtrip-5f89786d75aea", "date": "2020-10" }
+    ],
+    "gaps": [
+      "Current road condition after the 2026 widening is not confirmed.",
+      "Highlight endpoints, fuel, food, dead zones, hospital, police and puncture shops not confirmed.",
+      "Ride time is an estimate; Bhor and Varandha coordinates are approximate."
+    ]
+  },
+  {
+    "name": "Pune to Malshej Ghat via Narayangaon and Junnar",
+    "rank": 4,
+    "start": { "name": "Shaniwar Wada, Pune", "lat": 18.51953, "lon": 73.85535 },
+    "via": [
+      { "name": "Chakan", "lat": 18.76, "lon": 73.86 },
+      { "name": "Narayangaon", "lat": 19.1167, "lon": 73.9667 },
+      { "name": "Junnar", "lat": 19.209, "lon": 73.875 },
+      { "name": "Malshej Ghat", "lat": 19.35, "lon": 73.7833 }
+    ],
+    "turnBack": { "name": "Malshej Ghat (MTDC resort area)", "lat": 19.35, "lon": 73.7833, "why": "Standard destination; riders return the same way or loop via Murbad and Kalyan." },
+    "kmOneWay": 150,
+    "rideTime": "3.5-4 hours",
+    "difficulty": "Intermediate",
+    "difficultyWhy": "Dramatic ghat with fog, wind and landslide risk. StayVista says it demands experience. Smooth tar was reported on older trips, with rough sections beyond Junnar toward Naneghat.",
+    "bestMonths": "July to September for fog and flamingos; winter for clear riding.",
+    "avoid": "Heavy monsoon. NH-61 near Karanjale (Alephata to Khubi Phata) sank and was closed from 26 Jul 2026, still shut on 12 Aug 2026. Landslides also hit in Jul 2025 and Jun 2026.",
+    "highlight": {
+      "from": { "name": "Alephata / Khubi Phata", "lat": null, "lon": null },
+      "to": { "name": "Malshej Ghat top / MTDC", "lat": null, "lon": null },
+      "km": null,
+      "why": "The climb from the Junnar side into the cloud-level section is the draw (StayVista). The affected stretch is the one that caved in near Karanjale.",
+      "alternative": null
+    },
+    "filming": [
+      "MTDC resort area is the usual stop; access through the main ghat was restricted in Aug 2026.",
+      "Strong winds at the ghat are strong enough to stop riders (viral video).",
+      "Do not stop near rock-fall sections."
+    ],
+    "fuel": [],
+    "food": [
+      { "name": "Hotel Shivsagar", "village": "unconfirmed (about 1.5 hours from Pune on an older ride)", "lat": null, "lon": null, "note": "Many riders stopped here for breakfast (Tripoto, 2016); may be outdated." }
+    ],
+    "deadZones": [],
+    "hazards": [
+      "Landslides, road subsidence, strong winds, fog.",
+      "Police checkpoints were set up at Malshej and Tokawade during the 2026 closure.",
+      "Section 163 orders have applied at Malshej Ghat, local dams and Shivneri Fort in past monsoons."
+    ],
+    "emergency": [],
+    "puncture": [],
+    "rules": [
+      "No gatherings of 5 or more or selfie and reel activity at listed spots when orders are in force."
+    ],
+    "sources": [
+      { "title": "Punekar News: Malshej Ghat closed, NH-61 shut", "url": "https://www.punekarnews.in/?p=240773", "date": "2026-07" },
+      { "title": "Free Press Journal: Malshej Ghat shut after road collapse", "url": "https://www.freepressjournal.in/pune/pune-malshej-ghat-shut-after-road-collapse-dive-ghat-closed-amid-heavy-rain", "date": "2026-07" },
+      { "title": "NativePlanet: Malshej Ghat road closure, Independence Day weekend", "url": "https://www.nativeplanet.com/travel-guide/malshej-ghat-road-closure-travel-detours-independence-day-weekend-2026-011-23491.html", "date": "2026-08" },
+      { "title": "Boongg: Monsoon Bike Rides from Pune", "url": "https://www.boongg.com/blogs/monsoon-bike-rides-from-pune-2026-10-waterfall-routes-and-safety-guide", "date": "2026-10" },
+      { "title": "StayVista: Monsoon group bike trips in India", "url": "https://www.stayvista.com/blog/monsoon-group-bike-trips-in-india/", "date": "2026-10" },
+      { "title": "xBhp: Malshej - The Weekend Ride", "url": "https://www.xbhp.com/talkies/tourer/37706-malshej-the-weekend-ride?p=1784578", "date": null },
+      { "title": "Tripoto: Throttling in the rains - Malsej Ghat", "url": "https://www.tripoto.com/maharashtra/trips/throttling-in-the-rains-malsej-ghat-577893b105731", "date": "2016-07" }
+    ],
+    "gaps": [
+      "Reopening status of NH-61 after the Karanjale subsidence is not confirmed.",
+      "Highlight endpoints and length, fuel, dead zones, hospital, police and puncture shops not confirmed.",
+      "Coordinates are approximate village-centre values."
+    ]
+  },
+  {
+    "name": "Pune to Mahabaleshwar via Wai and Panchgani (Pasarni Ghat)",
+    "rank": 5,
+    "start": { "name": "Shaniwar Wada, Pune", "lat": 18.51953, "lon": 73.85535 },
+    "via": [
+      { "name": "Wai", "lat": 17.95, "lon": 73.89 },
+      { "name": "Panchgani", "lat": 17.9244, "lon": 73.8 },
+      { "name": "Mahabaleshwar", "lat": 17.9237, "lon": 73.6586 }
+    ],
+    "turnBack": { "name": "Mahabaleshwar (or Tapola, 30 km further)", "lat": 17.9237, "lon": 73.6586, "why": "Destination hill station; some riders add Tapola and loop back to Pune." },
+    "kmOneWay": 120,
+    "rideTime": "About 4 hours with stops",
+    "difficulty": "Intermediate",
+    "difficultyWhy": "NH48 is fast and excellent; the Wai ghat is a narrow two-lane road of about 15 km with oncoming traffic; fog and gusts after Panchgani in monsoon.",
+    "bestMonths": "November to March (Tripoto); September to May (Holidify).",
+    "avoid": "Peak monsoon fog and weekend hill-station traffic.",
+    "highlight": {
+      "from": { "name": "Wai", "lat": 17.95, "lon": 73.89 },
+      "to": { "name": "Panchgani", "lat": 17.9244, "lon": 73.8 },
+      "km": 15,
+      "why": "The Pasarni (Wai) ghat climb is described as treacherous and fun; a rider could only do 40-45 km/h. The Panchgani to Mahabaleshwar section, about 20 km, ends with a view of Venna Lake.",
+      "alternative": { "name": "Panchgani to Mahabaleshwar", "note": "About 20 km with views" }
+    },
+    "filming": [
+      "Venna Lake view on the way into Mahabaleshwar.",
+      "Narrow ghat with oncoming traffic: do not stop on the ghat."
+    ],
+    "fuel": [
+      { "name": "Pump at Wai (name not confirmed)", "village": "Wai", "lat": null, "lon": null, "note": "Boongg calls Wai the last reliable petrol before the ghat climb." }
+    ],
+    "food": [
+      { "name": "Highway dhabas", "village": "Shirwal", "lat": null, "lon": null, "note": "Shirwal dhabas for chai and poha are famous among Pune bikers (Boongg)." }
+    ],
+    "deadZones": [],
+    "hazards": [
+      "Oncoming traffic on the narrow Wai ghat.",
+      "Fog, rain and gusty wind after Panchgani.",
+      "Wedding processions and market traffic en route to Tapola (single report)."
+    ],
+    "emergency": [],
+    "puncture": [],
+    "rules": [],
+    "sources": [
+      { "title": "Boongg: Pune to Mahabaleshwar bike trip via Wai and Panchgani", "url": "https://www.boongg.com/blogs/pune-to-mahabaleshwar-bike-trip-route-via-wai-and-panchgani-2026-guide", "date": "2026-05" },
+      { "title": "Bike India: Pune to Mahabaleshwar", "url": "https://bikeindia.in/?p=42844", "date": null },
+      { "title": "Tripoto: Pune-Wai-Panchgani-Mahabaleshwar-Tapola-Pune ride", "url": "https://www.tripoto.com/trip/a-ride-to-pune-wai-panchgani-mahableshwar-tapola-pune-motorcyclediaries-5bb49b83e81e6", "date": "2018-09" },
+      { "title": "Holidify: Motorcycle road trips from Mumbai", "url": "https://www.holidify.com/collections/motorcycle-road-trips-from-mumbai", "date": null }
+    ],
+    "gaps": [
+      "Highlight length is approximate.",
+      "Fuel pump names, food stops, dead zones, hospital, police, puncture shops, tolls and check posts not confirmed.",
+      "Current road condition and any 2026 closures on the Wai ghat not checked."
+    ]
+  },
+  {
+    "name": "Pune to Velhe, Madhe Ghat and Torna",
+    "rank": 6,
+    "start": { "name": "Shaniwar Wada, Pune", "lat": 18.51953, "lon": 73.85535 },
+    "via": [
+      { "name": "Nasrapur Phata (NH48)", "lat": null, "lon": null },
+      { "name": "Pabe Ghat", "lat": null, "lon": null },
+      { "name": "Velhe", "lat": null, "lon": null },
+      { "name": "Kelad (Madhe Ghat)", "lat": null, "lon": null }
+    ],
+    "turnBack": { "name": "Velhe (base of Torna Fort)", "lat": null, "lon": null, "why": "Velhe has an ST depot and basic amenities; Madhe Ghat continues past Kelad." },
+    "kmOneWay": 65,
+    "rideTime": "About 2 hours to Velhe; about 4 hours back to Pune in evening traffic (trip reports)",
+    "difficulty": "Intermediate",
+    "difficultyWhy": "Quiet roads with little truck traffic, but surface to Madhe Ghat is bumpy per a rider's report; Pabe Ghat is misty and wet in monsoon.",
+    "bestMonths": "Post-monsoon and winter; monsoon for green views.",
+    "avoid": "Peak rain days; fog on Pabe Ghat.",
+    "highlight": {
+      "from": { "name": "Pabe Ghat", "lat": null, "lon": null },
+      "to": { "name": "Velhe", "lat": null, "lon": null },
+      "km": null,
+      "why": "Pune Triumph owners' group rode this road for the twisties leading up to Torna (Bike India, 2017). Riders describe rolling hills cloaked in cloud on Pabe Ghat.",
+      "alternative": { "name": "Velhe to Kelad (Madhe Ghat)", "note": "Roads not frequented by ST or trucks, but bumpy per one report." }
+    },
+    "filming": ["Pabe Ghat viewpoints, where riders paused for photos (Dave's Travel Corner)."],
+    "fuel": [],
+    "food": [
+      { "name": "Jogeshwari Misal", "village": "unconfirmed (on the way to Pabe Ghat)", "lat": null, "lon": null, "note": "A rider group had a misal breakfast here around 7:30 AM." }
+    ],
+    "deadZones": [],
+    "hazards": ["Bumpy road to Madhe Ghat.", "Mist and rain on Pabe Ghat."],
+    "emergency": [],
+    "puncture": [],
+    "rules": ["Torna and Rajgad forts are trek destinations with their own rules; no road permits found."],
+    "sources": [
+      { "title": "Tripoto: Madhe Ghat bumpy roads lead to great destination", "url": "https://www.tripoto.com/navi-mumbai/trips/madhe-ghat-bumpy-roads-lead-to-great-destination-5977811688b01", "date": null },
+      { "title": "Dave's Travel Corner: Torna ride", "url": "https://www.davestravelcorner.com/?p=142725", "date": null },
+      { "title": "Bike India: For the Sunday Morning Ride (Torna twisties)", "url": "https://www.magzter.com/en/stories/Automotive/Bike-India/For-The-Sunday-Morning-Ride", "date": "2017-05" },
+      { "title": "Tripoto: Scenic routes around Pune (Madhe Ghat, 92 km)", "url": "https://www.tripoto.com/maharashtra/trips/love-for-long-rides-then-you-will-love-this-scenic-routes-around-pune-595627b14aa20", "date": null },
+      { "title": "Bikat Adventures: DIY guide to Torna Fort trek (65 km from Pune)", "url": "https://bikatadventures.com/Home/Blog/diy-guide-to-torna-fort-trek", "date": null }
+    ],
+    "gaps": [
+      "All via-point coordinates null because they were not confirmed.",
+      "Sources are mostly older than 2 years; current road condition unknown.",
+      "Fuel, hospital, police, puncture shops, dead zones, highlight length not confirmed."
+    ]
+  },
+  {
+    "name": "Pune to Bhimashankar via Manchar",
+    "rank": 7,
+    "start": { "name": "Shaniwar Wada, Pune", "lat": 18.51953, "lon": 73.85535 },
+    "via": [
+      { "name": "Chakan", "lat": 18.76, "lon": 73.86 },
+      { "name": "Rajgurunagar", "lat": 18.862, "lon": 73.883 },
+      { "name": "Manchar", "lat": 19.002, "lon": 73.945 },
+      { "name": "Bhimashankar", "lat": 19.072, "lon": 73.535 }
+    ],
+    "turnBack": { "name": "Bhimashankar temple", "lat": 19.072, "lon": 73.535, "why": "Jyotirlinga temple and sanctuary; riders return via Manchar or loop to Malshej through Junnar." },
+    "kmOneWay": 125,
+    "rideTime": "About 2 to 4 hours (reports vary)",
+    "difficulty": "Intermediate",
+    "difficultyWhy": "Most of the route is highway; the last ghat is narrow with poor visibility in monsoon, and the Manchar to Bhimashankar road was reported rough and potholed (June 2026 blog).",
+    "bestMonths": "Post-monsoon to winter.",
+    "avoid": "Peak monsoon when sections of the sanctuary are closed, and temple-rush weekends.",
+    "highlight": {
+      "from": { "name": "Nigdale", "lat": null, "lon": null },
+      "to": { "name": "Bhimashankar", "lat": null, "lon": null },
+      "km": 3,
+      "why": "The road gently climbs with several windings from Nigdale (3 km short of the temple). Evidence for a 10-15 km highlight is thin.",
+      "alternative": null
+    },
+    "filming": ["Dimbhe Dam viewpoint on the way (Tripoto)."],
+    "fuel": [],
+    "food": [],
+    "deadZones": [],
+    "hazards": [
+      "Heavy temple crowds.",
+      "Potholes and low visibility in monsoon on Manchar to Bhimashankar.",
+      "Accident-prone zones of Bhimashankar sanctuary were closed to tourists in the 2024 monsoon."
+    ],
+    "emergency": [],
+    "puncture": [],
+    "rules": ["Sanctuary areas can be closed in monsoon; section 163 orders covered Bhimashankar, Dimbhe Dam and Kondhwal waterfall in 2024."],
+    "sources": [
+      { "title": "Tripoto: A ride to Bhimashankar", "url": "https://tripoto.com/maharashtra/trips/a-ride-to-bhimashankar-5b7bf5b08a039", "date": "2018-08" },
+      { "title": "Yatradham blog: Manchar to Bhimashankar road", "url": "https://blog.yatradham.org/?p=40450", "date": "2026-06" },
+      { "title": "Savaari: Pune to Bhimashankar road condition", "url": "https://savaari.com/blog/pune/pune-to-bhimashankar", "date": null },
+      { "title": "IndiaHikes: Siddhgad-Bhimashankar trek (Nigdale junction)", "url": "https://indiahikes.com/documented-trek/siddhgad-bhimashankar-trek", "date": null },
+      { "title": "Free Press Journal: Bhimashankar and Tamhini closed for tourists", "url": "https://www.freepressjournal.in/amp/pune/attention-punekars-bhimashankar-and-tamhini-closed-for-tourists-till-september-1", "date": "2024-07" }
+    ],
+    "gaps": [
+      "Conflicting road-condition reports; no riding-focused ride report found in the last 2 years.",
+      "Highlight stretch very uncertain. Fuel, food, dead zones, hospital, police, puncture shops not confirmed."
+    ]
+  },
+  {
+    "name": "Pune to Panshet via Sinhagad Road and Khadakwasla",
+    "rank": 8,
+    "start": { "name": "Shaniwar Wada, Pune", "lat": 18.51953, "lon": 73.85535 },
+    "via": [
+      { "name": "Khadakwasla Dam", "lat": 18.443, "lon": 73.766 },
+      { "name": "Donje Phata", "lat": null, "lon": null },
+      { "name": "Panshet Dam", "lat": 18.35, "lon": 73.6 }
+    ],
+    "turnBack": { "name": "Panshet Dam", "lat": 18.35, "lon": 73.6, "why": "Lake and dam destination; the Panshet to Varasgaon link was described as not good in an old report." },
+    "kmOneWay": 50,
+    "rideTime": "About 1.5 hours",
+    "difficulty": "Beginner",
+    "difficultyWhy": "Good two-lane road to Khadakwasla and mixed (patches, narrow stretches) after. The Sinhagad ghat spur is narrow with sharp turns.",
+    "bestMonths": "Winter mornings; monsoon scenery but dams are under prohibitory orders.",
+    "avoid": "Weekend afternoons; Sinhagad Fort was closed on 6-7 Jul 2026 in heavy rain.",
+    "highlight": {
+      "from": { "name": "Donje Phata", "lat": null, "lon": null },
+      "to": { "name": "Panshet Dam", "lat": 18.35, "lon": 73.6 },
+      "km": null,
+      "why": "Komoot cyclists recommend the Khanapur-Panshet road; the Shirkoli side of the lake is called very scenic.",
+      "alternative": { "name": "Sinhagad ghat road (about 4 km climb)", "note": "Narrow, with hairpins; watch for early-morning joggers." }
+    },
+    "filming": ["Khadakwasla Dam wall viewpoint; park near the dam."],
+    "fuel": [],
+    "food": [
+      { "name": "Dhabas past the dam on the Panshet road", "village": "Khadakwasla", "lat": null, "lon": null, "note": "Boongg suggests riding 2 km past the dam for proper meals." }
+    ],
+    "deadZones": [],
+    "hazards": ["Quarry trucks in the early morning.", "Joggers and cyclists on the Sinhagad climb."],
+    "emergency": [],
+    "puncture": [],
+    "rules": ["Section 163 orders have covered Khadakwasla and Warasgaon dams and the Sinhagad surroundings in past monsoons."],
+    "sources": [
+      { "title": "Boongg: One-day trips from Pune by bike", "url": "https://www.boongg.com/blogs/one-day-trips-from-pune-by-bike-15-routes-every-rider-must-try", "date": "2026-10" },
+      { "title": "Boongg: Best summer morning bike rides in Pune", "url": "https://www.boongg.com/blogs/best-summer-morning-bike-rides-pune-before-9am", "date": "2026" },
+      { "title": "Komoot: Khanapur-Panshet Road", "url": "https://www.komoot.com/highlight/5706379", "date": null },
+      { "title": "NativePlanet: Tamhini Ghat and Sinhagad Fort closure", "url": "https://www.nativeplanet.com/travel-guide/tamhini-ghat-and-sinhagad-fort-closure-pune-travel-alert-monsoon-safety-july-2026-011-22673.html", "date": "2026-07" }
+    ],
+    "gaps": [
+      "Highlight endpoints, fuel, dead zones, hospital, police, puncture shops not confirmed.",
+      "Beginner rating based on blog descriptions only."
+    ]
+  },
+  {
+    "name": "Pune to Pawna Lake via Dehu Road and Kamshet (old highway to Lonavala)",
+    "rank": 9,
+    "start": { "name": "Shaniwar Wada, Pune", "lat": 18.51953, "lon": 73.85535 },
+    "via": [
+      { "name": "Dehu Road", "lat": 18.68, "lon": 73.72 },
+      { "name": "Kamshet", "lat": 18.76, "lon": 73.54 },
+      { "name": "Pawna Lake", "lat": 18.67, "lon": 73.5 }
+    ],
+    "turnBack": { "name": "Pawna Lake", "lat": 18.67, "lon": 73.5, "why": "Camping and lakeside destination; Lonavala is the alternative end." },
+    "kmOneWay": 55,
+    "rideTime": "About 1.75 hours",
+    "difficulty": "Beginner",
+    "difficultyWhy": "Mostly the old Mumbai-Pune highway, tree-lined and busy; the lake road after Kamshet is quiet village roads.",
+    "bestMonths": "Monsoon for waterfalls, winter for clear views.",
+    "avoid": "Weekends in monsoon; bikes are not allowed on the Mumbai-Pune Expressway, so use the old highway.",
+    "highlight": {
+      "from": { "name": "Kamshet", "lat": 18.76, "lon": 73.54 },
+      "to": { "name": "Pawna Lake", "lat": 18.67, "lon": 73.5 },
+      "km": null,
+      "why": "xBhp riders rode the back road from Dehu Road to Pawna Lake and on to Lonavala as an off-the-beaten-path route.",
+      "alternative": null
+    },
+    "filming": ["Lakeside viewpoints around Pawna."],
+    "fuel": [],
+    "food": [],
+    "deadZones": [],
+    "hazards": ["Prohibitory orders at Bhushi and Pavana dam areas in past monsoons.", "Mulshi-Amby Valley link road reported in bad shape."],
+    "emergency": [],
+    "puncture": [],
+    "rules": ["Two-wheelers are not allowed on the Mumbai-Pune Expressway."],
+    "sources": [
+      { "title": "Boongg: 5 weekend bike rides from Balewadi", "url": "https://www.boongg.com/blogs/5-weekend-bike-rides-from-balewadi-routes-distances-and-costs", "date": "2026" },
+      { "title": "xBhp: Pune - Lonavala off the beaten path", "url": "https://www.xbhp.com/talkies/tourer/17643-pune-lonavala-off-the-beaten-path?p=970738", "date": null },
+      { "title": "Tribune: Prohibitory orders at Pune picnic spots", "url": "https://www.tribuneindia.com/news/india/after-lonavala-waterfall-tragedy-prohibitory-orders-imposed-at-picnic-spots-in-maharashtras-pune-636329/amp", "date": "2024-07" }
+    ],
+    "gaps": [
+      "No riding-quality ratings for the back roads; highlight and all facilities not confirmed."
+    ]
+  },
+  {
+    "name": "Pune to Kaas Plateau via Satara",
+    "rank": 10,
+    "start": { "name": "Shaniwar Wada, Pune", "lat": 18.51953, "lon": 73.85535 },
+    "via": [
+      { "name": "Satara", "lat": 17.6805, "lon": 74.0183 },
+      { "name": "Kaas Plateau", "lat": 17.7217, "lon": 73.8217 }
+    ],
+    "turnBack": { "name": "Kaas Plateau parking", "lat": 17.7217, "lon": 73.8217, "why": "Seasonal flower plateau; riders return via Satara and NH48." },
+    "kmOneWay": 135,
+    "rideTime": "About 3 hours",
+    "difficulty": "Beginner",
+    "difficultyWhy": "Mostly NH48 with truck traffic, then a hill road of about 25 km from Satara. Not a technical ride.",
+    "bestMonths": "Mid-September to mid-October (bloom season).",
+    "avoid": "Weekends and holidays in bloom season; online booking is mandatory.",
+    "highlight": {
+      "from": { "name": "Satara", "lat": 17.6805, "lon": 74.0183 },
+      "to": { "name": "Kaas Plateau", "lat": 17.7217, "lon": 73.8217 },
+      "km": null,
+      "why": "The ride up to the plateau is the only part riders call delightful.",
+      "alternative": null
+    },
+    "filming": ["Kaas Lake roadside; a one-way traffic flow was set in 2025-26."],
+    "fuel": [],
+    "food": [],
+    "deadZones": [],
+    "hazards": ["Truck traffic on NH48.", "Crowds and one-way traffic during bloom season."],
+    "emergency": [],
+    "puncture": [],
+    "rules": ["Entry fee for 2026 reported as Rs 200 per person including parking and the bus ride, or Rs 100 weekends / Rs 50 weekdays by another source. Online booking is mandatory on weekends and holidays."],
+    "sources": [
+      { "title": "Explurger: Kaas Plateau reopens 1 September 2026", "url": "https://news.explurger.com/?p=4607", "date": "2026-08" },
+      { "title": "StayVista: Kaas Plateau 2026 guide", "url": "https://www.stayvista.com/blog/kaas-plateau-2026-flower-bloom-dates-booking-entry-fee/", "date": "2026" },
+      { "title": "Free Press Journal: Kaas Plateau season opens", "url": "https://www.freepressjournal.in/pune/kaas-plateau-season-opens-september-4-online-booking-now-mandatory-for-holiday-visits", "date": "2025" },
+      { "title": "Thrillophilia: Kaas Plateau trek", "url": "https://thrillophilia.com/tours/trek-to-kaas-plateau-satara", "date": null }
+    ],
+    "gaps": [
+      "Entry fee conflicts across sources.",
+      "Plateau closed outside the bloom season; highlight and all facilities not confirmed."
+    ]
+  }
+]

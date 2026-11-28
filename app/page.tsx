@@ -1,0 +1,153 @@
+import Link from "next/link";
+import RouteCard from "@/components/RouteCard";
+import RouteMap from "@/components/RouteMap";
+import { getRoute, listRoutes } from "@/lib/catalog";
+import { PRICE_INR } from "@/lib/config";
+import { currentUser } from "@/lib/session";
+import { SITE_NAME } from "@/lib/site";
+
+export default async function Home() {
+  const user = await currentUser();
+  const featured = getRoute("kharadi-tamhini-ghat")!;
+  const routes = listRoutes();
+  const joinHref = user ? "/account" : "/login?next=/account";
+
+  return (
+    <>
+      <div className="hero-wrap topo">
+        <section className="hero">
+          <div>
+            <p className="eyebrow">Riding routes in Maharashtra</p>
+            <h1 style={{ marginTop: 10 }}>
+              Every road has
+              <em>a best stretch.</em>
+            </h1>
+            <p className="lead">
+              Routes picked by riders, played as a 3D ride before you go. Save one to your phone and get village-by-village directions and GPS
+              with no signal. Every route marks its best 10–15 km, so your camera is rolling when it counts.
+            </p>
+            <div className="cta">
+              <Link className="btn main big" href={`/routes/${featured.slug}`}>
+                Watch a route
+              </Link>
+              <Link className="btn big" href={joinHref}>
+                {user ? "Your account" : "Create free account"}
+              </Link>
+            </div>
+            <div className="proof">
+              <div>
+                <b>{routes.length}</b>
+                <span>routes in Maharashtra</span>
+              </div>
+              <div>
+                <b className="hl">10–15 km</b>
+                <span>best stretch on each</span>
+              </div>
+              <div>
+                <b>0 bars</b>
+                <span>needed for GPS</span>
+              </div>
+            </div>
+          </div>
+          {/* Only the map geometry goes to the browser here, never the road book. */}
+          <RouteMap geo={featured.geo} kmOneWay={featured.kmOneWay} highlight={featured.highlight} variant="hero" />
+        </section>
+      </div>
+      <main>
+
+      <section className="section">
+        <h2>Why riders use {SITE_NAME}</h2>
+        <div className="grid">
+          <div className="card">
+            <h3>Works with no signal</h3>
+            <p className="dim">
+              Hills and forest roads lose network. Saved routes open offline, and GPS shows where you are without mobile data.
+            </p>
+          </div>
+          <div className="card">
+            <h3>Village-by-village road book</h3>
+            <p className="dim">
+              Villages in order with km between them, the turns that matter, fuel, food and emergency stops. Read it like a rally road book.
+            </p>
+          </div>
+          <div className="card">
+            <h3>See the ride before you go</h3>
+            <p className="dim">
+              Every route plays as an animated map with an elevation profile, a difficulty tag and the best season.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="card best">
+          <h2>
+            <span className="hl">The best 10–15 km</span> of every route
+          </h2>
+          <p className="dim">
+            Each route marks one short stretch worth the whole ride: the climb, the bends, the lake. GPS warns you 5 km before it starts,
+            so you can stop safely and get your camera rolling.
+          </p>
+        </div>
+      </section>
+
+      <section className="section">
+        <h2>How it works</h2>
+        <ol className="card" style={{ paddingLeft: 36 }}>
+          <li>Pick a route and watch it play.</li>
+          <li>At home on Wi-Fi, tap “Save for offline”.</li>
+          <li>On the ride, open it with no signal and tap “Start GPS”. It tells you the next village, the next fuel pump, and when the best stretch is coming up.</li>
+        </ol>
+      </section>
+
+      <section className="section">
+        <h2>Routes in Maharashtra</h2>
+        <div className="grid">
+          {routes.map((r) => (
+            <RouteCard key={r.slug} slug={r.slug} />
+          ))}
+        </div>
+      </section>
+
+      <section className="section" id="pricing">
+        <h2>Pricing</h2>
+        <div className="grid">
+          <div className="card">
+            <h3>Free</h3>
+            <p className="price">Rs 0</p>
+            <ul className="feat">
+              <li>All animated route maps</li>
+              <li>Distance, elevation, difficulty and season</li>
+              <li className="no">Offline road book and GPS</li>
+              <li className="no">GPX and PDF</li>
+            </ul>
+            <Link className="btn block" href={joinHref}>
+              {user ? "Your account" : "Create free account"}
+            </Link>
+          </div>
+          <div className="card" style={{ borderColor: "var(--go)" }}>
+            <h3>Member</h3>
+            <p className="price">
+              Rs {PRICE_INR} <small>/ month</small>
+            </p>
+            <ul className="feat">
+              <li>Everything in Free</li>
+              <li>Offline road book with village chain, turns and stops</li>
+              <li>GPS “next village” with no network</li>
+              <li>GPX for OsmAnd and Organic Maps, printable PDF</li>
+              <li>Road updates and new routes every month</li>
+              <li>Rider community</li>
+            </ul>
+            <Link className="btn main block" href={joinHref}>
+              Join the waitlist
+            </Link>
+            <p className="dim small" style={{ marginTop: 8 }}>
+              Payments are not open yet. Join the list and we email you first.
+            </p>
+          </div>
+        </div>
+      </section>
+      </main>
+    </>
+  );
+}

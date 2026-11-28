@@ -1,0 +1,163 @@
+// Rider hazard reports ("animals on this bend", "gravel on hairpin 4").
+// Server-only. Reports start as pending, go public only after a moderator approves them,
+// and expire unless other riders confirm they are still there.
+import { getRoute, listRoutes } from "./catalog";
+import { randomId } from "./crypto";
+import { cumulativeKm, pointAtKm, snapToLine, type LonLat } from "./geo";
+import { REPORT_KINDS, type ReportKind } from "./reportKinds";
+import { store } from "./store";
+
+export { REPORT_KINDS, type ReportKind };
+
+/** Days a report stays up after it was made or last confirmed. */
+export const LIFE_DAYS = 21;
+/** How far from the road a GPS-placed report may be. */
+const MAX_OFF_KM = 0.5;
+const DAY = 24 * 3600 * 1000;
+
+export interface Report {
+  id: string;
+  /** Client id, so a report retried from an offline queue is stored once. */
+  cid: string;
+  route: string;
+  km: number;
+  at: LonLat;
+  kind: ReportKind;
+  note?: string;
+  userId: string;
+  createdAt: string;
+  expiresAt: string;
+  status: "pending" | "approved" | "rejected";
+  /** User ids of riders who confirmed it is still there. */
+  confirms: string[];
+}
+
+/** What pages and the map receive: no user ids. */
+export interface PublicReport {
+  id: string;
+  km: number;
+  kind: ReportKind;
+  label: string;
+  note?: string;
+  createdAt: string;
+  confirms: number;
+}
+
+const key = (route: string) => `reports:${route}`;
+
+export async function allReports(route: string): Promise<Report[]> {
+  return (await store().get<Report[]>(key(route))) ?? [];
+}
+
+async function save(route: string, list: Report[]): Promise<void> {
+  // Keep the list small: drop rejected and long-expired reports after 60 days.
+  const cutoff = Date.now() - 60 * DAY;
+  await store().set(
+    key(route),
+    list.filter((r) => r.status === "pending" || Date.parse(r.expiresAt) > cutoff),
+  );
+}
+
+export function isLive(r: Report, now = Date.now()): boolean {
+  return r.status === "approved" && Date.parse(r.expiresAt) > now;
+}
+
+export function toPublic(r: Report): PublicReport {
+  return { id: r.id, km: r.km, kind: r.kind, label: REPORT_KINDS[r.kind], note: r.note, createdAt: r.createdAt, confirms: r.confirms.length };
+}
+
+export async function liveReports(route: string): Promise<PublicReport[]> {
+  return (await allReports(route)).filter((r) => isLive(r)).sort((a, b) => a.km - b.km).map(toPublic);
+}
+
+/** Puts a report on the route, from a GPS point or from a km the rider typed. */
+export function placeOnRoute(slug: string, input: { at?: LonLat; km?: number }): { km: number; at: LonLat } | { error: string } {
+  const route = getRoute(slug);
+  if (!route) return { error: "Unknown route." };
+  const cum = cumulativeKm(route.geo.line, route.kmOneWay);
+  if (input.at) {
+    const snap = snapToLine(input.at, route.geo.line, cum);
+    if (snap.offKm > MAX_OFF_KM) return { error: `That spot is ${snap.offKm.toFixed(1)} km from this route. Report it from the road, or pick the km instead.` };
+    return { km: Math.round(snap.alongKm * 10) / 10, at: input.at };
+  }
+  if (typeof input.km === "number" && input.km >= 0 && input.km <= route.kmOneWay) {
+    const km = Math.round(input.km * 10) / 10;
+    return { km, at: pointAtKm(route.geo.line, cum, km) };
+  }
+  return { error: "Say where: use GPS, or pick the km on the route." };
+}
+
+export function cleanNote(raw: unknown): string | undefined {
+  if (typeof raw !== "string") return undefined;
+  // Single line, no control characters, short.
+  const s = raw.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 140);
+  return s || undefined;
+}
+
+export async function createReport(input: {
+  route: string;
+  userId: string;
+  kind: ReportKind;
+  note?: string;
+  km: number;
+  at: LonLat;
+  cid: string;
+}): Promise<Report> {
+  const list = await allReports(input.route);
+  const dup = list.find((r) => r.cid === input.cid && r.userId === input.userId);
+  if (dup) return dup;
+  const now = Date.now();
+  const r: Report = {
+    id: randomId(9),
+    cid: input.cid,
+    route: input.route,
+    km: input.km,
+    at: [Math.round(input.at[0] * 1e5) / 1e5, Math.round(input.at[1] * 1e5) / 1e5],
+    kind: input.kind,
+    note: input.note,
+    userId: input.userId,
+    createdAt: new Date(now).toISOString(),
+    expiresAt: new Date(now + LIFE_DAYS * DAY).toISOString(),
+    status: "pending",
+    confirms: [],
+  };
+  list.push(r);
+  await save(input.route, list);
+  return r;
+}
+
+/** A rider says the hazard is still there: it stays up for another LIFE_DAYS from now. */
+export async function confirmReport(route: string, id: string, userId: string): Promise<"ok" | "missing" | "own" | "already"> {
+  const list = await allReports(route);
+  const r = list.find((x) => x.id === id);
+  if (!r || !isLive(r)) return "missing";
+  if (r.userId === userId) return "own";
+  if (r.confirms.includes(userId)) return "already";
+  r.confirms.push(userId);
+  r.expiresAt = new Date(Math.max(Date.parse(r.expiresAt), Date.now() + LIFE_DAYS * DAY)).toISOString();
+  await save(route, list);
+  return "ok";
+}
+
+export async function moderateReport(route: string, id: string, action: "approve" | "reject"): Promise<boolean> {
+  const list = await allReports(route);
+  const r = list.find((x) => x.id === id);
+  if (!r) return false;
+  r.status = action === "approve" ? "approved" : "rejected";
+  if (action === "approve") r.expiresAt = new Date(Math.max(Date.parse(r.expiresAt), Date.now() + LIFE_DAYS * DAY)).toISOString();
+  await save(route, list);
+  return true;
+}
+
+/** Everything for the moderator: pending first, then what is live. */
+export async function reportsForModeration(): Promise<{ pending: Report[]; live: Report[] }> {
+  const pending: Report[] = [];
+  const live: Report[] = [];
+  for (const r of listRoutes()) {
+    for (const rep of await allReports(r.slug)) {
+      if (rep.status === "pending") pending.push(rep);
+      else if (isLive(rep)) live.push(rep);
+    }
+  }
+  return { pending: pending.sort((a, b) => a.createdAt.localeCompare(b.createdAt)), live };
+}

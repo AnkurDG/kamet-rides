@@ -1,0 +1,261 @@
+[
+  {
+    "name": "Ratnagiri to Ganpatipule via the Aare Ware coastal road",
+    "rank": 1,
+    "region": "Ratnagiri (Konkan coast)",
+    "start": { "name": "Ratnagiri town", "lat": 16.99440, "lon": 73.30080 },
+    "via": [
+      { "name": "Kalbadevi", "lat": null, "lon": null },
+      { "name": "Aare Ware", "lat": 17.04200, "lon": 73.25500 }
+    ],
+    "turnBack": { "name": "Ganpatipule", "lat": 17.14420, "lon": 73.26760, "why": "End of the coastal road; temple, beach and the sunset cliff just beyond town (one cyclist's 2015 note)" },
+    "kmOneWay": 30,
+    "rideTime": null,
+    "difficulty": "Beginner",
+    "difficultyWhy": "Reported as curvy, tree-shaded coastal road with views; no gradient or hairpin data found. Swimming at Aare Ware is not advised (currents), which is not a road issue.",
+    "bestMonths": null,
+    "avoid": null,
+    "openStatus": { "open": null, "asOf": null, "source": "No closure report found for this coastal road. Not confirmed open." },
+    "highlight": {
+      "from": { "name": "Aare Ware south approach (approximate)", "lat": 17.03000, "lon": 73.26000 },
+      "to": { "name": "Aare Ware to Ganpatipule coastal section (approximate)", "lat": 17.10500, "lon": 73.26500 },
+      "km": 10,
+      "why": "Riders describe the Ratnagiri to Ganpatipule coast road as one of the most scenic they have ridden, with a green canopy and sea views. A 2026 guide says Aare Ware road went viral on Instagram for its cliff and ocean views.",
+      "alternative": null,
+      "supportedBy": 2
+    },
+    "filming": [],
+    "fuel": [],
+    "food": [],
+    "deadZones": [],
+    "hazards": [
+      "Older report (2015) says the road from the main highway to Ganpatipule was very bumpy; the Aare Ware road itself was not described that way. Check current surface.",
+      "Instagram-viral roads draw weekend crowds (inference, not sourced)."
+    ],
+    "emergency": [],
+    "rules": [],
+    "sources": [
+      { "title": "Staycation at Ganapatipule (Tripoto)", "url": "https://tripoto.com/maharashtra/trips/staycation-at-ganapatipule-weekendworthy-5ebe3aa545ab2", "date": null },
+      { "title": "Top 3 Viral Konkan Coastal Roads (StayVista, 2026 guide)", "url": "https://www.stayvista.com/blog/scenic-coastal-roads-in-konkan-aare-ware-devgad-kasheli/", "date": "2026-01" },
+      { "title": "Exploring Aare Ware and nearby (Outlook Traveller)", "url": "https://www.outlooktraveller.com/destinations/india/offbeat-adventures-and-tranquil-shores-exploring-aare-ware-and-nearby-attractions", "date": null },
+      { "title": "Mumbai to Ganpatipule road trip (Tripoto)", "url": "https://www.tripoto.com/trip/mumbai-to-ganpatipule-568b9b4e120c0", "date": "2015-12" }
+    ],
+    "gaps": [
+      "Via coordinates: Kalbadevi lat/lon not set; Aare Ware approximate",
+      "Highlight start and end coordinates approximate; km is my estimate, not from a source",
+      "kmOneWay is 22 km (Ratnagiri to Aare Ware, Outlook) plus about 8 km (Aare Ware to Ganpatipule, MakeMyTrip), so about 30 and approximate",
+      "Ride time, best and avoid months, fuel, food, network dead zones, hospital, police, rules and fees not found",
+      "Second independent source for the exact best stretch not found",
+      "Open status unconfirmed; no source dates from the last 12 months about surface"
+    ]
+  },
+  {
+    "name": "Thane to Trimbakeshwar via Kasara Ghat and Igatpuri",
+    "rank": 2,
+    "region": "Thane to Nashik",
+    "start": { "name": "Thane", "lat": 19.21830, "lon": 72.97810 },
+    "via": [
+      { "name": "Shahapur", "lat": 19.45000, "lon": 73.33000 },
+      { "name": "Kasara", "lat": 19.65300, "lon": 73.47700 },
+      { "name": "Igatpuri", "lat": 19.69500, "lon": 73.56200 }
+    ],
+    "turnBack": { "name": "Trimbakeshwar", "lat": 19.93200, "lon": 73.53000, "why": "Temple town; one rider says the ride keeps getting better from Igatpuri until Trimbak" },
+    "kmOneWay": null,
+    "rideTime": null,
+    "difficulty": "Intermediate",
+    "difficultyWhy": "Busy national highway with heavy vehicles. A 2025 guide says Kasara Ghat reverse curves are slippery, with 12 minor accidents in July 2025 per Thane RTO; that guide is AI-generated, so treat as unconfirmed.",
+    "bestMonths": "Monsoon and winter (Savaari)",
+    "avoid": "Heavy-rain days: landslides hit Kasara Ghat on 7 July 2026 and a retaining wall collapsed on the old ghat on 11 July 2026",
+    "openStatus": { "open": true, "asOf": "2026-07", "source": "Landslide on 7 July 2026 was cleared and traffic restored within an hour (Free Press Journal)" },
+    "highlight": {
+      "from": { "name": "Old Kasara Ghat foot (approximate)", "lat": 19.65300, "lon": 73.47700 },
+      "to": { "name": "Old Kasara Ghat top near Jawhar Phata (approximate)", "lat": 19.68000, "lon": 73.54000 },
+      "km": 10,
+      "why": "A rider says the real ride starts with the Igatpuri ghats. The old Kasara Ghat is a 7 km stretch recently re-asphalted (2025). Pick the old ghat, not the new one.",
+      "alternative": null,
+      "supportedBy": 2
+    },
+    "filming": [],
+    "fuel": [],
+    "food": [],
+    "deadZones": [],
+    "hazards": [
+      "Old Kasara Ghat was closed 8am to 6pm on set days for repairs in Feb to Mar 2025; check for new notices (Native Planet, Free Press Journal)",
+      "Landslide and retaining wall collapse on the old ghat in July 2026",
+      "Samruddhi Expressway work near Igatpuri has diverted traffic onto the old highway (Native Planet, 2026)"
+    ],
+    "emergency": [],
+    "rules": [
+      "Heavy vehicles banned on the old Kasara Ghat; two-wheeler rules not found"
+    ],
+    "sources": [
+      { "title": "Landslide at old Kasara Ghat (Free Press Journal)", "url": "https://www.freepressjournal.in/mumbai/mumbai-nashik-highway-landslide-hits-old-kasara-ghat-amid-heavy-rain-traffic-movement-affected-video", "date": "2026-07" },
+      { "title": "Kasara Ghat reopens within an hour (Free Press Journal)", "url": "https://www.freepressjournal.in/mumbai/thane-rains-kasara-ghat-reopens-within-an-hour-after-landslide-blocks-mumbai-nashik-highway-video", "date": "2026-07" },
+      { "title": "Retaining wall collapse on old Kasara Ghat (Free Press Journal)", "url": "https://www.freepressjournal.in/mumbai/maharashtra-retaining-wall-collapses-on-old-kasara-ghat-stretch-disrupts-vehicular-movement-on-mumbainashik-highway", "date": "2026-07" },
+      { "title": "Bullet Points, Mumbai to Mizoram, around Trimbak (Tripoto)", "url": "https://www.tripoto.com/maharashtra/trips/bullet-points-part-ii-mumbai-to-mizoram-around-trimbak-nasik-56752f77b7c73", "date": null },
+      { "title": "Old Kasara Ghat closure for repairs (Free Press Journal)", "url": "https://www.freepressjournal.in/pune/good-news-for-nashik-mumbai-travellers-traffic-restrictions-in-kasara-ghat-likely-to-be-lifted-soon", "date": "2025-03" },
+      { "title": "Monsoon group bike trips in India (StayVista, AI-generated, low trust)", "url": "https://www.stayvista.com/blog/best-monsoon-bike-trips-india/", "date": "2025-07" }
+    ],
+    "gaps": [
+      "All coordinates are approximate village or town centres, not on the road",
+      "Highlight km is my estimate; the 7 km figure is the repaired old ghat length, and the 10 km stretch extends beyond it",
+      "Distance, ride time, fuel, food, dead zones, hospital, police, rules not found",
+      "Rider says first 70 to 80 km from Mumbai are boring (undated); no 2025 to 2026 rider report found",
+      "Open status after July 2026 not confirmed",
+      "Second candidate stretch: Igatpuri to Trimbakeshwar, not verified"
+    ]
+  },
+  {
+    "name": "Kolhapur to Amba Ghat",
+    "rank": 3,
+    "region": "Kolhapur",
+    "start": { "name": "Kolhapur city", "lat": 16.70500, "lon": 74.24330 },
+    "via": [
+      { "name": "Malkapur", "lat": null, "lon": null },
+      { "name": "Amba Ghat", "lat": 17.00069, "lon": 73.77722 }
+    ],
+    "turnBack": { "name": "Pawankhind or Vishalgad area", "lat": null, "lon": null, "why": "Nearby sights listed by tour operators; not a rider-sourced turn-back" },
+    "kmOneWay": null,
+    "rideTime": null,
+    "difficulty": "Intermediate",
+    "difficultyWhy": "Mountain pass at about 610 m on the Kolhapur to Ratnagiri road, reported with landslides and cave-ins in monsoon 2026. The pass is about 8 km long (travelindiadestinations, 2026 guide).",
+    "bestMonths": null,
+    "avoid": "Monsoon: landslides and cracks in the road",
+    "openStatus": { "open": null, "asOf": "2026-08", "source": "Closed to heavy vehicles until further orders on 1 Aug 2026 (Punekar News); status for two-wheelers not stated" },
+    "highlight": {
+      "from": { "name": "Ghat approach before Amba (approximate)", "lat": 16.97500, "lon": 73.83000 },
+      "to": { "name": "Amba (approximate)", "lat": 17.00069, "lon": 73.77722 },
+      "km": 10,
+      "why": "A Tripoto rider calls it a beautiful ghat road they did not want to miss; an xBhp rider says it is a far better ride than NH17 even when patchy after rain.",
+      "alternative": null,
+      "supportedBy": 2
+    },
+    "filming": [],
+    "fuel": [],
+    "food": [],
+    "deadZones": [],
+    "hazards": [
+      "Landslides and cave-ins during monsoon 2026; heavy vehicles diverted (Times of India via inkl, Punekar News)",
+      "A rider reports mist and worsening roads from heavy vehicles near Amba village at dusk (Tripoto, undated)"
+    ],
+    "emergency": [],
+    "rules": [],
+    "sources": [
+      { "title": "Amba Ghat closed to heavy vehicles (Punekar News)", "url": "https://www.punekarnews.in/?p=241185", "date": "2026-08" },
+      { "title": "Amba ghat shut for heavy vehicles (Times of India via inkl)", "url": "https://www.inkl.com/news/maharashtra-amba-ghat-shut-for-heavy-vehicles-transporters-upset", "date": null },
+      { "title": "Updates on Road Condition: Maharashtra (xBhp)", "url": "https://www.xbhp.com/talkies/tourer/touring-queries-route-planning-and-itinerary/16193-updates-on-road-condition-maharashtra/page17", "date": null },
+      { "title": "Road Trip: Sahyadris and the Sea (Tripoto)", "url": "https://www.tripoto.com/trip/sahyadris-and-the-sea-58983f333f7ec", "date": null },
+      { "title": "Amba Ghat (Wikipedia, coordinates)", "url": "https://en.wikipedia.org/wiki/Amba_Ghat", "date": null },
+      { "title": "New tunnel approved at Amba Ghat (Ratnagiri Splenden)", "url": "https://ratnagiri.splenden.in/?p=2474", "date": "2026-01" }
+    ],
+    "gaps": [
+      "Only Amba Ghat's own coordinate is sourced (Wikipedia); the highlight start is approximate and the Malkapur coordinates are missing",
+      "Two-wheeler access in 2026 not confirmed; the closure notice names heavy vehicles",
+      "A new tunnel is approved (Jan 2026); impact on the old road not stated",
+      "A road named Anuskura Ghat also appears on the Ratnagiri to Kolhapur road and one source calls it a better route; I did not separate the two",
+      "Distance, ride time, best months, fuel, food, dead zones, hospital, police, rules not found"
+    ]
+  },
+  {
+    "name": "Satara to Kaas Plateau and Bamnoli (Koyna backwater)",
+    "rank": 4,
+    "region": "Satara",
+    "start": { "name": "Satara city", "lat": 17.68000, "lon": 74.01830 },
+    "via": [
+      { "name": "Yavateshwar", "lat": null, "lon": null },
+      { "name": "Kaas Lake", "lat": 17.72100, "lon": 73.81800 }
+    ],
+    "turnBack": { "name": "Bamnoli", "lat": 17.64200, "lon": 73.81300, "why": "Koyna backwater village; riders stay overnight and take boats" },
+    "kmOneWay": 27,
+    "rideTime": null,
+    "difficulty": "Beginner",
+    "difficultyWhy": "Satara to Kaas is a hill road; riders say the Kaas road is lonely and not to be ridden in the evening. One older xBhp report found the direct approach turned to mud and gravel. No current surface report found.",
+    "bestMonths": "Flower season July to September (Thrillophilia, Free Press Journal)",
+    "avoid": "Evening rides; peak flower weekends",
+    "openStatus": { "open": null, "asOf": null, "source": "No closure report found for Satara to Kaas. Mahabaleshwar to Tapola had a landslide closure (Free Press Journal, undated), which is a different road." },
+    "highlight": {
+      "from": { "name": "Yavateshwar climb (approximate)", "lat": 17.69500, "lon": 73.94000 },
+      "to": { "name": "Kaas Lake (approximate)", "lat": 17.72100, "lon": 73.81800 },
+      "km": 15,
+      "why": "Hill road with curves up to the plateau; riders praise the Satara road views over Kanher Dam and the lake. Plateau is a flat, open area, not a ghat.",
+      "alternative": { "from": "Bamnoli to Koyna backwater inner road", "note": "One blogger calls the broken inner road along the backwater mind-blowing for views, but it is rough and offroad in places." },
+      "supportedBy": 2
+    },
+    "filming": [],
+    "fuel": [],
+    "food": [],
+    "deadZones": [],
+    "hazards": [
+      "Plateau caps visitors: 3,000 a day from 18 Sept 2026 (Instagram, @indievoyra, 29 Aug 2026; not checked against an official source)",
+      "Dirt, gravel or marsh off the main road; one rider's bike got stuck near Bamnoli (scoutmytrip, undated)",
+      "Lonely road; avoid riding after dusk"
+    ],
+    "emergency": [],
+    "rules": [
+      "Entry cap and fee for the plateau: conflicting figures found earlier (Rs 100 or Rs 200); not confirmed"
+    ],
+    "sources": [
+      { "title": "Kaas Lake and Bamnoli (Satara Zilla Parishad)", "url": "https://www.zpsatara.gov.in/?p=8060", "date": null },
+      { "title": "Koyna circuit run (xBhp)", "url": "https://www.xbhp.com/talkies/tourer/29414-koyna-circuit-run-the-beginning?p=1531362", "date": null },
+      { "title": "Road trip to Kaas Plateau (Tripoto)", "url": "https://tripoto.com/maharashtra/trips/road-trip-to-kaas-plateau-5ba23edf0d669", "date": "2018-09" },
+      { "title": "Mumbai Mahabaleshwar Kaas bike trip (BudgetYatri)", "url": "https://budgetyatri.com/mumbai-mahabaleshwar-kaas-plateau-offbeat-bike-trip-in-monsoon/", "date": null },
+      { "title": "Kaas Plateau Flower Season 2026 (Free Press Journal)", "url": "https://www.freepressjournal.in/lifestyle/kaas-plateau-flower-season-2026-best-time-to-visit-how-to-reach-from-mumbai-and-pune", "date": "2026-08" }
+    ],
+    "gaps": [
+      "Yavateshwar lat/lon not set; all other coordinates approximate",
+      "kmOneWay 27 is Satara to Kaas (Satara ZP, via Yavateshwar), not to Bamnoli",
+      "Highlight km 15 is my estimate",
+      "Newest rider report with road surface is from 2018; none from the last 2 years found",
+      "Ride time, fuel, food, dead zones, hospital, police and official fees not found",
+      "Exact highlight start and end not confirmed by two riders"
+    ]
+  },
+  {
+    "name": "Alibaug to Murud via Revdanda and Kashid",
+    "rank": 5,
+    "region": "Raigad (Konkan coast)",
+    "start": { "name": "Alibaug", "lat": 18.64110, "lon": 72.87220 },
+    "via": [
+      { "name": "Revdanda", "lat": 18.54500, "lon": 72.93000 },
+      { "name": "Kashid", "lat": 18.43500, "lon": 72.91000 }
+    ],
+    "turnBack": { "name": "Murud-Janjira", "lat": 18.32700, "lon": 72.96400, "why": "Janjira sea fort; most trip reports end here" },
+    "kmOneWay": 53,
+    "rideTime": null,
+    "difficulty": "Beginner",
+    "difficultyWhy": "Mostly flat coastal road; older reports describe potholes and one-way sections between Alibaug and Revdanda. No current surface data.",
+    "bestMonths": "Winter (a December ride report); not confirmed",
+    "avoid": "Weekends in peak season (inference, not sourced); after dark",
+    "openStatus": { "open": null, "asOf": null, "source": "No closure report found" },
+    "highlight": {
+      "from": { "name": "Kashid (approximate)", "lat": 18.43500, "lon": 72.91000 },
+      "to": { "name": "Murud approach (approximate)", "lat": 18.34000, "lon": 72.96000 },
+      "km": 12,
+      "why": "A 2019 rider says the beaches accompany you on the left side of the road, which is where the coastal feel is strongest. Revdanda's narrow village lanes are another candidate.",
+      "alternative": { "from": "Revdanda village lanes", "note": "A scooter rider calls the early-morning Revdanda ride the highlight of the trip (undated)." },
+      "supportedBy": 1
+    },
+    "filming": [],
+    "fuel": [],
+    "food": [],
+    "deadZones": [],
+    "hazards": [
+      "Older reports (about 2017) call the Alibaug to Nagaon to Revdanda road very bad, with potholes and some one-way traffic"
+    ],
+    "emergency": [],
+    "rules": [],
+    "sources": [
+      { "title": "Corrupt paths to Maharashtra's coast (Tripoto)", "url": "https://tripoto.com/trip/corrupt-paths-to-maharashtra-s-coast-58dd466cc7f65", "date": null },
+      { "title": "Coastal Konkan ride Mumbai to Goa (Tripoto)", "url": "https://www.tripoto.com/trip/coastal-konkan-ride-mumbai-to-goa-via-coastal-route-5c61a1a067b1f", "date": "2019-02" },
+      { "title": "Kashid, fiesta by the sea (Outlook Traveller)", "url": "https://site.outlookindia.com/traveller/ot-getaway-guides/kashid_fiesta_by_the_sea/", "date": null },
+      { "title": "Alibaug to Ratnagiri to Ganpatipule distances (Trawell)", "url": "https://www.trawell.in/itineraries/mumbai/4-day-trip/alibaug-ratnagiri-ganpatipule-tour-in-4-days", "date": null }
+    ],
+    "gaps": [
+      "Weakest route of the five: one source for the best stretch and no report newer than about 2020",
+      "kmOneWay 53 is Alibaug to Murud-Janjira per Explurger; approximate",
+      "All coordinates approximate; highlight km is my estimate",
+      "Current surface condition unknown; older reports say poor in places. Verify before including in the app.",
+      "Ride time, fuel, food, dead zones, hospital, police, rules not found"
+    ]
+  }
+]

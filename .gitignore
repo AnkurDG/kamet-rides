@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.data/
+.env*.local
+.env
+*.tsbuildinfo
+next-env.d.ts
+reels/.build/
+reels/*/renders/
+reels/*/.hyperframes/
+reels/*/node_modules/
+reels/

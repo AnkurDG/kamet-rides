@@ -1,0 +1,70 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import AccountActions from "@/components/AccountActions";
+import { listRoutes } from "@/lib/catalog";
+import { adminEmails, PRICE_INR } from "@/lib/config";
+import { currentUser } from "@/lib/session";
+import { isMember } from "@/lib/users";
+
+export const metadata: Metadata = { title: "Account" };
+
+export default async function AccountPage() {
+  const user = await currentUser();
+  if (!user) redirect("/login?next=/account");
+  const member = isMember(user);
+  return (
+    <main style={{ maxWidth: 640 }}>
+      <h1>Your account</h1>
+      <p className="dim" style={{ marginTop: 6 }}>
+        {user.name ? `${user.name} · ` : ""}
+        {user.email}
+      </p>
+
+      <section className="card">
+        <h2>Membership</h2>
+        {member ? (
+          <p>
+            <span className="tag">Member</span> Road books, GPS, GPX and offline maps are unlocked.
+          </p>
+        ) : (
+          <>
+            <p>
+              Free account. Membership at Rs {PRICE_INR}/month unlocks offline road books, GPS and GPX. Payments open soon.
+            </p>
+            <AccountActions waitlisted={Boolean(user.waitlist)} bike={user.waitlist?.bike} />
+          </>
+        )}
+      </section>
+
+      <section className="card">
+        <h2>Routes</h2>
+        <ul>
+          {listRoutes().map((r) => (
+            <li key={r.slug}>
+              <Link href={`/routes/${r.slug}`}>{r.title}</Link>
+            </li>
+          ))}
+        </ul>
+        {member && <p className="dim" style={{ marginTop: 8 }}>Open a route and tap “Save for offline” before your ride.</p>}
+      </section>
+
+      {adminEmails().has(user.email) && (
+        <section className="card">
+          <h2>Admin</h2>
+          <Link className="btn" href="/admin/reports">Review hazards and tips</Link>
+        </section>
+      )}
+
+      <section className="card">
+        <h2>Sign-in</h2>
+        <p className="dim">
+          {user.googleSub ? "Google is linked. " : ""}
+          {user.passwordHash ? "Password set. " : "No password set. "}
+          You can always log in with an email code{user.passwordHash ? "" : ", and set a password there"}.
+        </p>
+        <AccountActions logoutOnly />
+      </section>
+    </main>
+  );
+}
