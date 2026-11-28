@@ -51,16 +51,17 @@ export function routeWaypoints(route: RouteLine, vias: LonLat[] = VIA[route.slug
 
 const latLon = ([lon, lat]: LonLat) => `${lat.toFixed(5)},${lon.toFixed(5)}`;
 
-export function mapsUrl(origin: LonLat, destination: LonLat, waypoints: LonLat[]): string {
-  const q = new URLSearchParams({ api: "1", origin: latLon(origin), destination: latLon(destination) });
+/** No origin: Maps starts from where the rider is, which is what lets it go straight to turn-by-turn. */
+export function mapsUrl(destination: LonLat, waypoints: LonLat[]): string {
+  const q = new URLSearchParams({ api: "1", destination: latLon(destination) });
   if (waypoints.length) q.set("waypoints", waypoints.slice(0, MAX_WAYPOINTS).map(latLon).join("|"));
   q.set("travelmode", "two-wheeler");
   q.set("dir_action", "navigate");
   return `https://www.google.com/maps/dir/?${q}`;
 }
 
-/** Outbound: from the start to the turn-back point. */
+/** Outbound: from the rider's location, along our road, to the turn-back point. */
 export function routeMapsUrl(route: RouteLine): string {
   const { line } = route.geo;
-  return mapsUrl(line[0], line[line.length - 1], routeWaypoints(route));
+  return mapsUrl(line[line.length - 1], routeWaypoints(route));
 }
