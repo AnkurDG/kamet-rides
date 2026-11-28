@@ -23,8 +23,8 @@ export default async function Home() {
               <em>a best stretch.</em>
             </h1>
             <p className="lead">
-              Pune routes ridden by the founder, played as a 3D ride before you go. Save one to your phone and get village-by-village
-              directions and GPS with no signal. Every route marks its best 10–15 km, so your camera is rolling when it counts.
+              Pune routes ridden by the founder, played as a 3D ride before you go. Ride them with Google Maps, check in on the road and
+              fill your passport. Every route marks its best 10–15 km, so your camera is rolling when it counts.
             </p>
             <div className="cta">
               <Link className="btn main big" href={`/routes/${featured.slug}`}>
@@ -61,7 +61,8 @@ export default async function Home() {
           <div className="card">
             <h3>Works with no signal</h3>
             <p className="dim">
-              Hills and forest roads lose network. Saved routes open offline, and GPS shows where you are without mobile data.
+              Hills and forest roads lose network. With the season pass (coming soon), saved routes open offline and GPS shows where you
+              are without mobile data.
             </p>
           </div>
           <div className="card">
@@ -96,8 +97,9 @@ export default async function Home() {
         <h2>How it works</h2>
         <ol className="card" style={{ paddingLeft: 36 }}>
           <li>Pick a route and watch it play.</li>
-          <li>At home on Wi-Fi, tap “Save for offline”.</li>
-          <li>On the ride, open it with no signal and tap “Start GPS”. It tells you the next village and when the best stretch is coming up.</li>
+          <li>Tap “Ride it in Google Maps” and ride.</li>
+          <li>At the best stretch or the turn-back point, stop safely and tap “Check in here”.</li>
+          <li>Collect the stamp and share your ride card.</li>
         </ol>
       </section>
 

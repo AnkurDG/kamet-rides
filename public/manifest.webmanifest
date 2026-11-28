@@ -1,7 +1,7 @@
 {
   "name": "Kamet Rides",
   "short_name": "Kamet Rides",
-  "description": "Riding routes with offline road books and GPS.",
+  "description": "Riding routes around Pune with stamps for the roads you ride.",
   "start_url": "/saved",
   "display": "standalone",
   "background_color": "#10141a",

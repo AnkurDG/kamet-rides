@@ -10,8 +10,8 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3200"),
   openGraph: { siteName: SITE_NAME, type: "website" },
-  title: { default: `${SITE_NAME}: ride routes that work offline`, template: `%s · ${SITE_NAME}` },
-  description: "Animated riding routes around Pune, with offline road books and GPS that work when the network drops.",
+  title: { default: `${SITE_NAME}: ride routes around Pune`, template: `%s · ${SITE_NAME}` },
+  description: "Riding routes around Pune with the best stretch marked. Ride with Google Maps, check in and collect stamps.",
   manifest: "/manifest.webmanifest",
   icons: { icon: "/icon.svg" },
 };

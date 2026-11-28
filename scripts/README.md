@@ -23,6 +23,7 @@ python -I scripts/build_routes.py --refresh lavasa   # download that route's map
    - `pois` and `deadZones`: only with real coordinates. Anything over 1.5 km from the road is skipped and reported.
 3. Run the script and read its output. Check the one-way km against the research, and look for warnings and skipped items.
 4. Add the route to `lib/catalog.ts` with its title, region, summary and highlight name.
+5. Copy its `via` points into `VIA` in `lib/gmaps.ts`, which builds the Google Maps link.
 
 ## Saved map data
 
