@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import MapsButton from "@/components/MapsButton";
 import RoadBookView from "@/components/RoadBookView";
 import RouteCheckins from "@/components/RouteCheckins";
 import RouteMap from "@/components/RouteMap";
@@ -9,6 +10,7 @@ import ShareRoute from "@/components/ShareRoute";
 import SaveOffline from "@/components/SaveOffline";
 import { getRoute, listRoutes } from "@/lib/catalog";
 import { routeSummary } from "@/lib/checkins";
+import { routeMapsUrl } from "@/lib/gmaps";
 import { siteUrl } from "@/lib/config";
 import { liveReports } from "@/lib/reports";
 import { currentUser } from "@/lib/session";
@@ -77,6 +79,9 @@ export default async function RoutePage({ params }: Params) {
         <span className="tag warn">Ridden by us</span>
       </p>
       <p className="dim" style={{ marginTop: 8, fontSize: 16 }}>{route.summary}</p>
+      <div style={{ marginTop: 14 }} className="no-print">
+        <MapsButton href={routeMapsUrl(route)} />
+      </div>
       <div style={{ marginTop: 12 }} className="no-print">
         <ShareRoute title={route.title} text={`${route.title}: best ${Math.round(route.highlight.toKm - route.highlight.fromKm)} km is ${route.highlight.name}. Animated route, offline road book and GPS on`} url={`${siteUrl()}/routes/${route.slug}`} />
       </div>
