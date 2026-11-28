@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import ShareCard from "@/components/ShareCard";
 import { riddenRoutes } from "@/lib/catalog";
 import { getCheckin } from "@/lib/checkins";
 import { dayText, SEASON, seasonProgress } from "@/lib/season";
@@ -68,6 +69,7 @@ export default async function PassportPage() {
                 Logged as ridden on {times(claimDays.length)}, last {dayText(claim.rodeOn)}.
               </p>
             )}
+            {(stamp || claim) && <ShareCard route={route.slug} />}
           </section>
         );
       })}

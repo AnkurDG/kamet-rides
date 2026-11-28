@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     description,
     alternates: { canonical: `/routes/${r.slug}` },
     openGraph: { title: `${r.title} · ride route from Pune`, description, url: `/routes/${r.slug}`, type: "article" },
-    twitter: { card: "summary", title: r.title, description },
+    twitter: { card: "summary_large_image", title: r.title, description },
   };
 }
 

@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { flush, submit, waiting } from "@/lib/offlineQueue";
 import { BACKDATE_DAYS, ROAD_STATES, TIP_MAX, todayIst, type RoadState } from "@/lib/roadStates";
+import ShareCard from "./ShareCard";
 
 const API = "/api/checkins";
 
@@ -18,6 +19,7 @@ export default function RideCheckin({ route, owner }: { route: string; owner: st
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ text: string; ok: boolean } | null>(null);
   const [queued, setQueued] = useState(0);
+  const [rode, setRode] = useState(false);
 
   useEffect(() => {
     if (!owner) return;
@@ -50,6 +52,7 @@ export default function RideCheckin({ route, owner }: { route: string; owner: st
       setMsg({ text: "No signal. Saved on this phone; it sends by itself when you're back online.", ok: true });
     } else {
       setMsg({ text: res.data.tipPending ? "Thanks. Your tip shows once it's checked." : "Thanks. Your ride is counted.", ok: true });
+      setRode(true);
       router.refresh();
     }
     setOpen(false);
@@ -67,6 +70,7 @@ export default function RideCheckin({ route, owner }: { route: string; owner: st
           onClick={() => {
             setRodeOn(todayIst());
             setMsg(null);
+            setRode(false);
             setOpen(true);
           }}
         >
@@ -117,6 +121,7 @@ export default function RideCheckin({ route, owner }: { route: string; owner: st
           {msg.text}
         </p>
       )}
+      {rode && !open && <ShareCard route={route} />}
       {queued > 0 && !msg && (
         <p className="dim" style={{ marginTop: 10 }}>
           Your ride is waiting for signal on this phone.

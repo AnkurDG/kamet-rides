@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { checkFix, type Checkpoint } from "@/lib/checkpoints";
 import { flush, submit, waiting } from "@/lib/offlineQueue";
+import ShareCard from "./ShareCard";
 
 const API = "/api/checkins/verify";
 
@@ -19,6 +20,7 @@ export default function CheckInHere({ route, owner, checkpoints }: { route: stri
   const [busy, setBusy] = useState("");
   const [msg, setMsg] = useState<{ text: string; ok: boolean } | null>(null);
   const [queued, setQueued] = useState(0);
+  const [verified, setVerified] = useState(false);
 
   useEffect(() => {
     if (!owner) return;
@@ -39,6 +41,7 @@ export default function CheckInHere({ route, owner, checkpoints }: { route: stri
   async function checkIn() {
     if (!owner) return;
     setMsg(null);
+    setVerified(false);
     setBusy("Finding you…");
     const done = (text: string, ok: boolean) => {
       setBusy("");
@@ -60,6 +63,8 @@ export default function CheckInHere({ route, owner, checkpoints }: { route: stri
       setQueued(waiting(owner, API));
       return done("No signal. Your place and time are saved on this phone and send when you're back online.", true);
     }
+    // A card made before this check-in would not carry the mark, so the button starts fresh.
+    setVerified(true);
     done(res.data.already ? "Already checked in on this route that day. Your stamp is safe." : "Verified. The stamp is in your passport.", true);
     router.refresh();
   }
@@ -77,6 +82,7 @@ export default function CheckInHere({ route, owner, checkpoints }: { route: stri
           {msg.text}
         </p>
       )}
+      {verified && <ShareCard route={route} />}
       {queued > 0 && !msg && <p className="dim" style={{ marginTop: 8 }}>A check-in is waiting for signal on this phone.</p>}
     </div>
   );
