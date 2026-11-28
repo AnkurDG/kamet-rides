@@ -37,6 +37,11 @@ describe("emails", () => {
 });
 
 describe("route catalogue", () => {
+  it("marks only the five Pune routes as ridden", async () => {
+    const { riddenRoutes, getRiddenRoute } = await import("@/lib/catalog");
+    expect(riddenRoutes().map((r) => r.slug).sort()).toEqual(["kharadi-tamhini-ghat", "lavasa", "mahabaleshwar", "malshej-ghat", "varandha-ghat"]);
+    expect(getRiddenRoute("alibaug-murud")).toBeNull();
+  });
   it("has 10 routes, each with a 10-15 km best stretch inside the route", async () => {
     const { listRoutes, getRoute } = await import("@/lib/catalog");
     const routes = listRoutes();

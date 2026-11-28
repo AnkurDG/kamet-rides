@@ -9,7 +9,8 @@ export default function RoutesPage() {
     <main>
       <h1>Routes in Maharashtra</h1>
       <p className="dim" style={{ marginTop: 6 }}>
-        Each route says where it starts. The <span className="hl">yellow</span> part is the best stretch to ride and film.
+        We have ridden the Pune routes; the others are coming soon. The <span className="hl">yellow</span> part is the best stretch to ride
+        and film.
       </p>
       <div className="grid" style={{ marginTop: 16 }}>
         {listRoutes().map((r) => (

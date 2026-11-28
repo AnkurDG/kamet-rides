@@ -29,8 +29,8 @@ export interface RouteMeta {
   kmOneWay: number;
   rideTime: string;
   season: string;
-  /** False until you have ridden and checked the data. */
-  verified: boolean;
+  /** Ridden by the founder. The rest show as "Coming soon" and have no full page. */
+  ridden: boolean;
   startName: string;
   facts: RouteFacts;
 }

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import AccountActions from "@/components/AccountActions";
 import DeleteAccount from "@/components/DeleteAccount";
-import { listRoutes } from "@/lib/catalog";
+import { riddenRoutes } from "@/lib/catalog";
 import { adminEmails } from "@/lib/config";
 import { currentUser } from "@/lib/session";
 import { isMember } from "@/lib/users";
@@ -39,7 +39,7 @@ export default async function AccountPage() {
       <section className="card">
         <h2>Routes</h2>
         <ul>
-          {listRoutes().map((r) => (
+          {riddenRoutes().map((r) => (
             <li key={r.slug}>
               <Link href={`/routes/${r.slug}`}>{r.title}</Link>
             </li>

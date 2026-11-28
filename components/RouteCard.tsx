@@ -8,6 +8,17 @@ import RouteThumb from "./RouteThumb";
 export default async function RouteCard({ slug }: { slug: string }) {
   const r = getRoute(slug);
   if (!r) return null;
+  if (!r.ridden) {
+    return (
+      <div className="card soon">
+        <h3>{r.title}</h3>
+        <p className="dim">{r.region}</p>
+        <p style={{ marginTop: 8 }}>
+          <span className="tag warn">Coming soon</span>
+        </p>
+      </div>
+    );
+  }
   const len = r.highlight.toKm - r.highlight.fromKm;
   const rides = summaryLine(await routeSummary(slug), agoText);
   return (
@@ -19,7 +30,8 @@ export default async function RouteCard({ slug }: { slug: string }) {
         <span className="hl">■</span> Best {Math.round(len)} km: {r.highlight.name}
       </p>
       <p style={{ marginTop: 8, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-        <span className="tag">{r.difficulty}</span>
+        <span className="tag">Ridden by us</span>
+        <span className="tag warn">{r.difficulty}</span>
         <span className="dim">{Math.round(r.kmOneWay * 2)} km round trip</span>
       </p>
       {rides && (

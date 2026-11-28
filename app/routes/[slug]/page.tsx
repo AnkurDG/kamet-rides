@@ -23,6 +23,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const r = getRoute((await params).slug);
   if (!r) return {};
+  if (!r.ridden) return { title: `${r.title}: coming soon`, robots: { index: false } };
   const description = `Best ${Math.round(r.highlight.toKm - r.highlight.fromKm)} km: ${r.highlight.name}. ${r.summary}`;
   // Link previews in WhatsApp and Instagram.
   return {
@@ -37,6 +38,23 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function RoutePage({ params }: Params) {
   const route = getRoute((await params).slug);
   if (!route) notFound();
+  if (!route.ridden) {
+    return (
+      <main style={{ maxWidth: 640 }}>
+        <p className="eyebrow">{route.region}</p>
+        <h1 style={{ marginTop: 6 }}>{route.title}</h1>
+        <p style={{ marginTop: 12 }}>
+          <span className="tag warn">Coming soon</span>
+        </p>
+        <p style={{ marginTop: 12 }}>We have not ridden this one yet. It opens here once we have.</p>
+        <p style={{ marginTop: 16 }}>
+          <Link className="btn main" href="/routes">
+            See ridden routes
+          </Link>
+        </p>
+      </main>
+    );
+  }
   const user = await currentUser();
   const member = isMember(user);
   const rb = route.roadbook;
@@ -56,7 +74,7 @@ export default async function RoutePage({ params }: Params) {
       </p>
       <p style={{ marginTop: 8, display: "flex", gap: 8, flexWrap: "wrap" }}>
         <span className="tag">{route.difficulty}</span>
-        {!route.verified && <span className="tag warn">Draft: not ground-checked yet</span>}
+        <span className="tag warn">Ridden by us</span>
       </p>
       <p className="dim" style={{ marginTop: 8, fontSize: 16 }}>{route.summary}</p>
       <div style={{ marginTop: 12 }} className="no-print">

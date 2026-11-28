@@ -9,6 +9,7 @@ export default async function Home() {
   const user = await currentUser();
   const featured = getRoute("kharadi-tamhini-ghat")!;
   const routes = listRoutes();
+  const ridden = routes.filter((r) => r.ridden).length;
   const joinHref = user ? "/account" : "/login?next=/account";
 
   return (
@@ -35,8 +36,8 @@ export default async function Home() {
             </div>
             <div className="proof">
               <div>
-                <b>{routes.length}</b>
-                <span>routes in Maharashtra</span>
+                <b>{ridden}</b>
+                <span>Pune routes ridden, {routes.length - ridden} more coming</span>
               </div>
               <div>
                 <b className="hl">10–15 km</b>

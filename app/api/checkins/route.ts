@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getRoute } from "@/lib/catalog";
+import { getRiddenRoute } from "@/lib/catalog";
 import { saveCheckin, validRideDate } from "@/lib/checkins";
 import { LIMITS } from "@/lib/config";
 import { fail, overLimit, readJson, sameOrigin } from "@/lib/http";
@@ -14,7 +14,7 @@ export async function POST(req: Request) {
   if (!user) return fail("Log in to add your ride.", 401);
   const body = await readJson(req);
 
-  if (typeof body.route !== "string" || !getRoute(body.route)) return fail("Unknown route.");
+  if (typeof body.route !== "string" || !getRiddenRoute(body.route)) return fail("Unknown route.");
   if (typeof body.road !== "string" || !Object.hasOwn(ROAD_STATES, body.road)) return fail("Say how the road was.");
   if (typeof body.again !== "boolean") return fail("Say if you would ride it again.");
   if (!validRideDate(body.rodeOn)) return fail(`Pick the day you rode, within the last ${BACKDATE_DAYS} days.`);
