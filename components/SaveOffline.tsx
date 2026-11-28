@@ -15,7 +15,7 @@ function ask(msg: object): Promise<{ ok: boolean; error?: string; pages?: string
 }
 
 /** Stores this route page and the files it needs, so it opens with no network. */
-export default function SaveOffline({ path }: { path: string }) {
+export default function SaveOffline({ path, pass }: { path: string; pass: boolean }) {
   const [state, setState] = useState<"idle" | "saving" | "saved" | "error" | "unsupported">("idle");
   const [error, setError] = useState("");
 
@@ -41,7 +41,7 @@ export default function SaveOffline({ path }: { path: string }) {
     }
   }
 
-  if (state === "unsupported") return <p className="dim">This browser cannot save pages for offline use. Use the PDF or GPX instead.</p>;
+  if (state === "unsupported") return <p className="dim">This browser cannot save pages for offline use.</p>;
   return (
     <div>
       <button className="btn main" onClick={save} disabled={state === "saving"}>
@@ -52,7 +52,9 @@ export default function SaveOffline({ path }: { path: string }) {
           ? "This page opens without network on this phone. Open it once before you lose signal to be sure."
           : state === "error"
             ? `Could not save. ${error}`
-            : "Saves this page, the road book and GPS to this phone. Do it at home on Wi-Fi."}
+            : pass
+              ? "Saves this page, the road book and GPS to this phone. Do it at home on Wi-Fi."
+              : "Saves this page to your phone, so it opens with no signal and you can still check in. Do it at home on Wi-Fi."}
       </p>
     </div>
   );

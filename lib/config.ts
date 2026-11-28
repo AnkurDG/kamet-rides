@@ -58,5 +58,5 @@ export const LIMITS = {
   passwordTriesPerEmailIp15Min: 8,
   passwordTriesPerEmail15Min: 40,
   passwordTriesPerIp15Min: 30,
-  waitlistPerIpHour: 10,
+  waitlistPerIpHour: 30,
 };

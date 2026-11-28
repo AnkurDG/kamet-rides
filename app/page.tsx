@@ -1,6 +1,7 @@
 import Link from "next/link";
 import RouteCard from "@/components/RouteCard";
 import RouteMap from "@/components/RouteMap";
+import WaitlistForm from "@/components/WaitlistForm";
 import { getRoute, listRoutes } from "@/lib/catalog";
 import { currentUser } from "@/lib/session";
 import { SITE_NAME } from "@/lib/site";
@@ -30,8 +31,8 @@ export default async function Home() {
               <Link className="btn main big" href={`/routes/${featured.slug}`}>
                 Watch a route
               </Link>
-              <Link className="btn big" href={joinHref}>
-                {user ? "Your account" : "Create free account"}
+              <Link className="btn big" href={user ? "/account" : "/#pricing"}>
+                {user ? "Your account" : "Join the waitlist"}
               </Link>
             </div>
             <div className="proof">
@@ -44,8 +45,8 @@ export default async function Home() {
                 <span>best stretch on each</span>
               </div>
               <div>
-                <b>0 bars</b>
-                <span>needed for GPS</span>
+                <b>Rs 0</b>
+                <span>to ride with Google Maps</span>
               </div>
             </div>
           </div>
@@ -61,8 +62,8 @@ export default async function Home() {
           <div className="card">
             <h3>Works with no signal</h3>
             <p className="dim">
-              Hills and forest roads lose network. With the season pass (coming soon), saved routes open offline and GPS shows where you
-              are without mobile data.
+              Hills and forest roads lose network. Save a route page and it opens without signal. The season pass (coming soon) adds the
+              road book and GPS that work offline.
             </p>
           </div>
           <div className="card">
@@ -122,6 +123,7 @@ export default async function Home() {
               <li>All animated route maps</li>
               <li>Ride it in Google Maps</li>
               <li>Check in on the road and fill your passport</li>
+              <li>Save route pages for offline</li>
               <li>Distance, elevation, difficulty and season</li>
               <li className="no">Offline road book and GPS</li>
               <li className="no">GPX and PDF</li>
@@ -139,12 +141,7 @@ export default async function Home() {
               <li>GPS “next village” with no network</li>
               <li>GPX for OsmAnd and Organic Maps, printable PDF</li>
             </ul>
-            <Link className="btn main block" href={joinHref}>
-              Join the waitlist
-            </Link>
-            <p className="dim small" style={{ marginTop: 8 }}>
-              Payments are not open yet. Join the list and we email you first.
-            </p>
+            <WaitlistForm signedIn={Boolean(user)} joined={Boolean(user?.waitlist)} />
           </div>
         </div>
       </section>

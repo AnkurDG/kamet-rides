@@ -2,20 +2,26 @@ import { NextResponse } from "next/server";
 import { LIMITS } from "@/lib/config";
 import { clientIp, fail, overLimit, readJson, sameOrigin } from "@/lib/http";
 import { currentUser } from "@/lib/session";
-import { store } from "@/lib/store";
-import { saveUser } from "@/lib/users";
+import { normalizeEmail, saveUser } from "@/lib/users";
+import { joinWaitlist } from "@/lib/waitlist";
 
-/** Adds the signed-in rider to the membership waitlist. */
+/** Adds an email to the season pass waitlist. No account needed. */
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return fail("Bad request", 403);
+  if (await overLimit(`waitlist:${clientIp(req)}`, LIMITS.waitlistPerIpHour, 3600)) return fail("Too many requests. Try again later.", 429);
+  const body = await readJson(req);
+  // Hidden field that people never see; only form-filling bots complete it.
+  if (typeof body.website === "string" && body.website) return NextResponse.json({ ok: true });
   const user = await currentUser();
-  if (!user) return fail("Sign in first.", 401);
-  if (await overLimit(`waitlist:${clientIp(req)}`, LIMITS.waitlistPerIpHour, 3600)) return fail("Too many requests.", 429);
-  const raw = (await readJson(req)).bike;
-  const bike = typeof raw === "string" ? raw.trim().slice(0, 60) : undefined;
-  const first = !user.waitlist;
-  user.waitlist = { at: user.waitlist?.at ?? new Date().toISOString(), bike: bike || user.waitlist?.bike };
-  await saveUser(user);
-  if (first) await store().push("waitlist", { email: user.email, bike: user.waitlist.bike, at: user.waitlist.at });
+  const email = user?.email ?? normalizeEmail(body.email);
+  if (!email) return fail("Enter a valid email address.");
+  const bike = (typeof body.bike === "string" ? body.bike.trim().slice(0, 60) : "") || undefined;
+
+  if (user) {
+    const first = !user.waitlist;
+    user.waitlist = { at: user.waitlist?.at ?? new Date().toISOString(), bike: bike ?? user.waitlist?.bike };
+    await saveUser(user);
+    if (first) await joinWaitlist(email, user.waitlist.bike);
+  } else await joinWaitlist(email, bike);
   return NextResponse.json({ ok: true });
 }

@@ -9,6 +9,7 @@ import RouteMap from "@/components/RouteMap";
 import RouteReports from "@/components/RouteReports";
 import ShareRoute from "@/components/ShareRoute";
 import SaveOffline from "@/components/SaveOffline";
+import WaitlistForm from "@/components/WaitlistForm";
 import { getRoute, listRoutes } from "@/lib/catalog";
 import { routeSummary } from "@/lib/checkins";
 import { checkpointsFor } from "@/lib/checkpoints";
@@ -82,7 +83,7 @@ export default async function RoutePage({ params }: Params) {
       </p>
       <p className="dim" style={{ marginTop: 8, fontSize: 16 }}>{route.summary}</p>
       <div style={{ marginTop: 14 }} className="no-print">
-        <MapsButton href={routeMapsUrl(route)} />
+        <MapsButton href={routeMapsUrl(route)} slug={route.slug} />
       </div>
       <div style={{ marginTop: 14 }} className="no-print">
         <CheckInHere route={route.slug} owner={user?.id ?? null} checkpoints={checkpointsFor(route)} />
@@ -176,11 +177,11 @@ export default async function RoutePage({ params }: Params) {
         </p>
       </section>
 
-      {member ? (
-        <>
-          <section className="card no-print">
-            <h2>Offline pack</h2>
-            <SaveOffline path={`/routes/${route.slug}`} />
+      <section className="card no-print">
+        <h2>{member ? "Offline pack" : "Save for the ride"}</h2>
+        <SaveOffline path={`/routes/${route.slug}`} pass={member} />
+        {member && (
+          <>
             <p style={{ marginTop: 12, display: "flex", gap: 10, flexWrap: "wrap" }}>
               <a className="btn" href={`/api/gpx/${route.slug}`}>Download GPX</a>
               <Link className="btn" href={`/routes/${route.slug}/print`}>PDF road book</Link>
@@ -188,7 +189,12 @@ export default async function RoutePage({ params }: Params) {
             <p className="dim" style={{ marginTop: 8 }}>
               GPX opens in OsmAnd or Organic Maps. Download their offline map of Maharashtra too.
             </p>
-          </section>
+          </>
+        )}
+      </section>
+
+      {member ? (
+        <>
           <RoadBookView route={route} reports={reports} />
         </>
       ) : (
@@ -201,11 +207,9 @@ export default async function RoutePage({ params }: Params) {
           <p style={{ marginTop: 12 }}>
             <b>Season pass, coming soon.</b>
           </p>
-          <p style={{ marginTop: 12 }}>
-            <Link className="btn main" href={user ? "/account" : `/login?next=/routes/${route.slug}`}>
-              {user ? "Join the waitlist" : "Log in to join the waitlist"}
-            </Link>
-          </p>
+          <div style={{ maxWidth: 360, margin: "12px auto 0" }}>
+            <WaitlistForm signedIn={Boolean(user)} joined={Boolean(user?.waitlist)} />
+          </div>
         </section>
       )}
 

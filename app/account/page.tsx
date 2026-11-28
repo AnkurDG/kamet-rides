@@ -59,7 +59,10 @@ export default async function AccountPage() {
       {adminEmails().has(user.email) && (
         <section className="card">
           <h2>Admin</h2>
-          <Link className="btn" href="/admin/reports">Review hazards and tips</Link>
+          <p style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+            <Link className="btn" href="/admin/numbers">Waitlist and numbers</Link>
+            <Link className="btn" href="/admin/reports">Review hazards and tips</Link>
+          </p>
         </section>
       )}
 

@@ -51,6 +51,9 @@ export default async function AdminReports() {
   return (
     <main style={{ maxWidth: 640 }}>
       <h1>Review</h1>
+      <p style={{ marginTop: 8 }}>
+        <Link href="/admin/numbers">Waitlist and numbers</Link>
+      </p>
       <h2 style={{ marginTop: 20 }}>Hazards waiting ({pending.length})</h2>
       {pending.length ? pending.map((r) => item(r, <ModerateButtons route={r.route} id={r.id} actions={["approve", "reject"]} />)) : <p className="dim">Nothing to review.</p>}
       <h2 style={{ marginTop: 28 }}>Tips waiting ({tips.pending.length})</h2>

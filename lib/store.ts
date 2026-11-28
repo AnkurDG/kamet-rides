@@ -19,6 +19,8 @@ export interface Store {
   /** Sets the field only when it does not exist. Returns true when it was set. */
   hsetnx(key: string, field: string, value: unknown): Promise<boolean>;
   hdel(key: string, ...fields: string[]): Promise<void>;
+  /** Adds one to a counter in a hash. */
+  hincr(key: string, field: string): Promise<void>;
 }
 
 function upstashEnv(): { url: string; token: string } | null {
@@ -71,6 +73,9 @@ function upstashStore(url: string, token: string): Store {
     },
     async hdel(key, ...fields) {
       await redis.hdel(key, ...fields);
+    },
+    async hincr(key, field) {
+      await redis.hincrby(key, field, 1);
     },
   };
 }
@@ -168,6 +173,12 @@ function fileStore(): Store {
       const h = d.hashes?.[key];
       if (!h) return;
       for (const f of fields) delete h[f];
+      write(d);
+    },
+    async hincr(key, field) {
+      const d = read();
+      const h = ((d.hashes ??= {})[key] ??= {});
+      h[field] = (Number(h[field]) || 0) + 1;
       write(d);
     },
   };

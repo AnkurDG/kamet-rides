@@ -24,6 +24,13 @@ export default function Privacy() {
           and your tip, not who you are.
         </p>
         <p>Routes you save for offline stay on your phone and are removed when you log out.</p>
+        <p>
+          You can join the waitlist without an account. We store the email and bike you type, only to tell you about the season pass.
+          To be removed, write to us.
+        </p>
+        <p>
+          We count page views and taps on the Google Maps button as daily totals. The counts use no cookies and are not linked to you.
+        </p>
         <p>“Ride it in Google Maps” opens Google Maps, which has its own privacy policy.</p>
         <p>
           We do not sell your data. You can delete your account on your account page. That removes your account, ride logs, stamps,

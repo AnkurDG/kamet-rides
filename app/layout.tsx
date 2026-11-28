@@ -3,6 +3,7 @@ import { Barlow_Condensed, Inter } from "next/font/google";
 import Link from "next/link";
 import FlushOutbox from "@/components/FlushOutbox";
 import ServiceWorker from "@/components/ServiceWorker";
+import Track from "@/components/Track";
 import { currentUser } from "@/lib/session";
 import { SITE_NAME } from "@/lib/site";
 import "./globals.css";
@@ -60,6 +61,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </div>
         </footer>
         <ServiceWorker />
+        <Track />
         {user && <FlushOutbox owner={user.id} />}
       </body>
     </html>

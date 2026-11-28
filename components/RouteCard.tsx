@@ -44,7 +44,7 @@ export default async function RouteCard({ slug }: { slug: string }) {
         )}
       </Link>
       <div style={{ marginTop: 12 }}>
-        <MapsButton href={routeMapsUrl(r)} />
+        <MapsButton href={routeMapsUrl(r)} slug={r.slug} />
       </div>
     </div>
   );
