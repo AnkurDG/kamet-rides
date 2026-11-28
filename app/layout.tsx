@@ -13,7 +13,14 @@ export const metadata: Metadata = {
   title: { default: `${SITE_NAME}: ride routes around Pune`, template: `%s · ${SITE_NAME}` },
   description: "Riding routes around Pune with the best stretch marked. Ride with Google Maps, check in and collect stamps.",
   manifest: "/manifest.webmanifest",
-  icons: { icon: "/icon.svg" },
+  // Listed by hand: setting icons here hides the tags Next would add for app/icon and app/apple-icon.
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon/192", type: "image/png", sizes: "192x192" },
+    ],
+    apple: "/apple-icon",
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#0b0e13", width: "device-width", initialScale: 1 };
