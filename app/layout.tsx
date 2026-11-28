@@ -56,7 +56,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </span>
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
-            <span>Map data © OpenStreetMap contributors (ODbL)</span>
+            <span>Map data © OpenStreetMap contributors (ODbL). Elevation: Open-Meteo (CC BY 4.0)</span>
           </div>
         </footer>
         <ServiceWorker />

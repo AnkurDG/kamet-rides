@@ -139,8 +139,7 @@ export default async function RoutePage({ params }: Params) {
         <p className="dim" style={{ marginTop: 8 }}>
           {member
             ? "GPS warns you 5 km before it starts, so you can stop safely and start recording."
-            : "Members get a GPS alert 5 km before it starts, so they can stop safely and start recording."}{" "}
-          Riders recommend: {route.facts.highlightResearched}. Exact km {route.facts.highlightMethod} from map data; confirm on your ride.
+            : "Members get a GPS alert 5 km before it starts, so they can stop safely and start recording."}
         </p>
       </section>
 
@@ -212,32 +211,19 @@ export default async function RoutePage({ params }: Params) {
 
       <RouteReports route={route.slug} kmOneWay={route.kmOneWay} startName={route.startName} reports={reports} owner={user?.id ?? null} />
 
-      <section className="card">
-        <h3>Sources</h3>
-        <ul className="small">
-          {route.facts.sources.map((s) => (
-            <li key={s.url}>
-              <a href={s.url} target="_blank" rel="noopener noreferrer nofollow">
-                {s.title}
-              </a>
-              {s.date ? <span className="dim"> · {s.date}</span> : null}
-            </li>
-          ))}
-        </ul>
-        {route.facts.gaps.length > 0 && (
-          <>
-            <h3 style={{ marginTop: 12 }}>Not confirmed yet</h3>
-            <ul className="small dim">
-              {route.facts.gaps.map((g) => (
-                <li key={g}>{g}</li>
-              ))}
-            </ul>
-          </>
-        )}
-      </section>
+      {route.facts.gaps.length > 0 && (
+        <section className="card">
+          <h3>Not confirmed yet</h3>
+          <ul className="small dim">
+            {route.facts.gaps.map((g) => (
+              <li key={g}>{g}</li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <p className="dim small" style={{ marginTop: 16 }}>
-        Routing: OSRM. Elevation: Open-Meteo. Places: OpenStreetMap. Not a replacement for road signs or local advice.
+        Not a replacement for road signs or local advice.
       </p>
     </main>
   );

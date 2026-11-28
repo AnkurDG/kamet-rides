@@ -9,6 +9,7 @@ import sataraKaas from "@/data/routes/satara-kaas.json";
 import tamhini from "@/data/routes/tamhini.json";
 import thaneTrimbakeshwar from "@/data/routes/thane-trimbakeshwar.json";
 import varandha from "@/data/routes/varandha.json";
+import { publicText } from "./publicText";
 import type { Difficulty, Route, RouteFacts, RouteMeta } from "./routes";
 
 /** Shape of data/routes/*.json, generated from map data plus the research file. */
@@ -41,7 +42,7 @@ function rideTime(kmOneWay: number): string {
 const DIFFICULTIES: Difficulty[] = ["Beginner", "Intermediate", "Expert"];
 
 function make(w: Written, g: Generated): Route {
-  const { difficulty, ...facts } = g.facts;
+  const { difficulty, ...facts } = publicText(g.facts);
   return {
     ...w,
     startName: g.startName ?? "Shaniwar Wada",
@@ -53,7 +54,7 @@ function make(w: Written, g: Generated): Route {
     facts,
     highlight: { fromKm: g.highlight.fromKm, toKm: g.highlight.toKm, name: w.highlightName, why: facts.highlightWhy },
     geo: g.geo as Route["geo"],
-    roadbook: g.roadbook as Route["roadbook"],
+    roadbook: publicText(g.roadbook) as Route["roadbook"],
   };
 }
 
