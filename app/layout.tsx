@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Inter } from "next/font/google";
 import Link from "next/link";
+import FlushOutbox from "@/components/FlushOutbox";
 import ServiceWorker from "@/components/ServiceWorker";
 import { currentUser } from "@/lib/session";
 import { SITE_NAME } from "@/lib/site";
@@ -49,6 +50,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </div>
         </footer>
         <ServiceWorker />
+        {user && <FlushOutbox owner={user.id} />}
       </body>
     </html>
   );

@@ -33,7 +33,8 @@ async function post(url: string, body: object): Promise<SendResult> {
     const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
     if (res.ok) return { state: "sent", data };
-    if (res.status >= 500 || res.status === 401) return { state: "later" };
+    // 429 is a limit that passes, so the item waits instead of being thrown away.
+    if (res.status >= 500 || res.status === 401 || res.status === 429) return { state: "later" };
     return { state: "refused", error: typeof data.error === "string" ? data.error : "Could not send." };
   } catch {
     return { state: "later" }; // no network
