@@ -7,7 +7,7 @@ import { afterAll, describe, expect, it } from "vitest";
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rr-test-"));
 process.env.DATA_DIR = dir;
 
-const { joinWaitlist, removeFromWaitlist, waitlistCsv, waitlistEntries } = await import("@/lib/waitlist");
+const { androidEntries, joinAndroid, joinWaitlist, removeFromWaitlist, waitlistCsv, waitlistEntries } = await import("@/lib/waitlist");
 const { hitField, recentStats, recordHit } = await import("@/lib/stats");
 
 afterAll(() => fs.rmSync(dir, { recursive: true, force: true }));
@@ -21,6 +21,14 @@ describe("waitlist", () => {
     expect(await waitlistEntries()).toHaveLength(0);
     await joinWaitlist("a@example.test");
     expect(await waitlistEntries()).toHaveLength(1);
+  });
+  it("counts Android interest apart and removes it with the account", async () => {
+    await joinAndroid("b@example.test");
+    await joinAndroid("b@example.test");
+    expect(await androidEntries()).toHaveLength(1);
+    expect((await waitlistEntries()).some((e) => e.email === "b@example.test")).toBe(false);
+    await removeFromWaitlist("b@example.test");
+    expect(await androidEntries()).toHaveLength(0);
   });
   it("does not let a bike name become a spreadsheet formula", () => {
     expect(waitlistCsv([{ email: "a@example.test", bike: '=HYPERLINK("x")', at: "2026-11-28" }])).toContain(`"'=HYPERLINK(""x"")"`);

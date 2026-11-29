@@ -85,6 +85,13 @@ export default async function RoutePage({ params }: Params) {
       <div style={{ marginTop: 14 }} className="no-print">
         <MapsButton href={routeMapsUrl(route)} slug={route.slug} />
       </div>
+      <details style={{ marginTop: 14 }} className="no-print">
+        <summary>Want a voice alert when the best stretch starts?</summary>
+        <p className="dim" style={{ marginTop: 8 }}>
+          An idea we are testing for Android: you ride with Google Maps and hear a short line in your helmet. Not built yet.
+        </p>
+        <WaitlistForm signedIn={Boolean(user)} interest="android" />
+      </details>
       <div style={{ marginTop: 14 }} className="no-print">
         <CheckInHere route={route.slug} owner={user?.id ?? null} checkpoints={checkpointsFor(route)} />
       </div>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 /** Join the waitlist with just an email. A signed-in rider needs only the button. */
-export default function WaitlistForm({ signedIn, joined }: { signedIn: boolean; joined?: boolean }) {
+export default function WaitlistForm({ signedIn, joined, interest }: { signedIn: boolean; joined?: boolean; interest?: "android" }) {
   const [email, setEmail] = useState("");
   const [bike, setBike] = useState("");
   const [website, setWebsite] = useState("");
@@ -18,7 +18,7 @@ export default function WaitlistForm({ signedIn, joined }: { signedIn: boolean; 
     const res = await fetch("/api/waitlist", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, bike, website }),
+      body: JSON.stringify({ email, bike, website, interest }),
     }).catch(() => null);
     setBusy(false);
     if (res?.ok) return setDone(true);
@@ -26,7 +26,8 @@ export default function WaitlistForm({ signedIn, joined }: { signedIn: boolean; 
     setError(j?.error ?? "No network. Connect and try again.");
   }
 
-  if (done) return <p className="ok" role="status">You are on the list. We will email you when the season pass opens.</p>;
+  const news = interest === "android" ? "if we build the Android voice alert" : "when the season pass opens";
+  if (done) return <p className="ok" role="status">You are on the list. We will email you {news}.</p>;
   return (
     <form onSubmit={join} style={{ textAlign: "left" }}>
       {!signedIn && (
@@ -35,10 +36,12 @@ export default function WaitlistForm({ signedIn, joined }: { signedIn: boolean; 
           <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
         </label>
       )}
-      <label className="field">
-        Your bike (optional)
-        <input type="text" maxLength={60} value={bike} onChange={(e) => setBike(e.target.value)} placeholder="e.g. Himalayan 450" />
-      </label>
+      {!interest && (
+        <label className="field">
+          Your bike (optional)
+          <input type="text" maxLength={60} value={bike} onChange={(e) => setBike(e.target.value)} placeholder="e.g. Himalayan 450" />
+        </label>
+      )}
       <input
         name="website"
         value={website}
@@ -50,10 +53,10 @@ export default function WaitlistForm({ signedIn, joined }: { signedIn: boolean; 
       />
       {error && <p className="error" role="alert" style={{ marginTop: 8 }}>{error}</p>}
       <button className="btn main block" style={{ marginTop: 12 }} disabled={busy}>
-        {busy ? "Joining…" : "Join the waitlist"}
+        {busy ? "Joining…" : interest ? "I want this" : "Join the waitlist"}
       </button>
       <p className="dim small" style={{ marginTop: 8 }}>
-        We email you when the season pass opens. See <a href="/privacy">Privacy</a>.
+        We email you {news}. See <a href="/privacy">Privacy</a>.
       </p>
     </form>
   );

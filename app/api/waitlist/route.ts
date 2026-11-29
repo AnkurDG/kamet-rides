@@ -3,7 +3,7 @@ import { LIMITS } from "@/lib/config";
 import { clientIp, fail, overLimit, readJson, sameOrigin } from "@/lib/http";
 import { currentUser } from "@/lib/session";
 import { normalizeEmail, saveUser } from "@/lib/users";
-import { joinWaitlist } from "@/lib/waitlist";
+import { joinAndroid, joinWaitlist } from "@/lib/waitlist";
 
 /** Adds an email to the season pass waitlist. No account needed. */
 export async function POST(req: Request) {
@@ -15,6 +15,10 @@ export async function POST(req: Request) {
   const user = await currentUser();
   const email = user?.email ?? normalizeEmail(body.email);
   if (!email) return fail("Enter a valid email address.");
+  if (body.interest === "android") {
+    await joinAndroid(email);
+    return NextResponse.json({ ok: true });
+  }
   const bike = (typeof body.bike === "string" ? body.bike.trim().slice(0, 60) : "") || undefined;
 
   if (user) {

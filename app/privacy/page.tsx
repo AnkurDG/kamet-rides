@@ -25,7 +25,7 @@ export default function Privacy() {
         </p>
         <p>Routes you save for offline stay on your phone and are removed when you log out.</p>
         <p>
-          You can join the waitlist without an account. We store the email and bike you type, only to tell you about the season pass.
+          You can join the waitlist without an account. We store the email and bike you type, only to tell you about the season pass. If you ask about the Android voice alert, we store your email only to tell you about that.
           To be removed, write to us.
         </p>
         <p>

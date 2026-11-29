@@ -20,7 +20,24 @@ export async function joinWaitlist(email: string, bike?: string): Promise<void> 
   await store().push(LIST, { email, bike, at: new Date().toISOString() });
 }
 
+const ANDROID = "android-interest";
+const seenAndroid = (email: string) => `android-email:${email}`;
+
+/** Riders who asked about the Android voice alert. Kept apart so the two demands can be counted. */
+export async function androidEntries(): Promise<WaitlistEntry[]> {
+  return store().list<WaitlistEntry>(ANDROID, 100_000);
+}
+
+export async function joinAndroid(email: string): Promise<void> {
+  if (!(await store().setIfAbsent(seenAndroid(email), 1))) return;
+  await store().push(ANDROID, { email, at: new Date().toISOString() });
+}
+
 export async function removeFromWaitlist(email: string): Promise<void> {
+  for (const entry of await androidEntries()) {
+    if (entry.email === email) await store().listRemove(ANDROID, entry);
+  }
+  await store().del(seenAndroid(email));
   for (const entry of await waitlistEntries()) {
     if (entry.email === email) await store().listRemove(LIST, entry);
   }

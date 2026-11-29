@@ -4,14 +4,14 @@ import { notFound } from "next/navigation";
 import { adminEmails } from "@/lib/config";
 import { currentUser } from "@/lib/session";
 import { recentStats } from "@/lib/stats";
-import { waitlistEntries } from "@/lib/waitlist";
+import { androidEntries, waitlistEntries } from "@/lib/waitlist";
 
 export const metadata: Metadata = { title: "Numbers", robots: { index: false } };
 
 export default async function Numbers() {
   const user = await currentUser();
   if (!user || !adminEmails().has(user.email)) notFound();
-  const [list, days] = await Promise.all([waitlistEntries(), recentStats(14)]);
+  const [list, days, android] = await Promise.all([waitlistEntries(), recentStats(14), androidEntries()]);
   const totals: Record<string, number> = {};
   for (const d of days) for (const [k, v] of Object.entries(d.counts)) totals[k] = (totals[k] ?? 0) + Number(v);
   const cellStyle = { padding: "4px 10px 4px 0", textAlign: "left" as const };
@@ -37,6 +37,21 @@ export default async function Numbers() {
           </ul>
         )}
         {list.length > 50 && <p className="dim small">Newest 50 shown. The CSV has all of them.</p>}
+      </section>
+
+      <section className="card">
+        <h2>Android voice alert ({android.length})</h2>
+        {android.length ? (
+          <ul className="small">
+            {android.slice(0, 50).map((e) => (
+              <li key={e.email}>
+                {e.email} <span className="dim">· {e.at.slice(0, 10)}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="dim">Nobody has asked yet.</p>
+        )}
       </section>
 
       <section className="card">
