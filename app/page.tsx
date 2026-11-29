@@ -1,8 +1,8 @@
 import Link from "next/link";
-import RouteCard from "@/components/RouteCard";
+import RouteCard, { PlannedCards } from "@/components/RouteCard";
 import RouteMap from "@/components/RouteMap";
 import WaitlistForm from "@/components/WaitlistForm";
-import { getRoute, listRoutes } from "@/lib/catalog";
+import { getRoute, listRoutes, PLANNED_ROADS } from "@/lib/catalog";
 import { currentUser } from "@/lib/session";
 import { SITE_NAME } from "@/lib/site";
 
@@ -38,7 +38,7 @@ export default async function Home() {
             <div className="proof">
               <div>
                 <b>{ridden}</b>
-                <span>Pune routes ridden, {routes.length - ridden} more coming</span>
+                <span>Pune routes ridden, {routes.length - ridden + PLANNED_ROADS.length} more coming</span>
               </div>
               <div>
                 <b className="hl">10–15 km</b>
@@ -110,6 +110,7 @@ export default async function Home() {
           {routes.map((r) => (
             <RouteCard key={r.slug} slug={r.slug} />
           ))}
+          <PlannedCards />
         </div>
       </section>
 

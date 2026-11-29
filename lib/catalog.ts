@@ -167,6 +167,16 @@ const ROUTES: Route[] = [
   ),
 ];
 
+/** Roads we plan to ride. Names only: no map data or facts until they are checked, so no page of their own. */
+export const PLANNED_ROADS: { title: string; region: string }[] = [
+  { title: "Bhandardara", region: "Ahmednagar · Bhandardara" },
+  { title: "Koyna to Raghuveer Ghat", region: "Satara · Koyna" },
+  { title: "Ratnagiri to Tarkarli coast", region: "Konkan · Ratnagiri · Malvan · Tarkarli" },
+  { title: "Trimbak to Ghoti", region: "Nashik · Trimbak · Ghoti" },
+  { title: "Nashik to Saputara", region: "Nashik · Saputara (Gujarat border)" },
+  { title: "Chikhaldara", region: "Vidarbha · Amravati · Chikhaldara" },
+];
+
 export function listRoutes(): RouteMeta[] {
   return ROUTES.map(({ geo: _g, roadbook: _r, ...meta }) => meta);
 }

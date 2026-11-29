@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import RouteCard from "@/components/RouteCard";
+import RouteCard, { PlannedCards } from "@/components/RouteCard";
 import { listRoutes } from "@/lib/catalog";
 
 export const metadata: Metadata = { title: "Routes" };
@@ -16,6 +16,7 @@ export default function RoutesPage() {
         {listRoutes().map((r) => (
           <RouteCard key={r.slug} slug={r.slug} />
         ))}
+        <PlannedCards />
       </div>
     </main>
   );

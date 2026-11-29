@@ -1,26 +1,33 @@
 import Link from "next/link";
 import { routeMapsUrl } from "@/lib/gmaps";
-import { getRoute } from "@/lib/catalog";
+import { getRoute, PLANNED_ROADS } from "@/lib/catalog";
 import { routeSummary, summaryLine } from "@/lib/checkins";
 import { agoText } from "@/lib/roadStates";
 import MapsButton from "./MapsButton";
 import RouteThumb from "./RouteThumb";
 
+function SoonCard({ title, region }: { title: string; region: string }) {
+  return (
+    <div className="card soon">
+      <h3>{title}</h3>
+      <p className="dim">{region}</p>
+      <p style={{ marginTop: 8 }}>
+        <span className="tag warn">Coming soon</span>
+      </p>
+    </div>
+  );
+}
+
+/** Roads on the list with no route data yet. */
+export function PlannedCards() {
+  return PLANNED_ROADS.map((r) => <SoonCard key={r.title} {...r} />);
+}
+
 /** Route card with a mini map. Only geometry and public facts are rendered. */
 export default async function RouteCard({ slug }: { slug: string }) {
   const r = getRoute(slug);
   if (!r) return null;
-  if (!r.ridden) {
-    return (
-      <div className="card soon">
-        <h3>{r.title}</h3>
-        <p className="dim">{r.region}</p>
-        <p style={{ marginTop: 8 }}>
-          <span className="tag warn">Coming soon</span>
-        </p>
-      </div>
-    );
-  }
+  if (!r.ridden) return <SoonCard title={r.title} region={r.region} />;
   const len = r.highlight.toKm - r.highlight.fromKm;
   const rides = summaryLine(await routeSummary(slug), agoText);
   return (
