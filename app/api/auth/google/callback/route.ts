@@ -49,7 +49,7 @@ export async function GET(req: Request) {
       await saveUser(user);
     }
     await startSession(user);
-    return NextResponse.redirect(`${siteUrl()}/account`);
+    return NextResponse.redirect(`${siteUrl()}/`);
   } catch {
     return back("google-failed");
   }

@@ -19,6 +19,14 @@ export function googleConfig(): { clientId: string; clientSecret: string } | nul
   return clientId && clientSecret ? { clientId, clientSecret } : null;
 }
 
+/**
+ * Email code and password sign-in. Off while Google sign-in is set up, because codes only reach everyone
+ * once a domain is verified with the email sender. Set EMAIL_LOGIN=on after that.
+ */
+export function emailLoginOn(): boolean {
+  return !googleConfig() || process.env.EMAIL_LOGIN === "on";
+}
+
 export function emailConfigured(): boolean {
   return Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
 }

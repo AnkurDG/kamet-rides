@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { LIMITS } from "@/lib/config";
+import { emailLoginOn, LIMITS } from "@/lib/config";
 import { verifyPassword } from "@/lib/crypto";
 import { clientIp, fail, overEmailLimit, overLimit, readJson, sameOrigin } from "@/lib/http";
 import { startSession } from "@/lib/session";
@@ -7,6 +7,7 @@ import { getUserByEmail, normalizeEmail } from "@/lib/users";
 
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return fail("Bad request", 403);
+  if (!emailLoginOn()) return fail("Email sign-in is off for now. Continue with Google.", 403);
   const body = await readJson(req);
   const email = normalizeEmail(body.email);
   const password = typeof body.password === "string" ? body.password.slice(0, 200) : "";

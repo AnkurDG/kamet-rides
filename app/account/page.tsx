@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import AccountActions from "@/components/AccountActions";
 import DeleteAccount from "@/components/DeleteAccount";
 import { riddenRoutes } from "@/lib/catalog";
-import { adminEmails } from "@/lib/config";
+import { adminEmails, emailLoginOn } from "@/lib/config";
 import { currentUser } from "@/lib/session";
 import { isMember } from "@/lib/users";
 
@@ -70,8 +70,9 @@ export default async function AccountPage() {
         <h2>Sign-in</h2>
         <p className="dim">
           {user.googleSub ? "Google is linked. " : ""}
-          {user.passwordHash ? "Password set. " : "No password set. "}
-          You can always log in with an email code{user.passwordHash ? "" : ", and set a password there"}.
+          {emailLoginOn()
+            ? `${user.passwordHash ? "Password set. " : "No password set. "}You can always log in with an email code${user.passwordHash ? "" : ", and set a password there"}.`
+            : "Log in with Google using this email."}
         </p>
         <AccountActions logoutOnly />
       </section>

@@ -15,7 +15,7 @@ async function post(url: string, body: object): Promise<string | null> {
   }
 }
 
-export default function LoginForm({ google, next }: { google: boolean; next: string }) {
+export default function LoginForm({ google, emailLogin, next }: { google: boolean; emailLogin: boolean; next: string }) {
   const [mode, setMode] = useState<Mode>("code");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -69,6 +69,16 @@ export default function LoginForm({ google, next }: { google: boolean; next: str
     setInfo("");
     setCodeSent(false);
     setSetPw(false);
+  }
+
+  if (!emailLogin) {
+    return (
+      <div className="card">
+        <a className="btn main block" href="/api/auth/google">
+          Continue with Google
+        </a>
+      </div>
+    );
   }
 
   return (
