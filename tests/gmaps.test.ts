@@ -5,7 +5,7 @@ import { MAX_WAYPOINTS, mapsUrl, routeMapsUrl, routeWaypoints, VIA } from "@/lib
 import config from "@/scripts/routes.config.json";
 
 describe("Google Maps link", () => {
-  it("builds a two-wheeler navigation URL with lat,lon waypoints", () => {
+  it("builds a two-wheeler route preview URL with lat,lon waypoints", () => {
     const u = new URL(mapsUrl([73.37, 18.4], [[73.6, 18.52], [73.5, 18.45]]));
     expect(u.origin + u.pathname).toBe("https://www.google.com/maps/dir/");
     expect(Object.fromEntries(u.searchParams)).toEqual({
@@ -13,7 +13,6 @@ describe("Google Maps link", () => {
       destination: "18.40000,73.37000",
       waypoints: "18.52000,73.60000|18.45000,73.50000",
       travelmode: "two-wheeler",
-      dir_action: "navigate",
     });
   });
   it("leaves out waypoints when there are none and never sends more than three", () => {
@@ -32,6 +31,7 @@ describe("Google Maps link", () => {
       expect(kms.some((k) => Math.abs(k - route.highlight.fromKm) < 0.5)).toBe(true);
       expect(routeMapsUrl(route)).toContain("travelmode=two-wheeler");
       expect(routeMapsUrl(route)).not.toContain("origin=");
+      expect(routeMapsUrl(route)).not.toContain("dir_action");
     }
   });
   it("keeps the via table in step with the route build config", () => {

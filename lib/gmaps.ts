@@ -1,4 +1,4 @@
-// Safe for client and server. Builds the link that hands navigation to Google Maps. No API key.
+// Safe for client and server. Builds the link that opens a route in Google Maps. No API key.
 import { cumulativeKm, pointAtKm, snapToLine, type LonLat } from "./geo";
 import type { Route } from "./routes";
 
@@ -51,12 +51,11 @@ export function routeWaypoints(route: RouteLine, vias: LonLat[] = VIA[route.slug
 
 const latLon = ([lon, lat]: LonLat) => `${lat.toFixed(5)},${lon.toFixed(5)}`;
 
-/** No origin: Maps starts from where the rider is, which is what lets it go straight to turn-by-turn. */
+/** Opens the route preview, so the rider can add stops before starting. No origin: Maps uses where the rider is. */
 export function mapsUrl(destination: LonLat, waypoints: LonLat[]): string {
   const q = new URLSearchParams({ api: "1", destination: latLon(destination) });
   if (waypoints.length) q.set("waypoints", waypoints.slice(0, MAX_WAYPOINTS).map(latLon).join("|"));
   q.set("travelmode", "two-wheeler");
-  q.set("dir_action", "navigate");
   return `https://www.google.com/maps/dir/?${q}`;
 }
 

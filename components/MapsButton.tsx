@@ -2,7 +2,7 @@
 
 import { hit } from "./Track";
 
-/** Hands navigation to Google Maps. Free for everyone. */
+/** Opens the route in Google Maps. Free for everyone. */
 export default function MapsButton({ href, slug }: { href: string; slug: string }) {
   return (
     <>
