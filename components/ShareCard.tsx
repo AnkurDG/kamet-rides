@@ -55,20 +55,38 @@ export default function ShareCard({ route }: { route: string }) {
     setMsg(f ? "Photo added. It stays on your phone." : "");
   }
 
+  /** Makes the card once and keeps it until the photo changes. */
+  async function makeCard(): Promise<File> {
+    if (file) return file;
+    const res = await fetch(`/api/card/${route}${photo ? "?photo=1" : ""}`, { cache: "no-store" });
+    if (!res.ok) throw new Error("card");
+    const blob = await res.blob();
+    const card = photo
+      ? new File([await withPhoto(blob, photo)], `${route}-ride.jpg`, { type: "image/jpeg" })
+      : new File([blob], `${route}-ride.png`, { type: "image/png" });
+    setFile(card);
+    return card;
+  }
+
+  const failText = () =>
+    photo ? "Could not use that photo. Try another one, or share without a photo." : "Could not make the card. Check your signal and try again.";
+
+  async function save() {
+    setBusy(true);
+    setMsg("");
+    try {
+      download(await makeCard());
+    } catch {
+      setMsg(failText());
+    }
+    setBusy(false);
+  }
+
   async function share() {
     setBusy(true);
     setMsg("");
     try {
-      let card = file;
-      if (!card) {
-        const res = await fetch(`/api/card/${route}${photo ? "?photo=1" : ""}`, { cache: "no-store" });
-        if (!res.ok) throw new Error("card");
-        const blob = await res.blob();
-        card = photo
-          ? new File([await withPhoto(blob, photo)], `${route}-ride.jpg`, { type: "image/jpeg" })
-          : new File([blob], `${route}-ride.png`, { type: "image/png" });
-        setFile(card);
-      }
+      const card = await makeCard();
       if (navigator.canShare?.({ files: [card] })) {
         try {
           await navigator.share({ files: [card] });
@@ -80,7 +98,7 @@ export default function ShareCard({ route }: { route: string }) {
         }
       } else download(card);
     } catch {
-      setMsg(photo ? "Could not use that photo. Try another one, or share without a photo." : "Could not make the card. Check your signal and try again.");
+      setMsg(failText());
     }
     setBusy(false);
   }
@@ -91,7 +109,7 @@ export default function ShareCard({ route }: { route: string }) {
     a.download = card.name;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
-    setMsg("Card downloaded.");
+    setMsg("Card saved to your downloads.");
   }
 
   return (
@@ -107,6 +125,9 @@ export default function ShareCard({ route }: { route: string }) {
         )}
         <button className="btn main" onClick={share} disabled={busy}>
           {busy ? "Making card…" : "Share ride card"}
+        </button>
+        <button className="btn" onClick={save} disabled={busy}>
+          Download card
         </button>
       </p>
       <input ref={picker} type="file" accept="image/*" hidden onChange={(e) => choose(e.target.files?.[0] ?? null)} />
