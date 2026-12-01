@@ -5,6 +5,7 @@ import { routeSummary, summaryLine } from "@/lib/checkins";
 import { agoText } from "@/lib/roadStates";
 import MapsButton from "./MapsButton";
 import RouteThumb from "./RouteThumb";
+import SeasonTag from "./SeasonTag";
 
 function SoonCard({ title, region }: { title: string; region: string }) {
   return (
@@ -41,6 +42,7 @@ export default async function RouteCard({ slug }: { slug: string }) {
         </p>
         <p style={{ marginTop: 8, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
           <span className="tag">Ridden by us</span>
+          <SeasonTag slug={r.slug} />
           <span className="tag warn">{r.difficulty}</span>
           <span className="dim">{Math.round(r.kmOneWay * 2)} km round trip</span>
         </p>

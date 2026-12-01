@@ -7,6 +7,7 @@ import RoadBookView from "@/components/RoadBookView";
 import RouteCheckins from "@/components/RouteCheckins";
 import RouteMap from "@/components/RouteMap";
 import RouteReports from "@/components/RouteReports";
+import SeasonTag from "@/components/SeasonTag";
 import ShareRoute from "@/components/ShareRoute";
 import SaveOffline from "@/components/SaveOffline";
 import WaitlistForm from "@/components/WaitlistForm";
@@ -80,6 +81,7 @@ export default async function RoutePage({ params }: Params) {
       <p style={{ marginTop: 8, display: "flex", gap: 8, flexWrap: "wrap" }}>
         <span className="tag">{route.difficulty}</span>
         <span className="tag warn">Ridden by us</span>
+        <SeasonTag slug={route.slug} withNote />
       </p>
       <p className="dim" style={{ marginTop: 8, fontSize: 16 }}>{route.summary}</p>
       <div style={{ marginTop: 14 }} className="no-print">

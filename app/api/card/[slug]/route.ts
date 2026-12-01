@@ -8,7 +8,7 @@ import { currentUser } from "@/lib/session";
 import { getStamps } from "@/lib/stamps";
 
 /** The rider's card for a route, as a PNG. "Verified ride" comes only from the stored stamp. */
-export async function GET(_req: Request, { params }: { params: Promise<{ slug: string }> }) {
+export async function GET(req: Request, { params }: { params: Promise<{ slug: string }> }) {
   const route = getRiddenRoute((await params).slug);
   if (!route) return fail("Not found", 404);
   const user = await currentUser();
@@ -18,5 +18,6 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
     route,
     { date: dayText(stamp?.last ?? claim?.rodeOn ?? todayIst()), bike: user?.waitlist?.bike, verified: Boolean(stamp) },
     { "Cache-Control": "private, no-store" },
+    new URL(req.url).searchParams.get("photo") === "1",
   );
 }

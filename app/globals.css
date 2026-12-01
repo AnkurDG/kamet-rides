@@ -204,3 +204,4 @@ label.field input { margin-top: 4px; }
 @media (prefers-reduced-motion: reduce) {
   a.card, .banner, .btn { transition: none; }
 }
+.tag.season-good { border-color: var(--back); color: var(--back); }

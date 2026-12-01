@@ -1,12 +1,59 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { CARD_H, CARD_W, PHOTO_H, PHOTO_Y } from "@/lib/cardLayout";
+
+const loadImage = (src: string) =>
+  new Promise<HTMLImageElement>((ok, bad) => {
+    const img = new Image();
+    img.onload = () => ok(img);
+    img.onerror = bad;
+    img.src = src;
+  });
+
+/** Puts the rider's photo under the card's see-through band, on the phone. Nothing is uploaded. */
+async function withPhoto(card: Blob, photo: File): Promise<Blob> {
+  const cardUrl = URL.createObjectURL(card);
+  const photoUrl = URL.createObjectURL(photo);
+  try {
+    const [c, p] = await Promise.all([loadImage(cardUrl), loadImage(photoUrl)]);
+    const canvas = document.createElement("canvas");
+    canvas.width = CARD_W;
+    canvas.height = CARD_H;
+    const ctx = canvas.getContext("2d")!;
+    ctx.fillStyle = "#0b0e13";
+    ctx.fillRect(0, 0, CARD_W, CARD_H);
+    // Fill the band, cropping the photo's edges rather than squashing it.
+    const s = Math.max(CARD_W / p.naturalWidth, PHOTO_H / p.naturalHeight);
+    const w = p.naturalWidth * s;
+    const h = p.naturalHeight * s;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, PHOTO_Y, CARD_W, PHOTO_H);
+    ctx.clip();
+    ctx.drawImage(p, (CARD_W - w) / 2, PHOTO_Y + (PHOTO_H - h) / 2, w, h);
+    ctx.restore();
+    ctx.drawImage(c, 0, 0);
+    return await new Promise<Blob>((ok, bad) => canvas.toBlob((b) => (b ? ok(b) : bad(new Error("canvas"))), "image/jpeg", 0.9));
+  } finally {
+    URL.revokeObjectURL(cardUrl);
+    URL.revokeObjectURL(photoUrl);
+  }
+}
 
 /** Shares the ride card image where the phone can share files, and downloads it otherwise. */
 export default function ShareCard({ route }: { route: string }) {
   const [file, setFile] = useState<File | null>(null);
+  const [photo, setPhoto] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
+  const picker = useRef<HTMLInputElement>(null);
+
+  function choose(f: File | null) {
+    setPhoto(f);
+    setFile(null);
+    setMsg(f ? "Photo added. It stays on your phone." : "");
+  }
 
   async function share() {
     setBusy(true);
@@ -14,9 +61,12 @@ export default function ShareCard({ route }: { route: string }) {
     try {
       let card = file;
       if (!card) {
-        const res = await fetch(`/api/card/${route}`, { cache: "no-store" });
+        const res = await fetch(`/api/card/${route}${photo ? "?photo=1" : ""}`, { cache: "no-store" });
         if (!res.ok) throw new Error("card");
-        card = new File([await res.blob()], `${route}-ride.png`, { type: "image/png" });
+        const blob = await res.blob();
+        card = photo
+          ? new File([await withPhoto(blob, photo)], `${route}-ride.jpg`, { type: "image/jpeg" })
+          : new File([blob], `${route}-ride.png`, { type: "image/png" });
         setFile(card);
       }
       if (navigator.canShare?.({ files: [card] })) {
@@ -30,7 +80,7 @@ export default function ShareCard({ route }: { route: string }) {
         }
       } else download(card);
     } catch {
-      setMsg("Could not make the card. Check your signal and try again.");
+      setMsg(photo ? "Could not use that photo. Try another one, or share without a photo." : "Could not make the card. Check your signal and try again.");
     }
     setBusy(false);
   }
@@ -46,9 +96,20 @@ export default function ShareCard({ route }: { route: string }) {
 
   return (
     <div style={{ marginTop: 10 }}>
-      <button className="btn" onClick={share} disabled={busy}>
-        {busy ? "Making card…" : "Share ride card"}
-      </button>
+      <p style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <button className="btn" onClick={() => picker.current?.click()} disabled={busy}>
+          {photo ? "Change bike photo" : "Add your bike photo"}
+        </button>
+        {photo && (
+          <button className="btn" onClick={() => choose(null)} disabled={busy}>
+            Remove photo
+          </button>
+        )}
+        <button className="btn main" onClick={share} disabled={busy}>
+          {busy ? "Making card…" : "Share ride card"}
+        </button>
+      </p>
+      <input ref={picker} type="file" accept="image/*" hidden onChange={(e) => choose(e.target.files?.[0] ?? null)} />
       {msg && <p className="dim small" style={{ marginTop: 6 }} role="status">{msg}</p>}
     </div>
   );

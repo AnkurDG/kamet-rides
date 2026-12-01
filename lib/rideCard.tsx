@@ -1,5 +1,6 @@
 // Server-only. Draws the ride card and the link-preview picture from one set of parts.
 import { ImageResponse } from "next/og";
+import { CARD_H, CARD_W, PHOTO_H, PHOTO_Y } from "./cardLayout";
 import { cumulativeKm, type LonLat } from "./geo";
 import type { Route } from "./routes";
 import { SITE_NAME } from "./site";
@@ -10,11 +11,11 @@ const DIM = "#8e9bad";
 const GO = "#ff7a1a";
 const HL = "#ffd23f";
 
-export const CARD_SIZE = { width: 1080, height: 1350 };
+export const CARD_SIZE = { width: CARD_W, height: CARD_H };
 export const OG_SIZE = { width: 1200, height: 630 };
 
 /** The route line, with the best stretch drawn over it. */
-function RouteLine({ route, width, height }: { route: Route; width: number; height: number }) {
+function RouteLine({ route, width, height, thin = 1 }: { route: Route; width: number; height: number; thin?: number }) {
   const { line } = route.geo;
   const K = Math.cos((line[0][1] * Math.PI) / 180);
   const pts = line.map(([lon, lat]: LonLat) => [lon * K, -lat] as const);
@@ -24,7 +25,7 @@ function RouteLine({ route, width, height }: { route: Route; width: number; heig
   const y0 = Math.min(...ys);
   const w = Math.max(...xs) - x0 || 1;
   const h = Math.max(...ys) - y0 || 1;
-  const pad = 30;
+  const pad = 30 / thin;
   const s = Math.min((width - 2 * pad) / w, (height - 2 * pad) / h);
   const P = (p: readonly [number, number]) => [(p[0] - x0) * s + (width - w * s) / 2, (p[1] - y0) * s + (height - h * s) / 2];
   const d = (list: (readonly [number, number])[]) => "M" + list.map((p) => P(p).map((v) => v.toFixed(1)).join(" ")).join("L");
@@ -33,9 +34,9 @@ function RouteLine({ route, width, height }: { route: Route; width: number; heig
   const [sx, sy] = P(pts[0]);
   return (
     <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
-      <path d={d(pts)} fill="none" stroke={GO} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
-      {seg.length > 1 && <path d={d(seg)} fill="none" stroke={HL} strokeWidth={20} strokeLinecap="round" strokeLinejoin="round" />}
-      <circle cx={sx} cy={sy} r={13} fill={TEXT} />
+      <path d={d(pts)} fill="none" stroke={GO} strokeWidth={9 / thin} strokeLinecap="round" strokeLinejoin="round" />
+      {seg.length > 1 && <path d={d(seg)} fill="none" stroke={HL} strokeWidth={20 / thin} strokeLinecap="round" strokeLinejoin="round" />}
+      <circle cx={sx} cy={sy} r={13 / thin} fill={TEXT} />
     </svg>
   );
 }
@@ -50,25 +51,67 @@ export interface CardRider {
   verified: boolean;
 }
 
-export function rideCardImage(route: Route, rider: CardRider, headers?: Record<string, string>) {
+function Badge({ verified }: { verified: boolean }) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        fontSize: 32,
+        padding: "10px 28px",
+        borderRadius: 99,
+        border: `3px solid ${verified ? HL : DIM}`,
+        background: verified ? HL : BG,
+        color: verified ? "#1a1400" : DIM,
+      }}
+    >
+      {verified ? "Verified ride" : "Ride card"}
+    </div>
+  );
+}
+
+/**
+ * The card with a see-through band for the rider's own photo (see cardLayout.ts), and a small route map in its corner.
+ * The phone draws the photo underneath, so the photo is never uploaded.
+ */
+function photoCard(route: Route, rider: CardRider, headers?: Record<string, string>) {
+  const block = { display: "flex", flexDirection: "column" as const, background: BG, padding: "0 70px" };
+  return new ImageResponse(
+    (
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", color: TEXT }}>
+        <div style={{ ...block, height: PHOTO_Y, paddingTop: 70 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <div style={{ display: "flex", fontSize: 40 }}>{SITE_NAME}</div>
+            <Badge verified={rider.verified} />
+          </div>
+          <div style={{ display: "flex", fontSize: 68, lineHeight: 1.1, marginTop: 44 }}>{route.title}</div>
+        </div>
+        <div style={{ display: "flex", height: PHOTO_H, alignItems: "flex-end", justifyContent: "flex-end", padding: 24 }}>
+          <div style={{ display: "flex", background: "rgba(11,14,19,0.78)", borderRadius: 20 }}>
+            <RouteLine route={route} width={300} height={220} thin={2} />
+          </div>
+        </div>
+        <div style={{ ...block, flexGrow: 1, paddingTop: 36, paddingBottom: 60 }}>
+          <div style={{ display: "flex", color: HL, fontSize: 32 }}>{`Best stretch · ${stretchKm(route)}`}</div>
+          <div style={{ display: "flex", fontSize: 44, marginTop: 8 }}>{route.highlight.name}</div>
+          <div style={{ display: "flex", justifyContent: "space-between", color: DIM, fontSize: 32, marginTop: "auto", borderTop: "2px solid #263040", paddingTop: 24 }}>
+            <div style={{ display: "flex" }}>{rider.date}</div>
+            <div style={{ display: "flex" }}>{rider.bike ?? ""}</div>
+          </div>
+        </div>
+      </div>
+    ),
+    { ...CARD_SIZE, headers },
+  );
+}
+
+export function rideCardImage(route: Route, rider: CardRider, headers?: Record<string, string>, photo = false) {
+  if (photo) return photoCard(route, rider, headers);
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: BG, color: TEXT, padding: 70 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div style={{ display: "flex", fontSize: 40 }}>{SITE_NAME}</div>
-          <div
-            style={{
-              display: "flex",
-              fontSize: 32,
-              padding: "10px 28px",
-              borderRadius: 99,
-              border: `3px solid ${rider.verified ? HL : DIM}`,
-              background: rider.verified ? HL : BG,
-              color: rider.verified ? "#1a1400" : DIM,
-            }}
-          >
-            {rider.verified ? "Verified ride" : "Ride card"}
-          </div>
+          <Badge verified={rider.verified} />
         </div>
         <div style={{ display: "flex", fontSize: 80, lineHeight: 1.1, marginTop: 50 }}>{route.title}</div>
         <div style={{ display: "flex", flexGrow: 1, alignItems: "center", justifyContent: "center" }}>
