@@ -1,4 +1,4 @@
-import { getRiddenRoute } from "@/lib/catalog";
+import { getOpenRoute } from "@/lib/catalog";
 import { fail } from "@/lib/http";
 import { currentUser } from "@/lib/session";
 import { SITE_NAME } from "@/lib/site";
@@ -7,7 +7,7 @@ import { isMember } from "@/lib/users";
 const x = (s: string) => s.replace(/[<>&'"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" })[c]!);
 
 export async function GET(_req: Request, { params }: { params: Promise<{ slug: string }> }) {
-  const route = getRiddenRoute((await params).slug);
+  const route = getOpenRoute((await params).slug);
   if (!route) return fail("Not found", 404);
   const user = await currentUser();
   if (!user) return fail("Log in first.", 401);

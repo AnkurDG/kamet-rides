@@ -29,8 +29,12 @@ export interface RouteMeta {
   kmOneWay: number;
   rideTime: string;
   season: string;
-  /** Ridden by the founder. The rest show as "Coming soon" and have no full page. */
-  ridden: boolean;
+  /** Has a full page, check-ins and the Maps link. */
+  open: boolean;
+  /** Ridden by the founder: shows the "Ridden by us" label. */
+  riddenByUs: boolean;
+  /** Shown at the top of the route page when something must be checked before riding. */
+  warning?: string;
   startName: string;
   facts: RouteFacts;
 }

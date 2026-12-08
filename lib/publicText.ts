@@ -30,6 +30,39 @@ const REWRITES: Record<string, string> = {
   "Strong winds at the ghat are strong enough to stop riders (viral video).": "Winds at the ghat can be strong enough to stop riders.",
   "unconfirmed (about 1.5 hours from Pune on an older ride): Many riders stopped here for breakfast (Tripoto, 2016); may be outdated.":
     "About 1.5 hours from Pune: a popular breakfast stop on older rides; may be outdated.",
+  // Coast, Nashik, Kolhapur and Satara routes
+  "kmOneWay is 22 km (Ratnagiri to Aare Ware, Outlook) plus about 8 km (Aare Ware to Ganpatipule, MakeMyTrip), so about 30 and approximate":
+    "Distance is approximate: about 22 km to Aare Ware plus about 8 km to Ganpatipule.",
+  "Busy national highway with heavy vehicles. A 2025 guide says Kasara Ghat reverse curves are slippery, with 12 minor accidents in July 2025 per Thane RTO; that guide is AI-generated, so treat as unconfirmed.":
+    "Busy national highway with heavy vehicles. The Kasara ghat reverse curves are said to be slippery in the rain; not confirmed.",
+  "Monsoon and winter (Savaari)":
+    "Monsoon and winter.",
+  "Heavy-rain days: landslides hit Kasara Ghat on 7 July 2026 and a retaining wall collapsed on the old ghat on 11 July 2026. Latest status (2026-07): Landslide on 7 July 2026 was cleared and traffic restored within an hour (Free Press Journal).":
+    "Heavy-rain days: landslides hit Kasara ghat on 7 July 2026 and a retaining wall collapsed on the old ghat on 11 July 2026. The 7 July landslide was cleared within an hour.",
+  "Old Kasara Ghat was closed 8am to 6pm on set days for repairs in Feb to Mar 2025; check for new notices (Native Planet, Free Press Journal)":
+    "Old Kasara ghat was closed 8 am to 6 pm on set days for repairs in Feb to Mar 2025; check for new notices.",
+  "Samruddhi Expressway work near Igatpuri has diverted traffic onto the old highway (Native Planet, 2026)":
+    "Samruddhi Expressway work near Igatpuri has diverted traffic onto the old highway (2026).",
+  "Monsoon: landslides and cracks in the road. Latest status (2026-08): Closed to heavy vehicles until further orders on 1 Aug 2026 (Punekar News); status for two-wheelers not stated.":
+    "Monsoon: landslides and cracks in the road. Closed to heavy vehicles from 1 Aug 2026 until further orders; two-wheeler access not stated.",
+  "Landslides and cave-ins during monsoon 2026; heavy vehicles diverted (Times of India via inkl, Punekar News)":
+    "Landslides and cave-ins during monsoon 2026; heavy vehicles diverted.",
+  "A rider reports mist and worsening roads from heavy vehicles near Amba village at dusk (Tripoto, undated)":
+    "Mist and roads worn by heavy vehicles near Amba village at dusk (older report).",
+  "Only Amba Ghat's own coordinate is sourced (Wikipedia); the highlight start is approximate and the Malkapur coordinates are missing":
+    "The best stretch start is approximate.",
+  "A Tripoto rider calls it a beautiful ghat road they did not want to miss; an xBhp rider says it is a far better ride than NH17 even when patchy after rain.":
+    "Riders call it a beautiful ghat road and a far better ride than NH17, even when patchy after rain.",
+  "Satara to Kaas is a hill road; riders say the Kaas road is lonely and not to be ridden in the evening. One older xBhp report found the direct approach turned to mud and gravel. No current surface report found.":
+    "Satara to Kaas is a hill road; riders say the Kaas road is lonely and not for evening rides. An older report found the direct approach turned to mud and gravel. No current surface report.",
+  "Flower season July to September (Thrillophilia, Free Press Journal)":
+    "Flower season, July to September.",
+  "Evening rides; peak flower weekends. Latest status: No closure report found for Satara to Kaas. Mahabaleshwar to Tapola had a landslide closure (Free Press Journal, undated), which is a different road.":
+    "Evening rides and peak flower weekends. No closure reported for Satara to Kaas.",
+  "Dirt, gravel or marsh off the main road; one rider's bike got stuck near Bamnoli (scoutmytrip, undated)":
+    "Dirt, gravel or marsh off the main road; a bike has got stuck near Bamnoli (older report).",
+  "kmOneWay 53 is Alibaug to Murud-Janjira per Explurger; approximate":
+    "Distance is approximate: about 53 km from Alibaug to Murud-Janjira.",
   // Mahabaleshwar
   "November to March (Tripoto); September to May (Holidify).": "November to March is best; September to May also works.",
   "Wedding processions and market traffic en route to Tapola (single report).": "Wedding processions and market traffic on the way to Tapola.",

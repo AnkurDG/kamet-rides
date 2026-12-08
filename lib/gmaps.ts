@@ -24,6 +24,21 @@ export const VIA: Record<string, LonLat[]> = {
     [73.8913, 17.95199],
     [73.79927, 17.92395],
   ],
+  "ratnagiri-ganpatipule": [
+    [73.2879, 17.0513],
+    [73.288, 17.0575],
+  ],
+  "kasara-trimbakeshwar": [
+    [73.33, 19.45],
+    [73.4736, 19.6482],
+    [73.5651, 19.6953],
+  ],
+  "kolhapur-amba-ghat": [[73.9332, 16.9181]],
+  "satara-kaas-koyna": [[73.818, 17.721]],
+  "alibaug-murud": [
+    [72.9273, 18.5471],
+    [72.904, 18.4446],
+  ],
 };
 
 type RouteLine = Pick<Route, "slug" | "kmOneWay" | "highlight"> & { geo: { line: LonLat[] } };

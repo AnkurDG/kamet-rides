@@ -29,7 +29,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const r = getRoute((await params).slug);
   if (!r) return {};
-  if (!r.ridden) return { title: `${r.title}: coming soon`, robots: { index: false } };
+  if (!r.open) return { title: `${r.title}: coming soon`, robots: { index: false } };
   const description = `Best ${Math.round(r.highlight.toKm - r.highlight.fromKm)} km: ${r.highlight.name}. ${r.summary}`;
   // Link previews in WhatsApp and Instagram.
   return {
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function RoutePage({ params }: Params) {
   const route = getRoute((await params).slug);
   if (!route) notFound();
-  if (!route.ridden) {
+  if (!route.open) {
     return (
       <main style={{ maxWidth: 640 }}>
         <p className="eyebrow">{route.region}</p>
@@ -80,9 +80,14 @@ export default async function RoutePage({ params }: Params) {
       </p>
       <p style={{ marginTop: 8, display: "flex", gap: 8, flexWrap: "wrap" }}>
         <span className="tag">{route.difficulty}</span>
-        <span className="tag warn">Ridden by us</span>
+        {route.riddenByUs && <span className="tag warn">Ridden by us</span>}
         <SeasonTag slug={route.slug} withNote />
       </p>
+      {route.warning && (
+        <p className="card" style={{ marginTop: 12, borderColor: "var(--bad)" }} role="note">
+          <b style={{ color: "var(--bad)" }}>Check before you go.</b> {route.warning}
+        </p>
+      )}
       <p className="dim" style={{ marginTop: 8, fontSize: 16 }}>{route.summary}</p>
       <div style={{ marginTop: 14 }} className="no-print">
         <MapsButton href={routeMapsUrl(route)} slug={route.slug} />

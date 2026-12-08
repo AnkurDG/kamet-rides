@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getRiddenRoute } from "@/lib/catalog";
+import { getOpenRoute } from "@/lib/catalog";
 import { LIMITS } from "@/lib/config";
 import { fail, overLimit, readJson, sameOrigin } from "@/lib/http";
 import { isReportKind } from "@/lib/reportKinds";
@@ -16,7 +16,7 @@ export async function POST(req: Request) {
   const body = await readJson(req);
 
   const route = typeof body.route === "string" ? body.route : "";
-  if (!getRiddenRoute(route)) return fail("Unknown route.");
+  if (!getOpenRoute(route)) return fail("Unknown route.");
   const kind = body.kind;
   if (!isReportKind(kind)) return fail("Pick what you saw.");
   const cid = typeof body.cid === "string" && /^[A-Za-z0-9_-]{8,40}$/.test(body.cid) ? body.cid : "";

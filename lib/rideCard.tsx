@@ -134,13 +134,13 @@ export function routeOgImage(route: Route) {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", background: BG, color: TEXT, padding: 60 }}>
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: route.ridden ? 520 : 1080 }}>
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: route.open ? 520 : 1080 }}>
           <div style={{ display: "flex", fontSize: 34 }}>{SITE_NAME}</div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", fontSize: 68, lineHeight: 1.1 }}>{route.title}</div>
             <div style={{ display: "flex", color: DIM, fontSize: 28, marginTop: 18 }}>{route.region}</div>
           </div>
-          {route.ridden ? (
+          {route.open ? (
             <div style={{ display: "flex", flexDirection: "column" }}>
               <div style={{ display: "flex", color: HL, fontSize: 28 }}>{`Best stretch · ${stretchKm(route)}`}</div>
               <div style={{ display: "flex", fontSize: 32, marginTop: 6 }}>{route.highlight.name}</div>
@@ -149,7 +149,7 @@ export function routeOgImage(route: Route) {
             <div style={{ display: "flex", color: HL, fontSize: 36 }}>Coming soon</div>
           )}
         </div>
-        {route.ridden && (
+        {route.open && (
           <div style={{ display: "flex", flexGrow: 1, alignItems: "center", justifyContent: "center" }}>
             <RouteLine route={route} width={540} height={500} />
           </div>

@@ -1,4 +1,4 @@
-// Safe for client and server. When each ridden route is worth riding, by month (1 = January).
+// Safe for client and server. When each route is worth riding, by month (1 = January).
 // Written from each route's best months and months to avoid. Months in neither list are "Off season".
 
 export type MonthStatus = "good" | "check" | "off";
@@ -21,6 +21,16 @@ const WINDOWS: Record<string, Window> = {
   "varandha-ghat": { good: [10, 11, 12, 1, 2, 3], check: MONSOON, checkWhy: "Monsoon: the ghat is often closed. Check it is open." },
   "malshej-ghat": { good: [11, 12, 1, 2], check: MONSOON, checkWhy: "Monsoon: landslides and closures on the ghat road. Check first." },
   mahabaleshwar: { good: [11, 12, 1, 2, 3], check: MONSOON, checkWhy: "Monsoon: thick fog and weekend hill-station traffic." },
+  "ratnagiri-ganpatipule": { good: [10, 11, 12, 1, 2, 3], check: MONSOON, checkWhy: "Monsoon on the coast: heavy rain. Road status not confirmed." },
+  "kasara-trimbakeshwar": { good: [10, 11, 12, 1, 2], check: MONSOON, checkWhy: "Monsoon: landslides on Kasara ghat. Check it is open." },
+  "kolhapur-amba-ghat": { good: [10, 11, 12, 1, 2], check: MONSOON, checkWhy: "Monsoon: landslides and cracks on the ghat road. Check first." },
+  "satara-kaas-koyna": {
+    good: [10, 11, 12, 1, 2],
+    check: [7, 8, 9],
+    checkWhy: "Kaas flower season: crowds and entry rules on weekends.",
+    tip: "Go early; avoid evening rides.",
+  },
+  "alibaug-murud": { good: [11, 12, 1, 2], check: MONSOON, checkWhy: "Monsoon on the coast: heavy rain. Road status not confirmed.", tip: "Avoid peak-season weekends and riding after dark." },
 };
 
 export interface Season {

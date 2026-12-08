@@ -1,5 +1,5 @@
 // Server-only. Simple daily counts: page views and Google Maps taps. No cookies, nothing about the person.
-import { riddenRoutes } from "./catalog";
+import { openRoutes } from "./catalog";
 import { todayIst } from "./roadStates";
 import { store } from "./store";
 
@@ -9,7 +9,7 @@ const key = (day: string) => `stats:${day}`;
 /** The counter name for a hit, or null for anything we do not count. Keeps junk out of the store. */
 export function hitField(event: unknown, value: unknown): string | null {
   if (typeof value !== "string") return null;
-  const slugs = riddenRoutes().map((r) => r.slug);
+  const slugs = openRoutes().map((r) => r.slug);
   if (event === "view") return PAGES.includes(value) || slugs.some((s) => value === `/routes/${s}`) ? `view:${value}` : null;
   if (event === "maps") return slugs.includes(value) ? `maps:${value}` : null;
   return null;

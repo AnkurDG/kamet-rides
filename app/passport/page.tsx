@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import ShareCard from "@/components/ShareCard";
-import { riddenRoutes } from "@/lib/catalog";
+import { openRoutes } from "@/lib/catalog";
 import { getCheckin } from "@/lib/checkins";
 import { dayText, SEASON, seasonProgress } from "@/lib/season";
 import { currentUser } from "@/lib/session";
@@ -18,7 +18,7 @@ export default async function PassportPage() {
   const stamps = await getStamps(user.id);
   const progress = seasonProgress(stamps);
   const rows = await Promise.all(
-    riddenRoutes().map(async (r) => ({ route: r, stamp: stamps[r.slug], claim: await getCheckin(r.slug, user.id) })),
+    openRoutes().map(async (r) => ({ route: r, stamp: stamps[r.slug], claim: await getCheckin(r.slug, user.id) })),
   );
 
   return (

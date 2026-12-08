@@ -37,10 +37,12 @@ describe("emails", () => {
 });
 
 describe("route catalogue", () => {
-  it("marks only the five Pune routes as ridden", async () => {
-    const { riddenRoutes, getRiddenRoute } = await import("@/lib/catalog");
-    expect(riddenRoutes().map((r) => r.slug).sort()).toEqual(["kharadi-tamhini-ghat", "lavasa", "mahabaleshwar", "malshej-ghat", "varandha-ghat"]);
-    expect(getRiddenRoute("alibaug-murud")).toBeNull();
+  it("opens every mapped route and marks only the founder's rides as ridden by us", async () => {
+    const { openRoutes, getOpenRoute, listRoutes } = await import("@/lib/catalog");
+    expect(openRoutes()).toHaveLength(listRoutes().length);
+    expect(getOpenRoute("alibaug-murud")).not.toBeNull();
+    expect(getOpenRoute("not-a-route")).toBeNull();
+    expect(listRoutes().filter((r) => r.riddenByUs).map((r) => r.slug).sort()).toEqual(["kharadi-tamhini-ghat", "lavasa", "mahabaleshwar"]);
   });
   it("has 10 routes, each with a 10-15 km best stretch inside the route", async () => {
     const { listRoutes, getRoute } = await import("@/lib/catalog");

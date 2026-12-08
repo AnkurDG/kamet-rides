@@ -29,7 +29,8 @@ interface Written {
   summary: string;
   /** Overrides the place-name highlight label. */
   highlightName: string;
-  ridden?: boolean;
+  riddenByUs?: boolean;
+  warning?: string;
 }
 
 /** Riding time for the round trip at 32-40 km/h average, without long stops. */
@@ -50,7 +51,8 @@ function make(w: Written, g: Generated): Route {
     season: facts.bestMonths,
     kmOneWay: g.kmOneWay,
     rideTime: rideTime(g.kmOneWay),
-    ridden: w.ridden ?? false,
+    open: true,
+    riddenByUs: w.riddenByUs ?? false,
     facts,
     highlight: { fromKm: g.highlight.fromKm, toKm: g.highlight.toKm, name: w.highlightName, why: facts.highlightWhy },
     geo: g.geo as Route["geo"],
@@ -63,7 +65,7 @@ const ROUTES: Route[] = [
   make(
     {
       slug: "kharadi-tamhini-ghat",
-      ridden: true,
+      riddenByUs: true,
       title: "Tamhini Ghat",
       region: "Pune · Paud · Mulshi · Tamhini",
       summary: "Out on Paud Road, past Mulshi lake, over Tamhini and down the ghat towards Vile and the Konkan.",
@@ -74,7 +76,7 @@ const ROUTES: Route[] = [
   make(
     {
       slug: "lavasa",
-      ridden: true,
+      riddenByUs: true,
       title: "Lavasa via Temghar",
       region: "Pune · Pirangut · Temghar · Lavasa",
       summary: "Past Pirangut, then the Temghar hill road into the Lavasa valley. A Sunday-morning favourite with Pune riders.",
@@ -85,7 +87,6 @@ const ROUTES: Route[] = [
   make(
     {
       slug: "varandha-ghat",
-      ridden: true,
       title: "Varandha Ghat",
       region: "Pune · Bhor · Mahad road",
       summary: "South on NH48 to Bhor, then the narrow Bhor–Mahad road down Varandha ghat. Often closed in the monsoon.",
@@ -96,7 +97,6 @@ const ROUTES: Route[] = [
   make(
     {
       slug: "malshej-ghat",
-      ridden: true,
       title: "Malshej Ghat",
       region: "Pune · Narayangaon · Junnar · Malshej",
       summary: "North through Chakan and Narayangaon, past Junnar, up to the Malshej plateau. Check NH-61 closures first.",
@@ -107,7 +107,7 @@ const ROUTES: Route[] = [
   make(
     {
       slug: "mahabaleshwar",
-      ridden: true,
+      riddenByUs: true,
       title: "Mahabaleshwar via Pasarni Ghat",
       region: "Pune · Shirwal · Wai · Panchgani",
       summary: "Fast NH48 to Shirwal, then Wai and the narrow Pasarni ghat up to Panchgani and Mahabaleshwar.",
@@ -132,6 +132,7 @@ const ROUTES: Route[] = [
       region: "Thane · Kasara · Igatpuri · Nashik",
       summary: "From Thane up the Kasara ghat road and past Igatpuri to Trimbakeshwar. The ghat had landslides in July 2026, so check before riding.",
       highlightName: "Kasara to Igatpuri ghat climb",
+      warning: "Kasara ghat had landslides in July 2026. Check the road is open, and avoid it on heavy-rain days.",
     },
     thaneTrimbakeshwar,
   ),
@@ -142,6 +143,7 @@ const ROUTES: Route[] = [
       region: "Kolhapur · Malkapur · Amba",
       summary: "West from Kolhapur to the Amba ghat road on the way to Ratnagiri. Closed to heavy vehicles after 2026 landslides; two-wheeler access is not confirmed.",
       highlightName: "Amba ghat approach",
+      warning: "Amba ghat was closed to heavy vehicles after 2026 landslides. Whether two-wheelers are allowed is not confirmed, so check locally first.",
     },
     kolhapurAmba,
   ),
@@ -185,12 +187,12 @@ export function getRoute(slug: string): Route | null {
   return ROUTES.find((r) => r.slug === slug) ?? null;
 }
 
-/** Only routes riders can use: coming-soon ones have no page, check-ins or downloads. */
-export function getRiddenRoute(slug: string): Route | null {
+/** Routes riders can use. Only the planned roads have no page yet. */
+export function getOpenRoute(slug: string): Route | null {
   const r = getRoute(slug);
-  return r?.ridden ? r : null;
+  return r?.open ? r : null;
 }
 
-export function riddenRoutes(): RouteMeta[] {
-  return listRoutes().filter((r) => r.ridden);
+export function openRoutes(): RouteMeta[] {
+  return listRoutes().filter((r) => r.open);
 }

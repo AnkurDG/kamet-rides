@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getRoute, riddenRoutes } from "@/lib/catalog";
+import { getRoute, openRoutes } from "@/lib/catalog";
 import { cumulativeKm, snapToLine } from "@/lib/geo";
 import { MAX_WAYPOINTS, mapsUrl, routeMapsUrl, routeWaypoints, VIA } from "@/lib/gmaps";
 import config from "@/scripts/routes.config.json";
@@ -21,7 +21,7 @@ describe("Google Maps link", () => {
     expect(new URL(many).searchParams.get("waypoints")!.split("|")).toHaveLength(MAX_WAYPOINTS);
   });
   it("gives each ridden route up to three waypoints in riding order, with the best-stretch start", () => {
-    for (const meta of riddenRoutes()) {
+    for (const meta of openRoutes()) {
       const route = getRoute(meta.slug)!;
       const cum = cumulativeKm(route.geo.line, route.kmOneWay);
       const kms = routeWaypoints(route).map((p) => snapToLine(p, route.geo.line, cum).alongKm);
@@ -36,6 +36,6 @@ describe("Google Maps link", () => {
   });
   it("keeps the via table in step with the route build config", () => {
     // Routes in the config are in research rank order, which is the catalogue order for the Pune five.
-    expect(riddenRoutes().map((r) => VIA[r.slug])).toEqual(config.routes.slice(0, 5).map((r) => r.via));
+    expect(openRoutes().map((r) => VIA[r.slug])).toEqual(config.routes.map((r) => r.via));
   });
 });

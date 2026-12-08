@@ -10,7 +10,7 @@ export default async function Home() {
   const user = await currentUser();
   const featured = getRoute("kharadi-tamhini-ghat")!;
   const routes = listRoutes();
-  const ridden = routes.filter((r) => r.ridden).length;
+  const ridden = routes.filter((r) => r.open).length;
   const joinHref = user ? "/account" : "/login?next=/account";
 
   return (
@@ -24,7 +24,7 @@ export default async function Home() {
               <em>a best stretch.</em>
             </h1>
             <p className="lead">
-              Pune routes ridden by the founder, played as a 3D ride before you go. Ride them with Google Maps, check in on the road and
+              Riding routes around Pune and across Maharashtra, played as a 3D ride before you go. Ride them with Google Maps, check in on the road and
               fill your passport. Every route marks its best 10–15 km, so your camera is rolling when it counts.
             </p>
             <div className="cta">
@@ -38,7 +38,7 @@ export default async function Home() {
             <div className="proof">
               <div>
                 <b>{ridden}</b>
-                <span>Pune routes ridden, {routes.length - ridden + PLANNED_ROADS.length} more coming</span>
+                <span>routes ready, {PLANNED_ROADS.length} more coming</span>
               </div>
               <div>
                 <b className="hl">10–15 km</b>
