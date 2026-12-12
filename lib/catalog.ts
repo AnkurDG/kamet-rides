@@ -71,6 +71,14 @@ const ROUTES: Route[] = [
       region: "Pune · Paud · Mulshi · Tamhini",
       summary: "Out on Paud Road, past Mulshi lake, over Tamhini and down the ghat towards Vile and the Konkan.",
       highlightName: "Tamhini ghat descent",
+      creatorCredits: [
+        {
+          name: "Aarush Rides",
+          instagram: "aarush.rides",
+          videoUrl: "https://www.youtube.com/watch?v=uCszJ7tsf5Q",
+          pick: "The best 10 km is when you reach the other side of the ghat towards the coast, with the curves and twisties.",
+        },
+      ],
     },
     tamhini,
   ),
