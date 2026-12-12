@@ -176,6 +176,12 @@ label.field input { margin-top: 4px; }
 .feat li::before { content: "✓"; position: absolute; left: 0; color: var(--back); }
 .feat li.no::before { content: "–"; color: var(--dim); }
 .best { border-color: rgba(255, 210, 63, 0.55); background: linear-gradient(135deg, rgba(255, 210, 63, 0.08), var(--card) 45%); }
+/* A creator's pick: the badge under the title jumps here, clear of the sticky header. */
+a.tag.badge { text-decoration: none; }
+.pick { margin-top: 14px; padding: 14px 16px; border: 2px solid var(--hl); border-radius: 12px; background: rgba(255, 210, 63, 0.1); scroll-margin-top: 72px; }
+.pick .eyebrow { color: var(--hl); }
+.pick-name { font: 800 32px/1.05 var(--display); text-transform: uppercase; overflow-wrap: anywhere; }
+.pick p + p { margin-top: 8px; }
 .mini { display: block; height: 140px; margin: -18px -18px 14px; width: calc(100% + 36px); border-bottom: 1px solid var(--line); background: var(--card-2); }
 
 /* Ride check-ins */

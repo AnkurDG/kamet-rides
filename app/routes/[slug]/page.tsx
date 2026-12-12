@@ -81,6 +81,11 @@ export default async function RoutePage({ params }: Params) {
       <p style={{ marginTop: 8, display: "flex", gap: 8, flexWrap: "wrap" }}>
         <span className="tag">{route.difficulty}</span>
         {route.riddenByUs && <span className="tag warn">Ridden by us</span>}
+        {route.creatorCredits?.map((c, i) => (
+          <a key={c.videoUrl} href={`#riders-pick-${i + 1}`} className="tag badge">
+            Rider&apos;s pick: {c.name}
+          </a>
+        ))}
         <SeasonTag slug={route.slug} withNote />
       </p>
       {route.warning && (
@@ -141,14 +146,19 @@ export default async function RoutePage({ params }: Params) {
           <b>{Math.round(route.highlight.toKm - route.highlight.fromKm)} km</b>, from km {route.highlight.fromKm.toFixed(1)} to{" "}
           {route.highlight.toKm.toFixed(1)} after {route.startName}. {route.highlight.why}
         </p>
-        {route.creatorCredits?.map((c) => (
-          <div key={c.videoUrl} style={{ marginTop: 12 }}>
-            <p>
-              <b>A rider&apos;s pick:</b> {c.pick}
+        {route.creatorCredits?.map((c, i) => (
+          <div key={c.videoUrl} id={`riders-pick-${i + 1}`} className="pick">
+            <p className="eyebrow">Best stretch picked by</p>
+            <p className="pick-name">{c.name}</p>
+            <p className="small">
+              Instagram:{" "}
+              <a href={`https://www.instagram.com/${c.instagram}/`} target="_blank" rel="noopener noreferrer">
+                @{c.instagram}
+              </a>
             </p>
-            <p className="dim">
-              Best stretch picked by {c.name} (Instagram: {c.instagram}) ·{" "}
-              <a href={c.videoUrl} target="_blank" rel="noopener noreferrer">
+            <p>{c.pick}</p>
+            <p>
+              <a className="btn main no-print" href={c.videoUrl} target="_blank" rel="noopener noreferrer">
                 Watch their ride
               </a>
             </p>

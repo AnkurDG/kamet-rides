@@ -42,6 +42,7 @@ export default async function RouteCard({ slug }: { slug: string }) {
         </p>
         <p style={{ marginTop: 8, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
           {r.riddenByUs && <span className="tag">Ridden by us</span>}
+          {r.creatorCredits?.length ? <span className="tag badge">Rider&apos;s pick</span> : null}
           <SeasonTag slug={r.slug} />
           <span className="tag warn">{r.difficulty}</span>
           <span className="dim">{Math.round(r.kmOneWay * 2)} km round trip</span>
