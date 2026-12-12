@@ -141,6 +141,19 @@ export default async function RoutePage({ params }: Params) {
           <b>{Math.round(route.highlight.toKm - route.highlight.fromKm)} km</b>, from km {route.highlight.fromKm.toFixed(1)} to{" "}
           {route.highlight.toKm.toFixed(1)} after {route.startName}. {route.highlight.why}
         </p>
+        {route.creatorCredits?.map((c) => (
+          <div key={c.videoUrl} style={{ marginTop: 12 }}>
+            <p>
+              <b>A rider&apos;s pick:</b> {c.pick}
+            </p>
+            <p className="dim">
+              Best stretch picked by {c.name} (Instagram: {c.instagram}) ·{" "}
+              <a href={c.videoUrl} target="_blank" rel="noopener noreferrer">
+                Watch their ride
+              </a>
+            </p>
+          </div>
+        ))}
         {route.facts.filming.length > 0 && (
           <>
             <h3 style={{ marginTop: 12 }}>Filming</h3>

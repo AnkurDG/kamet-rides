@@ -10,7 +10,7 @@ import tamhini from "@/data/routes/tamhini.json";
 import thaneTrimbakeshwar from "@/data/routes/thane-trimbakeshwar.json";
 import varandha from "@/data/routes/varandha.json";
 import { publicText } from "./publicText";
-import type { Difficulty, Route, RouteFacts, RouteMeta } from "./routes";
+import type { CreatorCredit, Difficulty, Route, RouteFacts, RouteMeta } from "./routes";
 
 /** Shape of data/routes/*.json, generated from map data plus the research file. */
 interface Generated {
@@ -31,6 +31,7 @@ interface Written {
   highlightName: string;
   riddenByUs?: boolean;
   warning?: string;
+  creatorCredits?: CreatorCredit[];
 }
 
 /** Riding time for the round trip at 32-40 km/h average, without long stops. */
@@ -91,6 +92,14 @@ const ROUTES: Route[] = [
       region: "Pune · Bhor · Mahad road",
       summary: "South on NH48 to Bhor, then the narrow Bhor–Mahad road down Varandha ghat. Often closed in the monsoon.",
       highlightName: "Varandha ghat",
+      creatorCredits: [
+        {
+          name: "Aasim Desai",
+          instagram: "aasimdesaii",
+          videoUrl: "https://www.youtube.com/watch?v=zXr7UzRivEo",
+          pick: "From the Varandha Ghat viewpoint towards the descent, for the views.",
+        },
+      ],
     },
     varandha,
   ),

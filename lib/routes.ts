@@ -19,8 +19,19 @@ export interface Highlight {
   why: string;
 }
 
+/** A rider who told us their favourite part of the road and let us link their video. Add only with their permission. */
+export interface CreatorCredit {
+  name: string;
+  /** Instagram handle, without the @. */
+  instagram: string;
+  videoUrl: string;
+  /** Their pick in their words. No km unless they gave them: it may differ from our best stretch. */
+  pick: string;
+}
+
 export interface RouteMeta {
   slug: string;
+  creatorCredits?: CreatorCredit[];
   highlight: Highlight;
   title: string;
   region: string;
